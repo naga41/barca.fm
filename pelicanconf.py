@@ -53,3 +53,10 @@ FAVICON = 'images/favicon.ico'
 SLUGIFY_SOURCE = 'basename'
 # set article's url only slug
 ARTICLE_URL = '{slug}'
+
+# Navigation: weekly news digest category + static pages (e.g. injuries)
+DISPLAY_PAGES_ON_MENU = True
+MENUITEMS = (
+    ('Podcast', '/category/podcast.html'),
+    ('ニュースまとめ', '/category/niyu-sumatome.html'),
+)
