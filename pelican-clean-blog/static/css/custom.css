@@ -1,0 +1,212 @@
+/* barca.fm readability overrides (loaded via CSS_OVERRIDE after clean-blog) */
+
+:root {
+  --barca-blue: #004d98;
+  --barca-garnet: #a50044;
+  --ink: #2b2b2b;
+  --muted: #767c87;
+}
+
+/* --- Typography: Japanese-friendly, roomier --- */
+body {
+  font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans JP",
+    "Yu Gothic", Meiryo, sans-serif;
+  font-size: 17px;
+  font-weight: 400;
+  color: var(--ink);
+  line-height: 1.85;
+}
+
+/* Narrow the reading column (theme default is ~780px at large widths) */
+.container {
+  max-width: 960px;
+}
+
+p {
+  line-height: 1.85;
+  margin: 0 0 1.2em;
+}
+
+article ul,
+article ol {
+  padding-left: 1.4em;
+  margin-bottom: 1.4em;
+}
+
+article li {
+  line-height: 1.8;
+  margin-bottom: 0.45em;
+}
+
+/* --- Category headings (チーム・試合 / 移籍・契約 / クラブ運営 ...) --- */
+article h3 {
+  font-size: 24px;
+  font-weight: 700;
+  margin: 2em 0 1em;
+  padding: 0.35em 0.6em;
+  border-left: 6px solid var(--barca-blue);
+  border-bottom: 3px solid var(--barca-garnet);
+  background: #f4f6fb;
+}
+
+article h4 {
+  font-size: 20px;
+  font-weight: 700;
+  margin: 1.6em 0 0.7em;
+}
+
+/* --- 確定 / 報道 badges ---
+   Convention for digest & standing pages:
+   <span class="badge badge-confirmed">確定</span>
+   <span class="badge badge-reported">報道</span>
+   <span class="badge badge-returned">復帰済み</span> */
+.badge {
+  display: inline-block;
+  padding: 0.08em 0.6em;
+  border-radius: 999px;
+  font-size: 0.72em;
+  font-weight: 700;
+  line-height: 1.6;
+  letter-spacing: 0.05em;
+  vertical-align: 0.12em;
+  color: #fff;
+  white-space: nowrap;
+}
+
+.badge-confirmed {
+  background: var(--barca-blue);
+}
+
+.badge-reported {
+  background: #8a8f98;
+}
+
+.badge-returned {
+  background: #2e7d4f;
+}
+
+/* --- Dates and sources: quieter than body text --- */
+.item-date {
+  color: var(--muted);
+  font-size: 0.85em;
+  font-weight: 600;
+  margin-right: 0.25em;
+  white-space: nowrap;
+}
+
+.source {
+  font-size: 0.82em;
+  color: #8a8f98;
+}
+
+.source a {
+  color: #6b7a90;
+}
+
+/* --- Smaller header on article / static pages (top page unchanged) --- */
+body[class^="article-"] .intro-header .post-heading,
+body[class^="page-"] .intro-header .post-heading {
+  padding: 72px 0 36px;
+}
+
+body[class^="article-"] .intro-header .post-heading h1,
+body[class^="page-"] .intro-header .post-heading h1 {
+  font-size: 31px;
+  line-height: 1.45;
+}
+
+/* --- Injury cards (負傷者・復帰見通し) --- */
+.injury-card {
+  border: 1px solid #e2e5ec;
+  border-left: 6px solid #c9ced9;
+  border-radius: 8px;
+  background: #fff;
+  padding: 14px 18px;
+  margin: 0 0 16px;
+}
+
+.injury-card.out {
+  border-left-color: var(--barca-garnet);
+}
+
+.injury-card.soon {
+  border-left-color: #e8a13a;
+}
+
+.injury-card.unknown {
+  border-left-color: #9aa0ab;
+}
+
+.injury-card.returned {
+  border-left-color: #2e7d4f;
+}
+
+.injury-card h4 {
+  margin: 0 0 6px;
+  font-size: 20px;
+}
+
+.injury-card p {
+  margin: 0.35em 0;
+}
+
+.injury-card .return {
+  font-weight: 700;
+}
+
+.injury-card .meta {
+  font-size: 0.85em;
+  color: var(--muted);
+}
+
+.injury-card .meta a {
+  color: #6b7a90;
+}
+
+/* --- Tables elsewhere: keep them from feeling cramped --- */
+article table {
+  font-size: 0.92em;
+  margin-bottom: 1.6em;
+}
+
+article th,
+article td {
+  padding: 8px 10px;
+  line-height: 1.6;
+}
+
+/* --- Top page list --- */
+.post-preview > a > .post-title {
+  font-size: 29px;
+  line-height: 1.4;
+}
+
+.post-preview .post-meta {
+  font-size: 0.85em;
+  color: var(--muted);
+}
+
+/* --- Mobile --- */
+@media only screen and (max-width: 767px) {
+  body {
+    font-size: 16px;
+  }
+
+  article h3 {
+    font-size: 21px;
+  }
+
+  body[class^="article-"] .intro-header .post-heading,
+  body[class^="page-"] .intro-header .post-heading {
+    padding: 64px 0 28px;
+  }
+
+  body[class^="article-"] .intro-header .post-heading h1,
+  body[class^="page-"] .intro-header .post-heading h1 {
+    font-size: 25px;
+  }
+
+  .injury-card {
+    padding: 12px 14px;
+  }
+}

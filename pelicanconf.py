@@ -60,3 +60,6 @@ MENUITEMS = (
     ('Podcast', '/category/podcast.html'),
     ('ニュースまとめ', '/category/niyu-sumatome.html'),
 )
+
+# Readability overrides (badges, typography, injury cards)
+CSS_OVERRIDE = 'theme/css/custom.css'
