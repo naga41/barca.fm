@@ -1,0 +1,155 @@
+{% extends "page.html" %}
+
+{% block container_class %}col-lg-10 col-lg-offset-1 col-md-12{% endblock container_class %}
+
+{% block content %}
+    <div class="barca-info-page">
+        {% set transfers = TEAM_STATUS.transfers if TEAM_STATUS and TEAM_STATUS.transfers else {} %}
+
+        {% if TEAM_STATUS %}
+            <div class="barca-meta-bar">
+                {% if TEAM_STATUS.updated_at %}
+                    <span class="barca-updated-at">最終更新: {{ TEAM_STATUS.updated_at }}</span>
+                {% endif %}
+                {% if transfers.window %}
+                    <span class="barca-meta-pill">対象市場: {{ transfers.window }}</span>
+                {% endif %}
+            </div>
+        {% endif %}
+
+        <div class="barca-page-intro">
+            {{ page.content }}
+        </div>
+
+        {% if transfers.headline or transfers.policy_notes %}
+            <section class="barca-callout" aria-label="クラブ・監督の補強方針">
+                <h2 class="barca-callout__title">クラブ・監督の補強方針</h2>
+                {% if transfers.headline %}
+                    <p class="barca-callout__headline">{{ transfers.headline }}</p>
+                {% endif %}
+                {% if transfers.policy_notes %}
+                    <ul class="barca-callout__list">
+                        {% for note in transfers.policy_notes %}
+                            <li>
+                                {{ note.text }}
+                                {% if note.source_url %}
+                                    <a href="{{ note.source_url }}" target="_blank" rel="noopener noreferrer" class="barca-source-link">[{{ note.source_label or 'ソース' }}]</a>
+                                {% endif %}
+                            </li>
+                        {% endfor %}
+                    </ul>
+                {% endif %}
+            </section>
+        {% endif %}
+
+        <section class="barca-info-section">
+            <h2 class="barca-info-heading">IN（獲得候補・噂）</h2>
+            {% if transfers.in %}
+                <div class="barca-table-wrap">
+                    <table class="barca-table">
+                        <thead>
+                            <tr>
+                                <th>選手 / 現所属 / POS</th>
+                                <th>時期</th>
+                                <th>ステータス</th>
+                                <th>信頼度・種別</th>
+                                <th>要点・リンク</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for item in transfers.in %}
+                                <tr>
+                                    <td class="barca-col-nowrap">
+                                        <div class="barca-primary-text">{{ item.player }}</div>
+                                        <div class="barca-sub-text">
+                                            {% if item.club %}{{ item.club }}{% endif %}
+                                            {% if item.club and item.position %} / {% endif %}
+                                            {% if item.position %}{{ item.position }}{% endif %}
+                                        </div>
+                                    </td>
+                                    <td class="barca-col-nowrap">{{ item.window }}</td>
+                                    <td class="barca-col-nowrap">
+                                        <span class="barca-badge barca-badge--{{ item.status_type }}">{{ item.status_label }}</span>
+                                    </td>
+                                    <td class="barca-col-nowrap">
+                                        {% if item.tier %}
+                                            <span class="barca-source-tag">{{ item.tier }}</span>
+                                        {% endif %}
+                                    </td>
+                                    <td>
+                                        {% if item.note %}
+                                            <div class="barca-primary-text barca-primary-text--normal">{{ item.note }}</div>
+                                        {% endif %}
+                                        {% if item.source_url %}
+                                            <div class="barca-sub-text">
+                                                <a href="{{ item.source_url }}" target="_blank" rel="noopener noreferrer" class="barca-source-link">{{ item.source_label or 'ソース' }}</a>
+                                            </div>
+                                        {% endif %}
+                                    </td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            {% else %}
+                <p class="barca-empty-text">現在登録されている獲得候補・噂はありません。</p>
+            {% endif %}
+        </section>
+
+        <section class="barca-info-section">
+            <h2 class="barca-info-heading">OUT（放出噂・契約関連）</h2>
+            {% if transfers.out %}
+                <div class="barca-table-wrap">
+                    <table class="barca-table">
+                        <thead>
+                            <tr>
+                                <th>選手 / POS</th>
+                                <th>相手先・内容</th>
+                                <th>時期</th>
+                                <th>ステータス</th>
+                                <th>信頼度・種別</th>
+                                <th>要点・リンク</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for item in transfers.out %}
+                                <tr>
+                                    <td class="barca-col-nowrap">
+                                        <div class="barca-primary-text">{{ item.player }}</div>
+                                        {% if item.position %}
+                                            <div class="barca-sub-text">{{ item.position }}</div>
+                                        {% endif %}
+                                    </td>
+                                    <td>{{ item.target }}</td>
+                                    <td class="barca-col-nowrap">{{ item.window }}</td>
+                                    <td class="barca-col-nowrap">
+                                        <span class="barca-badge barca-badge--{{ item.status_type }}">{{ item.status_label }}</span>
+                                    </td>
+                                    <td class="barca-col-nowrap">
+                                        {% if item.tier %}
+                                            <span class="barca-source-tag">{{ item.tier }}</span>
+                                        {% endif %}
+                                    </td>
+                                    <td>
+                                        {% if item.note %}
+                                            <div class="barca-primary-text barca-primary-text--normal">{{ item.note }}</div>
+                                        {% endif %}
+                                        {% if item.source_url %}
+                                            <div class="barca-sub-text">
+                                                <a href="{{ item.source_url }}" target="_blank" rel="noopener noreferrer" class="barca-source-link">{{ item.source_label or 'ソース' }}</a>
+                                            </div>
+                                        {% endif %}
+                                    </td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            {% else %}
+                <p class="barca-empty-text">現在登録されている放出噂・契約関連情報はありません。</p>
+            {% endif %}
+        </section>
+
+        {% include "partials/latest_podcast_banner.html" %}
+    </div>
+{% endblock content %}

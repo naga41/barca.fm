@@ -39,6 +39,99 @@
     </header>
 {% endblock header %}
 
+{% block above_content %}
+    {% if output_file == 'index.html' and TEAM_STATUS %}
+        <section class="barca-summary-section" aria-label="チーム最新状況">
+            <div class="container">
+                <div class="row">
+                    <div class="col-lg-10 col-lg-offset-1 col-md-12">
+                        <div class="barca-summary-header">
+                            <div class="barca-summary-heading-group">
+                                <h2 class="barca-section-title">チーム最新状況</h2>
+                                {% if TEAM_STATUS.league_summary %}
+                                    <span class="barca-summary-pill">{{ TEAM_STATUS.league_summary }}</span>
+                                {% endif %}
+                            </div>
+                            {% if TEAM_STATUS.updated_at %}
+                                <span class="barca-updated-at">最終更新: {{ TEAM_STATUS.updated_at }}</span>
+                            {% endif %}
+                            <span class="barca-swipe-hint">横にスワイプ &rarr;</span>
+                        </div>
+
+                        <div class="barca-summary-grid">
+                            {% set upcoming = TEAM_STATUS.schedule.upcoming if TEAM_STATUS.schedule and TEAM_STATUS.schedule.upcoming else [] %}
+                            <a href="{{ SITEURL }}/schedule/" class="barca-summary-card barca-summary-card--schedule">
+                                <div class="barca-summary-card__label">次の試合</div>
+                                {% if upcoming %}
+                                    {% set next_match = upcoming[0] %}
+                                    <div class="barca-summary-card__meta">{{ next_match.competition }}</div>
+                                    <div class="barca-summary-card__main">vs {{ next_match.opponent }} ({{ next_match.venue }})</div>
+                                    <div class="barca-summary-card__sub">
+                                        <span class="barca-summary-time">{{ next_match.date_jst }}</span>
+                                        {% if next_match.note %}
+                                            <span class="barca-summary-note">{{ next_match.note }}</span>
+                                        {% endif %}
+                                    </div>
+                                {% else %}
+                                    <div class="barca-summary-card__main">今後の予定を確認</div>
+                                {% endif %}
+                                <div class="barca-summary-card__footer">日程・結果一覧を見る &rarr;</div>
+                            </a>
+
+                            {% set injuries_out = TEAM_STATUS.injuries.out if TEAM_STATUS.injuries and TEAM_STATUS.injuries.out else [] %}
+                            {% set suspended = TEAM_STATUS.injuries.suspended if TEAM_STATUS.injuries and TEAM_STATUS.injuries.suspended else [] %}
+                            <a href="{{ SITEURL }}/injuries/" class="barca-summary-card barca-summary-card--injuries">
+                                <div class="barca-summary-card__label">負傷者・出場停止</div>
+                                <div class="barca-summary-counts">
+                                    <span class="barca-count-badge barca-count-badge--out">離脱・確認中 {{ injuries_out|length }}名</span>
+                                    <span class="barca-count-badge barca-count-badge--susp">出場停止 {{ suspended|length }}名</span>
+                                </div>
+                                {% if injuries_out %}
+                                    <ul class="barca-summary-list">
+                                        {% for item in injuries_out[:3] %}
+                                            <li>
+                                                <span class="barca-summary-list__name">{{ item.player }}</span>
+                                                <span class="barca-badge barca-badge--{{ item.status_type }}">{{ item.status_label }}</span>
+                                            </li>
+                                        {% endfor %}
+                                    </ul>
+                                {% endif %}
+                                <div class="barca-summary-card__footer">負傷者リストを見る &rarr;</div>
+                            </a>
+
+                            {% set transfers = TEAM_STATUS.transfers if TEAM_STATUS.transfers else {} %}
+                            {% set transfer_highlights = [] %}
+                            {% if transfers.in %}
+                                {% set _ = transfer_highlights.append(transfers.in[0]) %}
+                            {% endif %}
+                            {% if transfers.out %}
+                                {% set _ = transfer_highlights.append(transfers.out[0]) %}
+                            {% endif %}
+                            <a href="{{ SITEURL }}/transfers/" class="barca-summary-card barca-summary-card--transfers">
+                                <div class="barca-summary-card__label">移籍情報・噂</div>
+                                {% if transfers.headline %}
+                                    <div class="barca-summary-card__headline">{{ transfers.headline }}</div>
+                                {% endif %}
+                                {% if transfer_highlights %}
+                                    <ul class="barca-summary-list">
+                                        {% for item in transfer_highlights %}
+                                            <li>
+                                                <span class="barca-summary-list__name">{{ item.player }}</span>
+                                                <span class="barca-badge barca-badge--{{ item.status_type }}">{{ item.status_label }}</span>
+                                            </li>
+                                        {% endfor %}
+                                    </ul>
+                                {% endif %}
+                                <div class="barca-summary-card__footer">移籍噂まとめを見る &rarr;</div>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    {% endif %}
+{% endblock above_content %}
+
 {% block content %}
     {% if INTRO_CONTENT %}
         <div class="row intro-content">
@@ -46,6 +139,9 @@
                 {{ INTRO_CONTENT }}
             </div>
         </div>
+    {% endif %}
+    {% if output_file == 'index.html' %}
+        <h2 class="barca-section-title barca-episodes-title">Podcast Episodes</h2>
     {% endif %}
     {% for article in articles_page.object_list %}
         <div class="post-preview">

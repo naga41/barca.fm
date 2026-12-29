@@ -1,0 +1,18 @@
+{% if articles %}
+    {% set latest = articles[0] %}
+    <aside class="barca-podcast-banner" aria-label="最新のポッドキャスト">
+        <div class="barca-podcast-banner__body">
+            <span class="barca-podcast-banner__eyebrow">Latest Podcast</span>
+            <h3 class="barca-podcast-banner__title">
+                <a href="{{ SITEURL }}/{{ latest.url }}">{{ latest.title|striptags }}</a>
+            </h3>
+            {% if latest.summary %}
+                <p class="barca-podcast-banner__summary">{{ latest.summary|striptags|truncate(120) }}</p>
+            {% endif %}
+        </div>
+        <div class="barca-podcast-banner__actions">
+            <a href="{{ SITEURL }}/{{ latest.url }}" class="barca-btn barca-btn--primary">最新回のShow Notesを見る</a>
+            <a href="https://open.spotify.com/show/1mQFwZhuNUK5cawwgc8opB" class="barca-btn barca-btn--secondary" target="_blank" rel="noopener noreferrer">Spotifyで聴く</a>
+        </div>
+    </aside>
+{% endif %}

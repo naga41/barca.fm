@@ -1,6 +1,8 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*- #
 from __future__ import unicode_literals
+import json
+import os
 
 AUTHOR = 'barca.fm'
 SITENAME = 'barca.fm'
@@ -43,7 +45,8 @@ DEFAULT_PAGINATION = 10
 # Uncomment following line if you want document-relative URLs when developing
 # RELATIVE_URLS = True
 
-THEME = 'pelican-clean-blog'
+THEME = './pelican-clean-blog'
+CSS_OVERRIDE = 'theme/css/custom.css'
 SITESUBTITLE = 'バルサ好きの二人によるFCバルセロナについてのゆるトーク'
 SHOW_FULL_ARTICLE = False
 HEADER_COVER = 'images/camp_nou_main.jpg'
@@ -53,3 +56,29 @@ FAVICON = 'images/favicon.ico'
 SLUGIFY_SOURCE = 'basename'
 # set article's url only slug
 ARTICLE_URL = '{slug}'
+
+# Pages and navigation menu
+PAGE_URL = '{slug}/'
+PAGE_SAVE_AS = '{slug}/index.html'
+DISPLAY_PAGES_ON_MENU = False
+DISPLAY_CATEGORIES_ON_MENU = False
+MENUITEMS = (
+    ('Podcast', '/'),
+    ('日程・結果', '/schedule/'),
+    ('負傷者', '/injuries/'),
+    ('移籍噂', '/transfers/'),
+)
+ARTICLE_EXCLUDES = ['data']
+PAGE_EXCLUDES = ['data']
+
+# Load centralized team status data
+_TEAM_STATUS_PATH = os.path.join(
+    os.path.dirname(os.path.abspath(__file__)),
+    'content', 'data', 'team_status.json'
+)
+if os.path.exists(_TEAM_STATUS_PATH):
+    with open(_TEAM_STATUS_PATH, encoding='utf-8') as _f:
+        TEAM_STATUS = json.load(_f)
+else:
+    TEAM_STATUS = {}
+

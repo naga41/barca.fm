@@ -1,0 +1,137 @@
+{% extends "page.html" %}
+
+{% block container_class %}col-lg-10 col-lg-offset-1 col-md-12{% endblock container_class %}
+
+{% block content %}
+    <div class="barca-info-page">
+        {% if TEAM_STATUS %}
+            <div class="barca-meta-bar">
+                {% if TEAM_STATUS.updated_at %}
+                    <span class="barca-updated-at">最終更新: {{ TEAM_STATUS.updated_at }}</span>
+                {% endif %}
+                {% if TEAM_STATUS.season %}
+                    <span class="barca-meta-pill">{{ TEAM_STATUS.season }} シーズン</span>
+                {% endif %}
+                {% if TEAM_STATUS.league_summary %}
+                    <span class="barca-summary-pill">{{ TEAM_STATUS.league_summary }}</span>
+                {% endif %}
+            </div>
+        {% endif %}
+
+        <div class="barca-page-intro">
+            {{ page.content }}
+        </div>
+
+        {% set schedule = TEAM_STATUS.schedule if TEAM_STATUS and TEAM_STATUS.schedule else {} %}
+
+        <section class="barca-info-section">
+            <h2 class="barca-info-heading">今後の試合日程</h2>
+            {% if schedule.upcoming %}
+                <div class="barca-table-wrap">
+                    <table class="barca-table">
+                        <thead>
+                            <tr>
+                                <th>日時（JST / 現地）</th>
+                                <th>大会</th>
+                                <th>対戦相手</th>
+                                <th>会場・備考</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for match in schedule.upcoming %}
+                                <tr>
+                                    <td class="barca-col-nowrap">
+                                        <div class="barca-primary-text">{{ match.date_jst }}</div>
+                                        {% if match.date_local %}
+                                            <div class="barca-sub-text">{{ match.date_local }}</div>
+                                        {% endif %}
+                                    </td>
+                                    <td class="barca-col-nowrap">{{ match.competition }}</td>
+                                    <td class="barca-col-nowrap">
+                                        <span class="barca-primary-text">vs {{ match.opponent }}</span>
+                                        {% set venue_cls = 'home' if match.venue == 'H' else ('away' if match.venue == 'A' else 'neutral') %}
+                                        <span class="barca-badge barca-badge--{{ venue_cls }}">{{ match.venue }}</span>
+                                    </td>
+                                    <td>
+                                        {% if match.stadium %}
+                                            <div class="barca-primary-text">{{ match.stadium }}</div>
+                                        {% endif %}
+                                        {% if match.note %}
+                                            <div class="barca-sub-text">{{ match.note }}</div>
+                                        {% endif %}
+                                    </td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            {% else %}
+                <p class="barca-empty-text">現在登録されている試合日程はありません。</p>
+            {% endif %}
+        </section>
+
+        <section class="barca-info-section">
+            <h2 class="barca-info-heading">直近の試合結果</h2>
+            {% if schedule.results %}
+                <div class="barca-table-wrap">
+                    <table class="barca-table">
+                        <thead>
+                            <tr>
+                                <th>日付</th>
+                                <th>大会</th>
+                                <th>対戦相手</th>
+                                <th>スコア</th>
+                                <th>得点者・メモ</th>
+                                <th>関連・ソース</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for match in schedule.results %}
+                                <tr>
+                                    <td class="barca-col-nowrap">{{ match.date }}</td>
+                                    <td class="barca-col-nowrap">{{ match.competition }}</td>
+                                    <td class="barca-col-nowrap">
+                                        <span class="barca-primary-text">vs {{ match.opponent }}</span>
+                                        {% set venue_cls = 'home' if match.venue == 'H' else ('away' if match.venue == 'A' else 'neutral') %}
+                                        <span class="barca-badge barca-badge--{{ venue_cls }}">{{ match.venue }}</span>
+                                    </td>
+                                    <td class="barca-col-nowrap">
+                                        {% set res_cls = 'win' if match.result == 'W' else ('draw' if match.result == 'D' else 'loss') %}
+                                        <span class="barca-score">{{ match.score }}</span>
+                                        <span class="barca-badge barca-badge--{{ res_cls }}">{{ match.result }}</span>
+                                    </td>
+                                    <td>
+                                        {% if match.scorers %}
+                                            <div class="barca-primary-text">{{ match.scorers }}</div>
+                                        {% endif %}
+                                        {% if match.note %}
+                                            <div class="barca-sub-text">{{ match.note }}</div>
+                                        {% endif %}
+                                    </td>
+                                    <td class="barca-col-nowrap">
+                                        <div class="barca-links-stack">
+                                            {% if match.episode %}
+                                                {% for ep in articles %}
+                                                    {% if ep.slug == match.episode %}
+                                                        <a href="{{ SITEURL }}/{{ ep.url }}" class="barca-ep-link">Ep.{{ ep.slug }}</a>
+                                                    {% endif %}
+                                                {% endfor %}
+                                            {% endif %}
+                                            {% if match.source_url %}
+                                                <a href="{{ match.source_url }}" target="_blank" rel="noopener noreferrer" class="barca-source-link">{{ match.source_label or 'ソース' }}</a>
+                                            {% endif %}
+                                        </div>
+                                    </td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            {% else %}
+                <p class="barca-empty-text">現在登録されている試合結果はありません。</p>
+            {% endif %}
+        </section>
+
+        {% include "partials/latest_podcast_banner.html" %}
+    </div>
+{% endblock content %}

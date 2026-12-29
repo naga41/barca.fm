@@ -107,6 +107,8 @@
 <body class="category-{{ category.slug }}">
 {% elif tag %}
 <body class="tag-{{ tag.slug }}">
+{% else %}
+<body class="page-home">
 {% endif %}
 
     <!-- Navigation -->
@@ -127,7 +129,10 @@
             <div class="collapse navbar-collapse" id="bs-example-navbar-collapse-1">
                 <ul class="nav navbar-nav navbar-right">
                     {% for title, link in MENUITEMS %}
-                        <li><a href="{{ link }}">{{ title }}</a></li>
+                        {% set is_external = link.startswith('http://') or link.startswith('https://') %}
+                        {% set href = link if is_external else SITEURL ~ link %}
+                        {% set is_active = (link == '/' and output_file == 'index.html') or (page and '/' ~ page.url == link) or (category and '/' ~ category.url == link) %}
+                        <li{% if is_active %} class="active"{% endif %}><a href="{{ href }}">{{ title }}</a></li>
                     {% endfor %}
 
                     {% if DISPLAY_PAGES_ON_MENU %}
@@ -151,10 +156,12 @@
 
     {% block header %}{% endblock header %}
 
+    {% block above_content %}{% endblock above_content %}
+
     <!-- Main Content -->
     <div class="container">
         <div class="row">
-            <div class="col-lg-8 col-lg-offset-2 col-md-10 col-md-offset-1">
+            <div class="{% block container_class %}col-lg-8 col-lg-offset-2 col-md-10 col-md-offset-1{% endblock container_class %}">
                 {% block content %}{% endblock content %}
             </div>
         </div>

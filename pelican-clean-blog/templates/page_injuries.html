@@ -1,0 +1,167 @@
+{% extends "page.html" %}
+
+{% block container_class %}col-lg-10 col-lg-offset-1 col-md-12{% endblock container_class %}
+
+{% block content %}
+    <div class="barca-info-page">
+        {% set injuries = TEAM_STATUS.injuries if TEAM_STATUS and TEAM_STATUS.injuries else {} %}
+        {% set out_list = injuries.out if injuries.out else [] %}
+        {% set suspended_list = injuries.suspended if injuries.suspended else [] %}
+        {% set returned_list = injuries.recently_returned if injuries.recently_returned else [] %}
+
+        {% if TEAM_STATUS %}
+            <div class="barca-meta-bar">
+                {% if TEAM_STATUS.updated_at %}
+                    <span class="barca-updated-at">最終更新: {{ TEAM_STATUS.updated_at }}</span>
+                {% endif %}
+                <span class="barca-count-badge barca-count-badge--out">負傷・確認中 {{ out_list|length }}名</span>
+                <span class="barca-count-badge barca-count-badge--susp">出場停止 {{ suspended_list|length }}名</span>
+                <span class="barca-count-badge barca-count-badge--returned">直近復帰 {{ returned_list|length }}名</span>
+            </div>
+        {% endif %}
+
+        <div class="barca-page-intro">
+            {{ page.content }}
+        </div>
+
+        <section class="barca-info-section">
+            <h2 class="barca-info-heading">負傷離脱・コンディション確認中</h2>
+            {% if out_list %}
+                <div class="barca-table-wrap">
+                    <table class="barca-table">
+                        <thead>
+                            <tr>
+                                <th>選手 / POS</th>
+                                <th>状態</th>
+                                <th>負傷内容</th>
+                                <th>離脱日</th>
+                                <th>復帰見込み</th>
+                                <th>ソース</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for item in out_list %}
+                                <tr>
+                                    <td class="barca-col-nowrap">
+                                        <div class="barca-primary-text">{{ item.player }}</div>
+                                        {% if item.position %}
+                                            <div class="barca-sub-text">{{ item.position }}</div>
+                                        {% endif %}
+                                    </td>
+                                    <td class="barca-col-nowrap">
+                                        <span class="barca-badge barca-badge--{{ item.status_type }}">{{ item.status_label }}</span>
+                                    </td>
+                                    <td>{{ item.injury }}</td>
+                                    <td class="barca-col-nowrap">{{ item.since }}</td>
+                                    <td>{{ item.expected_return }}</td>
+                                    <td class="barca-col-nowrap">
+                                        <div class="barca-links-stack">
+                                            {% if item.source_type %}
+                                                <span class="barca-source-tag">{{ item.source_type }}</span>
+                                            {% endif %}
+                                            {% if item.source_url %}
+                                                <a href="{{ item.source_url }}" target="_blank" rel="noopener noreferrer" class="barca-source-link">{{ item.source_label or 'ソース' }}</a>
+                                            {% endif %}
+                                        </div>
+                                    </td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            {% else %}
+                <p class="barca-empty-text">現在、負傷離脱中の選手はいません。</p>
+            {% endif %}
+        </section>
+
+        <section class="barca-info-section">
+            <h2 class="barca-info-heading">出場停止</h2>
+            {% if suspended_list %}
+                <div class="barca-table-wrap">
+                    <table class="barca-table">
+                        <thead>
+                            <tr>
+                                <th>選手 / POS</th>
+                                <th>対象大会・試合数</th>
+                                <th>理由</th>
+                                <th>欠場予定</th>
+                                <th>ソース</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for item in suspended_list %}
+                                <tr>
+                                    <td class="barca-col-nowrap">
+                                        <div class="barca-primary-text">{{ item.player }}</div>
+                                        {% if item.position %}
+                                            <div class="barca-sub-text">{{ item.position }}</div>
+                                        {% endif %}
+                                    </td>
+                                    <td class="barca-col-nowrap">{{ item.competition }}</td>
+                                    <td>{{ item.reason }}</td>
+                                    <td>{{ item.missed_matches }}</td>
+                                    <td class="barca-col-nowrap">
+                                        <div class="barca-links-stack">
+                                            {% if item.source_type %}
+                                                <span class="barca-source-tag">{{ item.source_type }}</span>
+                                            {% endif %}
+                                            {% if item.source_url %}
+                                                <a href="{{ item.source_url }}" target="_blank" rel="noopener noreferrer" class="barca-source-link">{{ item.source_label or 'ソース' }}</a>
+                                            {% endif %}
+                                        </div>
+                                    </td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            {% else %}
+                <p class="barca-empty-text">現在、出場停止の選手はいません。</p>
+            {% endif %}
+        </section>
+
+        <section class="barca-info-section">
+            <h2 class="barca-info-heading">直近の復帰選手</h2>
+            {% if returned_list %}
+                <div class="barca-table-wrap">
+                    <table class="barca-table">
+                        <thead>
+                            <tr>
+                                <th>選手 / POS</th>
+                                <th>復帰日</th>
+                                <th>メモ</th>
+                                <th>ソース</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for item in returned_list %}
+                                <tr>
+                                    <td class="barca-col-nowrap">
+                                        <div class="barca-primary-text">{{ item.player }}</div>
+                                        {% if item.position %}
+                                            <div class="barca-sub-text">{{ item.position }}</div>
+                                        {% endif %}
+                                    </td>
+                                    <td class="barca-col-nowrap">
+                                        <span class="barca-badge barca-badge--returned">復帰</span>
+                                        <span class="barca-inline-date">{{ item.returned_date }}</span>
+                                    </td>
+                                    <td>{{ item.note }}</td>
+                                    <td class="barca-col-nowrap">
+                                        {% if item.source_url %}
+                                            <a href="{{ item.source_url }}" target="_blank" rel="noopener noreferrer" class="barca-source-link">{{ item.source_label or 'ソース' }}</a>
+                                        {% endif %}
+                                    </td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            {% else %}
+                <p class="barca-empty-text">直近の復帰情報はありません。</p>
+            {% endif %}
+        </section>
+
+        {% include "partials/latest_podcast_banner.html" %}
+    </div>
+{% endblock content %}

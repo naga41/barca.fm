@@ -64,3 +64,21 @@
 ---
 
 この新しいワークフローにより、ニュース収集からサイトの公開まで、一連のプロセスを対話形式でシームレスに進めることが可能になります。
+
+---
+
+## チーム状況データ（`team_status.json`）の更新フロー
+
+試合日程・結果（`/schedule/`）、負傷者・出場停止（`/injuries/`）、移籍情報・噂（`/transfers/`）、およびトップページ上部の最新状況サマリーは、単一データファイル `content/data/team_status.json` から自動生成されます。
+
+### 更新のタイミングと手順
+1. **普段の更新（試合後・週1回など）**:
+   - リサーチした最新の日程・結果・負傷者・移籍噂を `content/data/team_status.json` に反映し、`updated_at` と必要に応じて `league_summary` を更新します。
+   - 各項目には原則として `source_label` / `source_url`（負傷者・移籍は `source_type` や `tier` も）を付けます。
+2. **Show Notes作成との連携**:
+   - 新しいエピソードを収録する際は、`team_status.json` に溜めた直近の試合結果・負傷者・移籍トピックをベースにShow Notes（`content/XX.md`）を起こします。
+   - エピソード公開後は、該当する `schedule.results` の要素に `"episode": "XX"` を追記すると、試合結果テーブルからShow Notesへリンクされます。
+3. **確認とデプロイ**:
+   - JSON構文チェック（`python3 -m json.tool content/data/team_status.json > /dev/null`）とローカルサーバーでの表示確認を行います。
+   - 問題がなければ、`git add content/data/team_status.json`（および変更したエピソードファイル）をコミット・push して公開サイトに反映します。
+
