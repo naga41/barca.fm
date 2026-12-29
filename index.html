@@ -19,6 +19,8 @@
         <!-- Code highlight color scheme -->
             <link href="https://barca.fm/theme/css/code_blocks/darkly.css" rel="stylesheet">
 
+            <!-- CSS specified by the user -->
+            <link href="https://barca.fm/theme/css/custom.css" rel="stylesheet">
 
         <!-- Custom Fonts -->
         <link href="https://maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css" rel="stylesheet" type="text/css">
@@ -42,6 +44,7 @@
     <link rel="icon" href="/images/favicon.ico">
 </head>
 
+<body class="page-home">
 
     <!-- Navigation -->
     <nav class="navbar navbar-default navbar-custom navbar-fixed-top">
@@ -60,6 +63,10 @@
             <!-- Collect the nav links, forms, and other content for toggling -->
             <div class="collapse navbar-collapse" id="bs-example-navbar-collapse-1">
                 <ul class="nav navbar-nav navbar-right">
+                        <li class="active"><a href="https://barca.fm/">Podcast</a></li>
+                        <li><a href="https://barca.fm/schedule/">日程・結果</a></li>
+                        <li><a href="https://barca.fm/injuries/">負傷者</a></li>
+                        <li><a href="https://barca.fm/transfers/">移籍噂</a></li>
 
                 </ul>
             </div>
@@ -84,10 +91,80 @@
         </div>
     </header>
 
+        <section class="barca-summary-section" aria-label="チーム最新状況">
+            <div class="container">
+                <div class="row">
+                    <div class="col-lg-10 col-lg-offset-1 col-md-12">
+                        <div class="barca-summary-header">
+                            <div class="barca-summary-heading-group">
+                                <h2 class="barca-section-title">チーム最新状況</h2>
+                                    <span class="barca-summary-pill">ラ・リーガ首位（勝ち点51・公式戦12連勝中）</span>
+                            </div>
+                                <span class="barca-updated-at">最終更新: 2026-12-29</span>
+                            <span class="barca-swipe-hint">横にスワイプ &rarr;</span>
+                        </div>
+
+                        <div class="barca-summary-grid">
+                            <a href="https://barca.fm/schedule/" class="barca-summary-card barca-summary-card--schedule">
+                                <div class="barca-summary-card__label">次の試合</div>
+                                    <div class="barca-summary-card__meta">ラ・リーガ 第18節</div>
+                                    <div class="barca-summary-card__main">vs エスパニョール (A)</div>
+                                    <div class="barca-summary-card__sub">
+                                        <span class="barca-summary-time">2027-01-03 (日) 05:00</span>
+                                            <span class="barca-summary-note">カタルーニャ・ダービー（年明け初戦）</span>
+                                    </div>
+                                <div class="barca-summary-card__footer">日程・結果一覧を見る &rarr;</div>
+                            </a>
+
+                            <a href="https://barca.fm/injuries/" class="barca-summary-card barca-summary-card--injuries">
+                                <div class="barca-summary-card__label">負傷者・出場停止</div>
+                                <div class="barca-summary-counts">
+                                    <span class="barca-count-badge barca-count-badge--out">離脱・確認中 5名</span>
+                                    <span class="barca-count-badge barca-count-badge--susp">出場停止 2名</span>
+                                </div>
+                                    <ul class="barca-summary-list">
+                                            <li>
+                                                <span class="barca-summary-list__name">ラミン・ヤマル</span>
+                                                <span class="barca-badge barca-badge--recovering">復帰濃厚</span>
+                                            </li>
+                                            <li>
+                                                <span class="barca-summary-list__name">ジョアン・ガルシア</span>
+                                                <span class="barca-badge barca-badge--doubt">出場微妙</span>
+                                            </li>
+                                            <li>
+                                                <span class="barca-summary-list__name">アンドレアス・クリステンセン</span>
+                                                <span class="barca-badge barca-badge--doubt">練習復帰予定</span>
+                                            </li>
+                                    </ul>
+                                <div class="barca-summary-card__footer">負傷者リストを見る &rarr;</div>
+                            </a>
+
+                            <a href="https://barca.fm/transfers/" class="barca-summary-card barca-summary-card--transfers">
+                                <div class="barca-summary-card__label">移籍情報・噂</div>
+                                    <div class="barca-summary-card__headline">1月補強は原則なし方針（フリック監督）／夏に向け左CB・RB・CFを調査</div>
+                                    <ul class="barca-summary-list">
+                                            <li>
+                                                <span class="barca-summary-list__name">ニコ・シュロッターベック</span>
+                                                <span class="barca-badge barca-badge--rumor">関心・夏向け</span>
+                                            </li>
+                                            <li>
+                                                <span class="barca-summary-list__name">アレハンドロ・バルデ</span>
+                                                <span class="barca-badge barca-badge--stay">冬残留方針</span>
+                                            </li>
+                                    </ul>
+                                <div class="barca-summary-card__footer">移籍噂まとめを見る &rarr;</div>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
     <!-- Main Content -->
     <div class="container">
         <div class="row">
             <div class="col-lg-8 col-lg-offset-2 col-md-10 col-md-offset-1">
+        <h2 class="barca-section-title barca-episodes-title">Podcast Episodes</h2>
         <div class="post-preview">
             <a href="https://barca.fm/74" rel="bookmark" title="Permalink to 74: 公式戦10連勝！シティ撃破とマラガ6発、首位独走で年末へ">
                 <h2 class="post-title">
