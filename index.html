@@ -91,69 +91,105 @@
         </div>
     </header>
 
-        <section class="barca-summary-section" aria-label="チーム最新状況">
+        <section class="barca-briefing-section" aria-label="チーム最新状況">
             <div class="container">
                 <div class="row">
-                    <div class="col-lg-10 col-lg-offset-1 col-md-12">
-                        <div class="barca-summary-header">
-                            <div class="barca-summary-heading-group">
-                                <h2 class="barca-section-title">チーム最新状況</h2>
-                                    <span class="barca-summary-pill">ラ・リーガ首位（勝ち点51・公式戦12連勝中）</span>
-                            </div>
-                                <span class="barca-updated-at">最終更新: 2026-12-29</span>
-                            <span class="barca-swipe-hint">横にスワイプ &rarr;</span>
-                        </div>
-
-                        <div class="barca-summary-grid">
-                            <a href="https://barca.fm/schedule/" class="barca-summary-card barca-summary-card--schedule">
-                                <div class="barca-summary-card__label">次の試合</div>
-                                    <div class="barca-summary-card__meta">ラ・リーガ 第18節</div>
-                                    <div class="barca-summary-card__main">vs エスパニョール (A)</div>
-                                    <div class="barca-summary-card__sub">
-                                        <span class="barca-summary-time">2027-01-03 (日) 05:00</span>
-                                            <span class="barca-summary-note">カタルーニャ・ダービー（年明け初戦）</span>
-                                    </div>
-                                <div class="barca-summary-card__footer">日程・結果一覧を見る &rarr;</div>
-                            </a>
-
-                            <a href="https://barca.fm/injuries/" class="barca-summary-card barca-summary-card--injuries">
-                                <div class="barca-summary-card__label">負傷者・出場停止</div>
-                                <div class="barca-summary-counts">
-                                    <span class="barca-count-badge barca-count-badge--out">離脱・確認中 5名</span>
-                                    <span class="barca-count-badge barca-count-badge--susp">出場停止 2名</span>
+                    <div class="col-lg-8 col-lg-offset-2 col-md-10 col-md-offset-1">
+                        <div class="barca-briefing">
+                            <div class="barca-briefing__masthead">
+                                <div class="barca-briefing__masthead-main">
+                                    <span class="barca-briefing__crest" aria-hidden="true"></span>
+                                    <h2 class="barca-briefing__title">チーム最新状況</h2>
+                                        <span class="barca-briefing__masthead-sep" aria-hidden="true"></span>
+                                        <span class="barca-briefing__league">ラ・リーガ首位（勝ち点51・公式戦12連勝中）</span>
                                 </div>
-                                    <ul class="barca-summary-list">
-                                            <li>
-                                                <span class="barca-summary-list__name">ラミン・ヤマル</span>
-                                                <span class="barca-badge barca-badge--recovering">復帰濃厚</span>
-                                            </li>
-                                            <li>
-                                                <span class="barca-summary-list__name">ジョアン・ガルシア</span>
-                                                <span class="barca-badge barca-badge--doubt">出場微妙</span>
-                                            </li>
-                                            <li>
-                                                <span class="barca-summary-list__name">アンドレアス・クリステンセン</span>
-                                                <span class="barca-badge barca-badge--doubt">練習復帰予定</span>
-                                            </li>
-                                    </ul>
-                                <div class="barca-summary-card__footer">負傷者リストを見る &rarr;</div>
+                                    <time class="barca-briefing__updated" datetime="2026-12-29">更新 2026-12-29</time>
+                            </div>
+
+                            <a href="https://barca.fm/schedule/" class="barca-briefing__match">
+                                <div class="barca-briefing__match-info">
+                                    <div class="barca-briefing__match-meta">
+                                        <span class="barca-briefing__eyebrow barca-briefing__eyebrow--garnet">NEXT MATCH</span>
+                                            <span class="barca-briefing__slash" aria-hidden="true">/</span>
+                                            <span class="barca-briefing__comp">ラ・リーガ 第18節</span>
+                                    </div>
+                                        <div class="barca-briefing__fixture">
+                                            <span class="barca-briefing__vs">vs</span>
+                                            <span class="barca-briefing__opponent">エスパニョール</span>
+                                            <span class="barca-venue-tag barca-venue-tag--away">AWAY</span>
+                                        </div>
+                                            <div class="barca-briefing__match-detail">
+<span>RCDEスタジアム</span><span class="barca-briefing__dot" aria-hidden="true">·</span><span>カタルーニャ・ダービー（年明け初戦）</span>                                            </div>
+                                </div>
+                                <div class="barca-briefing__match-schedule">
+                                        <div class="barca-briefing__kickoff-wrap">
+                                            <div class="barca-briefing__kickoff">2027-01-03 (日) 05:00</div>
+                                                <div class="barca-briefing__kickoff-local">現地 1/2 (土) 21:00 CET</div>
+                                        </div>
+                                    <span class="barca-briefing__more">日程・結果 <svg class="barca-briefing__arrow" width="13" height="13" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 6H9.5M9.5 6L6.5 3M9.5 6L6.5 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                                </div>
                             </a>
 
-                            <a href="https://barca.fm/transfers/" class="barca-summary-card barca-summary-card--transfers">
-                                <div class="barca-summary-card__label">移籍情報・噂</div>
-                                    <div class="barca-summary-card__headline">1月補強は原則なし方針（フリック監督）／夏に向け左CB・RB・CFを調査</div>
-                                    <ul class="barca-summary-list">
-                                            <li>
-                                                <span class="barca-summary-list__name">ニコ・シュロッターベック</span>
-                                                <span class="barca-badge barca-badge--rumor">関心・夏向け</span>
-                                            </li>
-                                            <li>
-                                                <span class="barca-summary-list__name">アレハンドロ・バルデ</span>
-                                                <span class="barca-badge barca-badge--stay">冬残留方針</span>
-                                            </li>
-                                    </ul>
-                                <div class="barca-summary-card__footer">移籍噂まとめを見る &rarr;</div>
-                            </a>
+                            <div class="barca-briefing__columns">
+                                <a href="https://barca.fm/injuries/" class="barca-briefing__col barca-briefing__col--injuries">
+                                    <div class="barca-briefing__col-head">
+                                        <span class="barca-briefing__eyebrow">負傷者・出場停止</span>
+                                        <span class="barca-briefing__more">一覧 <svg class="barca-briefing__arrow" width="13" height="13" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 6H9.5M9.5 6L6.5 3M9.5 6L6.5 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                                    </div>
+                                    <div class="barca-briefing__metrics">
+                                        <span class="barca-briefing__metric"><strong class="barca-briefing__metric-num barca-briefing__metric-num--alert">5</strong><span class="barca-briefing__metric-label">名 離脱・確認中</span></span>
+                                        <span class="barca-briefing__metric-sep" aria-hidden="true"></span>
+                                        <span class="barca-briefing__metric"><strong class="barca-briefing__metric-num">2</strong><span class="barca-briefing__metric-label">名 出場停止</span></span>
+                                    </div>
+                                        <ul class="barca-briefing__list">
+                                                <li>
+                                                    <span class="barca-briefing__player">
+<span class="barca-briefing__pos">FW</span>                                                        <span class="barca-briefing__name">ラミン・ヤマル</span>
+                                                    </span>
+                                                    <span class="barca-status-dot barca-status-dot--recovering">復帰濃厚</span>
+                                                </li>
+                                                <li>
+                                                    <span class="barca-briefing__player">
+<span class="barca-briefing__pos">GK</span>                                                        <span class="barca-briefing__name">ジョアン・ガルシア</span>
+                                                    </span>
+                                                    <span class="barca-status-dot barca-status-dot--doubt">出場微妙</span>
+                                                </li>
+                                                <li>
+                                                    <span class="barca-briefing__player">
+<span class="barca-briefing__pos">DF</span>                                                        <span class="barca-briefing__name">アンドレアス・クリステンセン</span>
+                                                    </span>
+                                                    <span class="barca-status-dot barca-status-dot--doubt">練習復帰予定</span>
+                                                </li>
+                                        </ul>
+                                </a>
+
+                                <a href="https://barca.fm/transfers/" class="barca-briefing__col barca-briefing__col--transfers">
+                                    <div class="barca-briefing__col-head">
+                                        <span class="barca-briefing__col-head-group">
+                                            <span class="barca-briefing__eyebrow">移籍情報・噂</span>
+                                                <span class="barca-briefing__window">2027年冬・夏</span>
+                                        </span>
+                                        <span class="barca-briefing__more">まとめ <svg class="barca-briefing__arrow" width="13" height="13" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 6H9.5M9.5 6L6.5 3M9.5 6L6.5 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                                    </div>
+                                        <p class="barca-briefing__headline">1月補強は原則なし方針（フリック監督）／夏に向け左CB・RB・CFを調査</p>
+                                        <ul class="barca-briefing__list">
+                                                <li>
+                                                    <span class="barca-briefing__player">
+                                                        <span class="barca-dir-tag barca-dir-tag--in">IN</span>
+                                                        <span class="barca-briefing__name">ニコ・シュロッターベック</span>
+                                                    </span>
+                                                    <span class="barca-status-dot barca-status-dot--rumor">関心・夏向け</span>
+                                                </li>
+                                                <li>
+                                                    <span class="barca-briefing__player">
+                                                        <span class="barca-dir-tag barca-dir-tag--out">OUT</span>
+                                                        <span class="barca-briefing__name">アレハンドロ・バルデ</span>
+                                                    </span>
+                                                    <span class="barca-status-dot barca-status-dot--stay">冬残留方針</span>
+                                                </li>
+                                        </ul>
+                                </a>
+                            </div>
                         </div>
                     </div>
                 </div>

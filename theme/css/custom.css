@@ -8,11 +8,18 @@
   --barca-muted: #64748b;
   --barca-border: #e2e8f0;
   --barca-text: #1e293b;
+  --barca-ink: #14181f;
+  --barca-ink-body: #2c323b;
+  --barca-ink-muted: #5c6370;
+  --barca-paper: #f6f5f1;
+  --barca-paper-hover: #efede6;
+  --barca-rule: #e5e2da;
+  --barca-rule-subtle: #efede7;
 }
 
 /* Typography refinement for Japanese + Latin mix */
 body {
-  font-family: 'Open Sans', 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Meiryo', sans-serif;
+  font-family: 'Open Sans', 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Yu Gothic', 'Noto Sans CJK JP', 'Meiryo', sans-serif;
   color: var(--barca-text);
   font-size: 16px;
   line-height: 1.75;
@@ -21,7 +28,7 @@ body {
 
 h1, h2, h3, h4, h5, h6,
 .navbar-custom {
-  font-family: 'Open Sans', 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Meiryo', sans-serif;
+  font-family: 'Open Sans', 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Yu Gothic', 'Noto Sans CJK JP', 'Meiryo', sans-serif;
 }
 
 /* Header overlay for clear white text contrast over Camp Nou image */
@@ -108,10 +115,6 @@ h1, h2, h3, h4, h5, h6,
   }
 }
 
-.barca-swipe-hint {
-  display: none;
-}
-
 @media only screen and (max-width: 767px) {
   .navbar-custom {
     background-color: #ffffff;
@@ -146,7 +149,7 @@ h1, h2, h3, h4, h5, h6,
 }
 
 /* Reset clean-blog aggressive paragraph margins inside new UI components */
-.barca-summary-section p,
+.barca-briefing-section p,
 .barca-info-page p,
 .barca-podcast-banner p {
   margin: 0;
@@ -163,49 +166,17 @@ h1, h2, h3, h4, h5, h6,
 }
 
 .barca-episodes-title {
-  margin-top: 8px;
-  margin-bottom: 16px;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--barca-ink-muted);
   padding-bottom: 10px;
-  border-bottom: 2px solid var(--barca-border);
-  position: relative;
+  border-bottom: 1px solid var(--barca-rule);
+  margin: 0 0 8px;
 }
 
-.barca-episodes-title::after {
-  content: '';
-  position: absolute;
-  left: 0;
-  bottom: -2px;
-  width: 64px;
-  height: 2px;
-  background: linear-gradient(90deg, var(--barca-blue), var(--barca-garnet));
-}
-
-/* Top Page Summary Section */
-.barca-summary-section {
-  background-color: var(--barca-surface-alt);
-  border-top: 1px solid var(--barca-border);
-  border-bottom: 1px solid var(--barca-border);
-  padding: 28px 0 34px;
-  margin-top: -36px;
-  margin-bottom: 36px;
-}
-
-.barca-summary-header {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px 16px;
-  margin-bottom: 18px;
-}
-
-.barca-summary-heading-group {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 10px;
-}
-
+/* Shared pills & meta labels (used on fixed pages) */
 .barca-summary-pill,
 .barca-meta-pill {
   display: inline-flex;
@@ -233,95 +204,6 @@ h1, h2, h3, h4, h5, h6,
   font-weight: 600;
 }
 
-.barca-summary-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 20px;
-}
-
-.barca-summary-card {
-  display: flex;
-  flex-direction: column;
-  background-color: var(--barca-surface);
-  border: 1px solid var(--barca-border);
-  border-top: 3px solid var(--barca-blue);
-  border-radius: 8px;
-  padding: 18px 20px;
-  color: var(--barca-text);
-  text-decoration: none;
-  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
-  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
-}
-
-.barca-summary-card:hover,
-.barca-summary-card:focus {
-  text-decoration: none;
-  color: var(--barca-text);
-  transform: translateY(-2px);
-  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.08);
-}
-
-.barca-summary-card--schedule {
-  border-top-color: var(--barca-blue);
-}
-
-.barca-summary-card--injuries {
-  border-top-color: var(--barca-garnet);
-}
-
-.barca-summary-card--transfers {
-  border-top-color: var(--barca-gold);
-}
-
-.barca-summary-card__label {
-  font-size: 12px;
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: var(--barca-muted);
-  margin-bottom: 10px;
-}
-
-.barca-summary-card__meta {
-  font-size: 12px;
-  font-weight: 700;
-  color: var(--barca-blue);
-  margin-bottom: 4px;
-}
-
-.barca-summary-card__main {
-  font-size: 18px;
-  font-weight: 800;
-  color: var(--barca-dark);
-  line-height: 1.35;
-  margin-bottom: 8px;
-}
-
-.barca-summary-card__sub {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  font-size: 13px;
-  color: var(--barca-muted);
-}
-
-.barca-summary-time {
-  font-weight: 700;
-  color: var(--barca-text);
-}
-
-.barca-summary-note {
-  font-size: 12px;
-  color: var(--barca-muted);
-}
-
-.barca-summary-counts {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-bottom: 10px;
-}
-
 .barca-count-badge {
   display: inline-flex;
   align-items: center;
@@ -346,57 +228,466 @@ h1, h2, h3, h4, h5, h6,
   color: #15803d;
 }
 
-.barca-summary-card__headline {
-  font-size: 14px;
-  font-weight: 700;
-  color: var(--barca-dark);
-  line-height: 1.45;
-  margin-bottom: 10px;
+/* Top Page Editorial Matchday Briefing */
+.barca-briefing-section {
+  margin: 0 0 42px;
 }
 
-.barca-summary-list {
+.barca-briefing {
+  background-color: #ffffff;
+  border: 1px solid var(--barca-rule);
+  border-top: 2px solid var(--barca-ink);
+  border-radius: 2px;
+}
+
+.barca-briefing__masthead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  padding: 12px 22px;
+  border-bottom: 1px solid var(--barca-rule);
+}
+
+.barca-briefing__masthead-main {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.barca-briefing__crest {
+  width: 3px;
+  height: 14px;
+  border-radius: 1px;
+  background: linear-gradient(180deg, var(--barca-blue) 50%, var(--barca-garnet) 50%);
+  flex-shrink: 0;
+}
+
+.barca-briefing__title {
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: var(--barca-ink);
+  margin: 0;
+  line-height: 1.3;
+}
+
+.barca-briefing__masthead-sep {
+  width: 1px;
+  height: 12px;
+  background-color: #d4d0c7;
+  flex-shrink: 0;
+}
+
+.barca-briefing__league {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--barca-blue);
+  line-height: 1.4;
+}
+
+.barca-briefing__updated {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--barca-ink-muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* Row 1: Next Match Feature */
+.barca-briefing__match {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 20px 22px;
+  background-color: var(--barca-paper);
+  border-bottom: 1px solid var(--barca-rule);
+  color: var(--barca-ink);
+  text-decoration: none;
+  transition: background-color 0.16s ease;
+}
+
+.barca-briefing__match:hover,
+.barca-briefing__match:focus {
+  background-color: var(--barca-paper-hover);
+  color: var(--barca-ink);
+  text-decoration: none;
+}
+
+.barca-briefing__match:focus-visible,
+.barca-briefing__col:focus-visible {
+  outline: 2px solid var(--barca-blue);
+  outline-offset: -2px;
+}
+
+.barca-briefing__match-info {
+  min-width: 0;
+}
+
+.barca-briefing__match-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 4px;
+}
+
+.barca-briefing__eyebrow {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--barca-ink-muted);
+  line-height: 1.3;
+}
+
+.barca-briefing__eyebrow--garnet {
+  color: var(--barca-garnet);
+}
+
+.barca-briefing__slash {
+  font-size: 11px;
+  color: #b4afa3;
+}
+
+.barca-briefing__comp {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--barca-ink-muted);
+  line-height: 1.3;
+}
+
+.barca-briefing__fixture {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  row-gap: 4px;
+}
+
+.barca-briefing__vs {
+  font-family: 'Lora', Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+  font-size: 18px;
+  color: var(--barca-ink-muted);
+  margin-right: 5px;
+}
+
+.barca-briefing__opponent {
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.015em;
+  color: var(--barca-ink);
+  line-height: 1.25;
+}
+
+.barca-venue-tag {
+  display: inline-block;
+  padding: 2px 6px;
+  margin-left: 8px;
+  border-radius: 2px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  line-height: 1.2;
+  vertical-align: 3px;
+}
+
+.barca-venue-tag--home {
+  color: var(--barca-blue);
+  border: 1px solid rgba(0, 77, 152, 0.35);
+  background-color: rgba(0, 77, 152, 0.05);
+}
+
+.barca-venue-tag--away {
+  color: #4f5662;
+  border: 1px solid #cbc7bc;
+  background-color: transparent;
+}
+
+.barca-venue-tag--neutral {
+  color: #6b21a8;
+  border: 1px solid rgba(107, 33, 168, 0.3);
+  background-color: rgba(107, 33, 168, 0.04);
+}
+
+.barca-briefing__match-detail {
+  margin-top: 6px;
+  font-size: 12.5px;
+  color: var(--barca-ink-muted);
+  line-height: 1.45;
+}
+
+.barca-briefing__dot {
+  margin: 0 6px;
+  color: #b4afa3;
+}
+
+.barca-briefing__match-schedule {
+  text-align: right;
+  flex-shrink: 0;
+}
+
+.barca-briefing__kickoff {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--barca-ink);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.35;
+}
+
+.barca-briefing__kickoff-local {
+  font-size: 11.5px;
+  color: var(--barca-ink-muted);
+  font-variant-numeric: tabular-nums;
+  margin-top: 2px;
+  line-height: 1.35;
+}
+
+.barca-briefing__more {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--barca-blue);
+  line-height: 1.3;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: color 0.16s ease;
+}
+
+.barca-briefing__match-schedule .barca-briefing__more {
+  margin-top: 10px;
+}
+
+.barca-briefing__arrow {
+  transition: transform 0.16s ease;
+}
+
+.barca-briefing__match:hover .barca-briefing__arrow,
+.barca-briefing__match:focus .barca-briefing__arrow,
+.barca-briefing__col:hover .barca-briefing__arrow,
+.barca-briefing__col:focus .barca-briefing__arrow {
+  transform: translateX(3px);
+}
+
+/* Row 2: 2-Column Editorial Split */
+.barca-briefing__columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+.barca-briefing__col {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 18px 22px 20px;
+  background-color: #ffffff;
+  color: var(--barca-ink);
+  text-decoration: none;
+  transition: background-color 0.16s ease;
+}
+
+.barca-briefing__col--injuries {
+  border-right: 1px solid var(--barca-rule);
+}
+
+.barca-briefing__col:hover,
+.barca-briefing__col:focus {
+  background-color: #faf9f6;
+  color: var(--barca-ink);
+  text-decoration: none;
+}
+
+.barca-briefing__col:hover .barca-briefing__more,
+.barca-briefing__col:focus .barca-briefing__more {
+  color: var(--barca-blue);
+}
+
+.barca-briefing__col-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.barca-briefing__col-head-group {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  min-width: 0;
+}
+
+.barca-briefing__window {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--barca-ink-muted);
+  white-space: nowrap;
+}
+
+.barca-briefing__col .barca-briefing__more {
+  color: var(--barca-ink-muted);
+}
+
+.barca-briefing__metrics {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 14px;
+  margin-bottom: 12px;
+}
+
+.barca-briefing__metric {
+  display: inline-flex;
+  align-items: baseline;
+}
+
+.barca-briefing__metric-num {
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  color: var(--barca-ink);
+}
+
+.barca-briefing__metric-num--alert {
+  color: var(--barca-garnet);
+}
+
+.barca-briefing__metric-label {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--barca-ink-muted);
+  margin-left: 3px;
+}
+
+.barca-briefing__metric-sep {
+  width: 1px;
+  height: 14px;
+  background-color: var(--barca-rule);
+  align-self: center;
+}
+
+.barca-briefing__headline {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--barca-ink-body);
+  line-height: 1.55;
+  margin: 0 0 12px;
+}
+
+.barca-briefing__list {
   list-style: none;
   margin: 0;
   padding: 0;
 }
 
-.barca-summary-list li {
+.barca-briefing__list li {
   display: flex;
-  align-items: center;
+  align-items: baseline;
   justify-content: space-between;
-  gap: 8px;
+  gap: 10px;
+  padding: 7px 0;
+  border-top: 1px solid var(--barca-rule-subtle);
   font-size: 13px;
-  padding: 5px 0;
-  border-top: 1px dashed var(--barca-border);
+  line-height: 1.45;
 }
 
-.barca-summary-list li:first-child {
-  border-top: none;
-  padding-top: 0;
+.barca-briefing__list li:last-child {
+  padding-bottom: 0;
 }
 
-.barca-summary-list__name {
+.barca-briefing__player {
+  display: flex;
+  align-items: baseline;
+  min-width: 0;
+  gap: 6px;
+}
+
+.barca-briefing__pos {
+  font-size: 10px;
+  font-weight: 700;
+  color: #7a818d;
+  width: 22px;
+  flex-shrink: 0;
+  letter-spacing: 0.03em;
+}
+
+.barca-dir-tag {
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  width: 28px;
+  flex-shrink: 0;
+}
+
+.barca-dir-tag--in {
+  color: var(--barca-blue);
+}
+
+.barca-dir-tag--out {
+  color: var(--barca-garnet);
+}
+
+.barca-briefing__name {
   font-weight: 600;
-  color: var(--barca-text);
+  color: var(--barca-ink);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
-.barca-summary-card__footer {
-  margin-top: auto;
-  padding-top: 14px;
+.barca-briefing__empty {
   font-size: 13px;
-  font-weight: 700;
-  color: var(--barca-blue);
+  color: var(--barca-ink-muted);
 }
 
-.barca-summary-card--injuries .barca-summary-card__footer {
-  color: var(--barca-garnet);
+.barca-status-dot {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--barca-ink-muted);
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
-.barca-summary-card--transfers .barca-summary-card__footer {
-  color: #9a6700;
+.barca-status-dot::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: #686f7a;
+  flex-shrink: 0;
+}
+
+.barca-status-dot--out::before {
+  background-color: var(--barca-garnet);
+}
+
+.barca-status-dot--doubt::before {
+  background-color: #c27803;
+}
+
+.barca-status-dot--recovering::before,
+.barca-status-dot--stay::before {
+  background-color: var(--barca-blue);
+}
+
+.barca-status-dot--returned::before,
+.barca-status-dot--confirmed::before {
+  background-color: #1e7e4f;
+}
+
+.barca-status-dot--rumor::before {
+  background-color: #686f7a;
 }
 
 /* Fixed Info Pages */
@@ -788,17 +1079,13 @@ h1, h2, h3, h4, h5, h6,
 
 /* Responsive Breakpoints */
 @media only screen and (min-width: 768px) and (max-width: 991px) {
-  .barca-summary-grid {
-    grid-template-columns: repeat(3, 1fr);
-    gap: 14px;
+  .barca-briefing__masthead {
+    padding: 12px 18px;
   }
 
-  .barca-summary-card {
-    padding: 14px 14px;
-  }
-
-  .barca-summary-section {
-    padding: 22px 0 26px;
+  .barca-briefing__match,
+  .barca-briefing__col {
+    padding: 16px 18px;
   }
 }
 
@@ -839,17 +1126,6 @@ h1, h2, h3, h4, h5, h6,
     font-size: 15px;
   }
 
-  .barca-summary-section {
-    margin-top: -24px;
-    margin-bottom: 20px;
-    padding: 14px 0 16px;
-  }
-
-  .barca-summary-header {
-    margin-bottom: 10px;
-    gap: 6px 10px;
-  }
-
   .barca-section-title {
     font-size: 18px;
   }
@@ -863,63 +1139,91 @@ h1, h2, h3, h4, h5, h6,
     font-size: 11px;
   }
 
-  .barca-swipe-hint {
-    display: inline-flex;
-    align-items: center;
-    font-size: 11px;
-    font-weight: 700;
-    color: var(--barca-blue);
-    margin-left: auto;
+  .barca-briefing-section {
+    margin: 0 0 28px;
   }
 
-  .barca-summary-grid {
-    display: flex;
-    flex-direction: row;
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    -webkit-overflow-scrolling: touch;
+  .barca-briefing__masthead {
+    padding: 11px 16px;
+    gap: 6px 12px;
+    align-items: baseline;
+  }
+
+  .barca-briefing__masthead-main {
+    display: contents;
+  }
+
+  .barca-briefing__crest {
+    order: 0;
+    align-self: center;
+    margin-right: -4px;
+  }
+
+  .barca-briefing__title {
+    order: 1;
+    margin-right: auto;
+  }
+
+  .barca-briefing__updated {
+    order: 2;
+    font-size: 11px;
+  }
+
+  .barca-briefing__masthead-sep {
+    display: none;
+  }
+
+  .barca-briefing__league {
+    order: 3;
+    flex-basis: 100%;
+    font-size: 12.5px;
+  }
+
+  .barca-briefing__match {
+    flex-direction: column;
+    align-items: stretch;
     gap: 12px;
-    padding: 2px 2px 8px;
-    margin: 0 -2px;
-    scrollbar-width: thin;
+    padding: 16px;
   }
 
-  .barca-summary-card {
-    flex: 0 0 82%;
-    max-width: 300px;
-    scroll-snap-align: start;
-    padding: 14px 16px;
+  .barca-briefing__opponent {
+    font-size: 19px;
   }
 
-  .barca-summary-card__label {
-    margin-bottom: 6px;
-    font-size: 11px;
-  }
-
-  .barca-summary-card__main {
-    font-size: 16px;
-    margin-bottom: 6px;
-  }
-
-  .barca-summary-card__headline {
-    font-size: 13px;
-    margin-bottom: 6px;
-  }
-
-  .barca-summary-list li {
-    font-size: 12px;
-    padding: 4px 0;
-  }
-
-  .barca-summary-card__footer {
+  .barca-briefing__match-schedule {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 12px;
+    text-align: left;
     padding-top: 10px;
-    font-size: 12px;
+    border-top: 1px solid var(--barca-rule);
+  }
+
+  .barca-briefing__match-schedule .barca-briefing__more {
+    margin-top: 0;
+  }
+
+  .barca-briefing__kickoff {
+    font-size: 14px;
+  }
+
+  .barca-briefing__columns {
+    grid-template-columns: 1fr;
+  }
+
+  .barca-briefing__col {
+    padding: 16px;
+  }
+
+  .barca-briefing__col--injuries {
+    border-right: none;
+    border-bottom: 1px solid var(--barca-rule);
   }
 
   .barca-episodes-title {
     margin-top: 0;
-    margin-bottom: 10px;
+    margin-bottom: 6px;
   }
 
   .post-preview > a > .post-title {
