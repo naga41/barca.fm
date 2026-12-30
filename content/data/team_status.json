@@ -413,5 +413,52 @@
         "source_url": "https://www.goal.com/en/news/key-changes-fifa-hands-barcelona-a-new-weapon-to-protect-la-masia-gems/bltad81f6db6bc65eb1"
       }
     ]
+  },
+  "broadcasts": {
+    "season": "2026-27",
+    "note": "配信・放送予定は変更される場合があります。最新情報は各サービスの公式サイトをご確認ください。",
+    "competitions": [
+      {
+        "key": "laliga",
+        "match_keywords": ["ラ・リーガ"],
+        "competition": "ラ・リーガ 1部",
+        "services": ["U-NEXT", "DAZN"],
+        "detail": "U-NEXT（サッカーパック）および DAZN で全試合ライブ配信・見逃し配信",
+        "links": [
+          {"label": "U-NEXT サッカーパック", "url": "https://www.video.unext.jp/lp/football_pack"},
+          {"label": "DAZN", "url": "https://www.dazn.com/ja-JP/home"}
+        ]
+      },
+      {
+        "key": "ucl",
+        "match_keywords": ["UEFA CL", "チャンピオンズリーグ"],
+        "competition": "UEFA チャンピオンズリーグ",
+        "services": ["WOWOW"],
+        "detail": "WOWOW / WOWOWオンデマンドでリーグフェーズ〜決勝まで独占放送・ライブ配信",
+        "links": [
+          {"label": "WOWOW 欧州サッカー", "url": "https://www.wowow.co.jp/sports/clel/"}
+        ]
+      },
+      {
+        "key": "copa",
+        "match_keywords": ["コパ・デル・レイ"],
+        "competition": "コパ・デル・レイ（国王杯）",
+        "services": ["U-NEXT"],
+        "detail": "U-NEXT（サッカーパック）で独占ライブ配信",
+        "links": [
+          {"label": "U-NEXT サッカーパック", "url": "https://www.video.unext.jp/lp/football_pack"}
+        ]
+      },
+      {
+        "key": "supercopa",
+        "match_keywords": ["スーペルコパ"],
+        "competition": "スーペルコパ・デ・エスパーニャ",
+        "services": ["U-NEXT"],
+        "detail": "U-NEXT（サッカーパック）で独占ライブ配信",
+        "links": [
+          {"label": "U-NEXT サッカーパック", "url": "https://www.video.unext.jp/lp/football_pack"}
+        ]
+      }
+    ]
   }
 }

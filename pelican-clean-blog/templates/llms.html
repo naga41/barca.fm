@@ -1,0 +1,61 @@
+{% set base_url = SITEURL or CANONICAL_SITEURL %}# {{ SITENAME }}
+
+> {{ SITE_DESCRIPTION or SITESUBTITLE }}
+
+{% if TEAM_STATUS %}
+- 最終更新日: {{ TEAM_STATUS.updated_at }}
+{% if TEAM_STATUS.season %}- シーズン: {{ TEAM_STATUS.season }}{{ '\n' }}{% endif %}
+{% if TEAM_STATUS.league_summary %}- チーム状況: {{ TEAM_STATUS.league_summary }}{{ '\n' }}{% endif %}
+{% endif %}
+
+## 主要ページ
+
+- [トップ（Podcastエピソード一覧・最新ブリーフィング）]({{ base_url }}/)
+{% for p in pages %}
+- [{{ p.title }}]({{ base_url }}/{{ p.url }}): {{ p.description or p.subtitle or '' }}
+{% endfor %}
+
+## 構造化データ・フィード
+
+- [team_status.json（日程・結果・負傷者・出場停止・移籍噂・日本での視聴先・一次ソースURL）]({{ base_url }}/data/team_status.json)
+{% if FEED_ALL_ATOM %}- [Atom フィード（エピソード更新情報）]({{ base_url }}/{{ FEED_ALL_ATOM }}){{ '\n' }}{% endif %}
+- [XML サイトマップ]({{ base_url }}/sitemap.xml)
+
+{% if TEAM_STATUS %}
+## チーム最新状況スナップショット
+
+{% set upcoming = TEAM_STATUS.schedule.upcoming if TEAM_STATUS.schedule and TEAM_STATUS.schedule.upcoming else [] %}
+{% if upcoming %}
+{% set next_match = upcoming[0] %}
+- 次戦: {{ next_match.date_jst }} {{ next_match.competition }} vs {{ next_match.opponent }} ({{ next_match.venue }}){% if next_match.stadium %} / {{ next_match.stadium }}{% endif %}{% if next_match.note %} — {{ next_match.note }}{% endif %}{{ '\n' }}
+{% endif %}
+{% set injuries_out = TEAM_STATUS.injuries.out if TEAM_STATUS.injuries and TEAM_STATUS.injuries.out else [] %}
+{% set suspended = TEAM_STATUS.injuries.suspended if TEAM_STATUS.injuries and TEAM_STATUS.injuries.suspended else [] %}
+- 負傷・確認中: {{ injuries_out|length }}名{% if injuries_out %}（{% for item in injuries_out %}{{ item.player }}: {{ item.status_label }}{% if not loop.last %}, {% endif %}{% endfor %}）{% endif %}{{ '\n' }}
+- 出場停止: {{ suspended|length }}名{% if suspended %}（{% for item in suspended %}{{ item.player }}: {{ item.competition }}{% if not loop.last %}, {% endif %}{% endfor %}）{% endif %}{{ '\n' }}
+{% if TEAM_STATUS.transfers and TEAM_STATUS.transfers.headline %}
+- 補強方針・噂: {{ TEAM_STATUS.transfers.headline }}{{ '\n' }}
+{% endif %}
+{% if TEAM_STATUS.broadcasts and TEAM_STATUS.broadcasts.competitions %}
+
+## 日本での試合視聴先（{{ TEAM_STATUS.broadcasts.season }}）
+
+{% for b in TEAM_STATUS.broadcasts.competitions %}
+- {{ b.competition }}: {{ b.services|join(' / ') }}（{{ b.detail }}）
+{% endfor %}
+{% endif %}
+{% endif %}
+
+## 最新エピソード（直近10件）
+
+{% for a in articles[:10] %}
+- [{{ a.title|striptags|trim }}]({{ base_url }}/{{ a.url }}) ({{ a.date.strftime('%Y-%m-%d') }}){% if a.summary %}: {{ a.summary|striptags|replace('\n', ' ')|trim }}{% endif %}{{ '\n' }}
+{% endfor %}
+{% if LINKS %}
+
+## ポッドキャスト配信プラットフォーム
+
+{% for name, url in LINKS %}
+- [{{ name }}]({{ url }})
+{% endfor %}
+{% endif %}

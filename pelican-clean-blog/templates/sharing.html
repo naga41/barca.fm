@@ -1,1 +1,19 @@
-{# Social sharing placeholder (AddThis was discontinued in 2023) #}
+{% set base_url = SITEURL or CANONICAL_SITEURL %}
+{% set share_path = article.url if article else (page.url if page else '') %}
+{% set share_url = base_url ~ '/' ~ share_path if share_path else base_url ~ '/' %}
+{% set share_title = ((article.title|striptags|trim) ~ ' - ' ~ SITENAME) if article else ((page.title ~ ' - ' ~ SITENAME) if page else SITENAME) %}
+<div class="barca-share" aria-label="シェア">
+    <span class="barca-share__label">Share</span>
+    <a class="barca-share__btn barca-share__btn--x"
+       href="https://twitter.com/intent/tweet?text={{ share_title|urlencode }}&amp;url={{ share_url|urlencode }}"
+       target="_blank"
+       rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true" focusable="false"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+        <span>Xでシェア</span>
+    </a>
+    <button type="button" class="barca-share__btn barca-share__btn--copy" data-copy-url="{{ share_url }}">
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+        <span data-copy-label>URLをコピー</span>
+    </button>
+    <span class="sr-only" data-copy-status aria-live="polite"></span>
+</div>

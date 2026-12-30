@@ -9,13 +9,15 @@ SITENAME = 'barca.fm'
 SITEURL = ''
 
 PATH = 'content'
-STATIC_PATHS = ['images', 'extra/CNAME']
+STATIC_PATHS = ['images', 'extra/CNAME', 'data/team_status.json']
 EXTRA_PATH_METADATA = {
     'extra/CNAME': {'path': 'CNAME'},
     }
 
 TIMEZONE = 'Asia/Tokyo'
 DEFAULT_LANG = 'ja_JP'
+CANONICAL_SITEURL = 'https://barca.fm'
+SITE_DESCRIPTION = 'バルサ好きの二人によるFCバルセロナについてのポッドキャスト「barca.fm」。最新の試合日程・結果（日本時間）、負傷者・出場停止情報、移籍噂、エピソードのShow Notesを発信しています。'
 
 # Feed generation is usually not desired when developing
 FEED_ALL_ATOM = None
@@ -24,12 +26,10 @@ TRANSLATION_FEED_ATOM = None
 AUTHOR_FEED_ATOM = None
 AUTHOR_FEED_RSS = None
 
-# Blogroll
+# Podcast subscription links
 LINKS = (
-    ('Anchor', 'https://anchor.fm/barcafm'),
-    ('Apple Podcasts', 'https://itunes.apple.com/us/podcast/barca-fm/id1456396781'),  # noqa: E501
-    ('Google Podcasts', 'https://www.google.com/podcasts?feed=aHR0cHM6Ly9hbmNob3IuZm0vcy85YmE1ZWM0L3BvZGNhc3QvcnNz'),  # noqa: E501
     ('Spotify', 'https://open.spotify.com/show/1mQFwZhuNUK5cawwgc8opB'),
+    ('Apple Podcasts', 'https://podcasts.apple.com/us/podcast/barca-fm/id1456396781'),  # noqa: E501
     ('Overcast', 'https://overcast.fm/itunes1456396781/barca-fm'),
     ('Pocket Casts', 'https://pca.st/mk89'),
 )
@@ -69,6 +69,12 @@ MENUITEMS = (
 )
 ARTICLE_EXCLUDES = ['data']
 PAGE_EXCLUDES = ['data']
+
+# Generated SEO / AI-friendly files
+DIRECT_TEMPLATES = ['index', 'tags', 'categories', 'authors', 'archives', 'sitemap', 'robots', 'llms']
+SITEMAP_SAVE_AS = 'sitemap.xml'
+ROBOTS_SAVE_AS = 'robots.txt'
+LLMS_SAVE_AS = 'llms.txt'
 
 # Load centralized team status data
 _TEAM_STATUS_PATH = os.path.join(

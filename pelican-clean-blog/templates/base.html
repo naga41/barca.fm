@@ -1,5 +1,5 @@
-<!DOCTYPE html>
-<html lang="{{ DEFAULT_LANG }}">
+{% set base_url = SITEURL or CANONICAL_SITEURL %}<!DOCTYPE html>
+<html lang="{{ DEFAULT_LANG|replace('_', '-') }}">
 
 <head>
     {% block head %}
@@ -12,6 +12,13 @@
         {% endif %}
 
         <title>{% block title %}{{ SITENAME }}{% if SITESUBTITLE and SHOW_SITESUBTITLE_IN_HTML %} - {{ SITESUBTITLE }}{% endif %}{% endblock title %}</title>
+        {% block meta_description %}
+        <meta name="description" content="{{ SITE_DESCRIPTION or SITESUBTITLE }}">
+        {% endblock meta_description %}
+        {% block canonical %}
+        <link rel="canonical" href="{{ base_url }}/">
+        {% endblock canonical %}
+        <link rel="sitemap" type="application/xml" title="Sitemap" href="{{ base_url }}/sitemap.xml">
 
     {% for name,link in SOCIAL if name in ['rss', 'rss-square'] %}
         <link href="{{ link }}" type="application/atom+xml" rel="alternate" title="{{ SITENAME }} Full Atom Feed" />
@@ -64,31 +71,36 @@
         <link href='https://fonts.googleapis.com/css?family=Open+Sans:300italic,400italic,600italic,700italic,800italic,400,300,600,700,800' rel='stylesheet' type='text/css'>
     {% endblock head %}
 
-	{% block opengraph %}
-            {% for admin in FACEBOOK_ADMINS %}
-                <meta property="fb:admins" content="{{ admin }}" >
-            {% endfor %}
-            {% for LOC in LOCALE %}
-                <meta property="og:locale" content="{{ LOC }}">
-            {% endfor %}
-		<meta property="og:site_name" content="{{ SITENAME }}">
-	{% endblock opengraph %}
+    {% block opengraph %}
+        <meta property="og:site_name" content="{{ SITENAME }}">
+        <meta property="og:locale" content="{{ DEFAULT_LANG }}">
+        <meta property="og:type" content="website">
+        <meta property="og:url" content="{{ base_url }}/">
+        <meta property="og:title" content="{{ SITENAME }}{% if SITESUBTITLE %} - {{ SITESUBTITLE }}{% endif %}">
+        <meta property="og:description" content="{{ SITE_DESCRIPTION or SITESUBTITLE }}">
+        {% if HEADER_COVER %}
+            <meta property="og:image" content="{{ base_url }}/{{ HEADER_COVER.lstrip('/') }}">
+        {% else %}
+            <meta property="og:image" content="{{ base_url }}/{{ THEME_STATIC_DIR }}/images/home-bg.jpg">
+        {% endif %}
+    {% endblock opengraph %}
     {% block twitter_card %}
         {% for name,link in SOCIAL if name in ['twitter'] %}
             <meta name="twitter:card" content="summary_large_image">
             <meta name="twitter:site" content="@{{ link|replace('http://', 'https://')|replace('https://twitter.com/', '') }}">
-            <meta name="twitter:title" content="{{ SITENAME }}">
-            <meta name="twitter:description" content="{{ SITESUBTITLE|default('View the blog.') }}">
+            <meta name="twitter:title" content="{{ SITENAME }}{% if SITESUBTITLE %} - {{ SITESUBTITLE }}{% endif %}">
+            <meta name="twitter:description" content="{{ SITE_DESCRIPTION or SITESUBTITLE }}">
             {% if HEADER_COVER %}
-                <meta name="twitter:image" content="{{ SITEURL }}/{{ HEADER_COVER }}">
+                <meta name="twitter:image" content="{{ base_url }}/{{ HEADER_COVER.lstrip('/') }}">
             {% else %}
-                <meta name="twitter:image" content="{{ SITEURL }}/{{ THEME_STATIC_DIR }}/images/post-bg.jpg">
+                <meta name="twitter:image" content="{{ base_url }}/{{ THEME_STATIC_DIR }}/images/home-bg.jpg">
             {% endif %}
         {% endfor %}
     {% endblock twitter_card %}
     {% if FAVICON %}
     <link rel="icon" href="/{{FAVICON}}">
     {% endif %}
+    {% block structured_data %}{% endblock structured_data %}
 </head>
 
 {% if page %}

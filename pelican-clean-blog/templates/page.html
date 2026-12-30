@@ -2,6 +2,69 @@
 
 {% block title %}{{ page.title }} - {{ SITENAME }}{% endblock title %}
 
+{% block meta_description %}
+    {% set page_desc = page.description or page.subtitle or (page.summary|striptags|trim if page.summary else '') or SITE_DESCRIPTION or SITESUBTITLE %}
+    <meta name="description" content="{{ page_desc }}">
+{% endblock meta_description %}
+
+{% block canonical %}
+    {% set base_url = SITEURL or CANONICAL_SITEURL %}
+    <link rel="canonical" href="{{ base_url }}/{{ page.url }}">
+{% endblock canonical %}
+
+{% block opengraph %}
+    {% set base_url = SITEURL or CANONICAL_SITEURL %}
+    {% set page_desc = page.description or page.subtitle or (page.summary|striptags|trim if page.summary else '') or SITE_DESCRIPTION or SITESUBTITLE %}
+    <meta property="og:site_name" content="{{ SITENAME }}">
+    <meta property="og:locale" content="{{ DEFAULT_LANG }}">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="{{ base_url }}/{{ page.url }}">
+    <meta property="og:title" content="{{ page.title }} - {{ SITENAME }}">
+    <meta property="og:description" content="{{ page_desc }}">
+    {% if page.header_cover %}
+        <meta property="og:image" content="{{ base_url }}/{{ page.header_cover.lstrip('/') }}">
+    {% elif HEADER_COVER %}
+        <meta property="og:image" content="{{ base_url }}/{{ HEADER_COVER.lstrip('/') }}">
+    {% else %}
+        <meta property="og:image" content="{{ base_url }}/{{ THEME_STATIC_DIR }}/images/home-bg.jpg">
+    {% endif %}
+{% endblock opengraph %}
+
+{% block twitter_card %}
+    {% for name,link in SOCIAL if name in ['twitter'] %}
+        {% set base_url = SITEURL or CANONICAL_SITEURL %}
+        {% set page_desc = page.description or page.subtitle or (page.summary|striptags|trim if page.summary else '') or SITE_DESCRIPTION or SITESUBTITLE %}
+        <meta name="twitter:card" content="summary_large_image">
+        <meta name="twitter:site" content="@{{ link|replace('http://', 'https://')|replace('https://twitter.com/', '') }}">
+        <meta name="twitter:title" content="{{ page.title }} - {{ SITENAME }}">
+        <meta name="twitter:description" content="{{ page_desc }}">
+        {% if page.header_cover %}
+            <meta name="twitter:image" content="{{ base_url }}/{{ page.header_cover.lstrip('/') }}">
+        {% elif HEADER_COVER %}
+            <meta name="twitter:image" content="{{ base_url }}/{{ HEADER_COVER.lstrip('/') }}">
+        {% else %}
+            <meta name="twitter:image" content="{{ base_url }}/{{ THEME_STATIC_DIR }}/images/home-bg.jpg">
+        {% endif %}
+    {% endfor %}
+{% endblock twitter_card %}
+
+{% block structured_data %}
+    {% set base_url = SITEURL or CANONICAL_SITEURL %}
+    {% set page_desc = page.description or page.subtitle or (page.summary|striptags|trim if page.summary else '') or SITE_DESCRIPTION or SITESUBTITLE %}
+    {% set webpage_obj = {
+        "@type": "WebPage",
+        "name": page.title ~ " - " ~ SITENAME,
+        "url": base_url ~ "/" ~ page.url,
+        "description": page_desc,
+        "inLanguage": "ja",
+        "isPartOf": {"@type": "WebSite", "@id": base_url ~ "/#website", "name": SITENAME, "url": base_url ~ "/"}
+    } %}
+    {% if TEAM_STATUS and TEAM_STATUS.updated_at %}
+        {% set _ = webpage_obj.update({"dateModified": TEAM_STATUS.updated_at}) %}
+    {% endif %}
+    <script type="application/ld+json">{{ {"@context": "https://schema.org", "@graph": [webpage_obj]}|tojson }}</script>
+{% endblock structured_data %}
+
 {% block header %}
     <!-- Page Header -->
     {% if page.header_cover %}

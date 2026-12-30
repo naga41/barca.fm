@@ -1277,3 +1277,235 @@ h1, h2, h3, h4, h5, h6,
     width: 100%;
   }
 }
+
+/* Broadcast badges & guide */
+.barca-broadcast-badges {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  align-items: center;
+}
+
+.barca-broadcast-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  line-height: 1.4;
+  background-color: #e2e8f0;
+  color: #334155;
+  white-space: nowrap;
+}
+
+.barca-broadcast-badge--unext {
+  background-color: #111827;
+  color: #ffffff;
+}
+
+.barca-broadcast-badge--dazn {
+  background-color: #facc15;
+  color: #111827;
+}
+
+.barca-broadcast-badge--wowow {
+  background-color: #1d4ed8;
+  color: #ffffff;
+}
+
+.barca-broadcast-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.barca-broadcast-card {
+  border: 1px solid var(--barca-border);
+  border-radius: 8px;
+  padding: 16px 18px;
+  background-color: var(--barca-surface);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.barca-broadcast-card__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.barca-broadcast-card__title {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--barca-dark);
+}
+
+.barca-broadcast-card__detail {
+  font-size: 13px;
+  color: var(--barca-ink-body);
+}
+
+.barca-broadcast-card__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 2px;
+}
+
+.barca-broadcast-note {
+  margin-top: 10px !important;
+  font-size: 12px;
+  color: var(--barca-muted);
+}
+
+/* Share bar */
+.barca-share {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 28px;
+  padding-top: 18px;
+  border-top: 1px solid var(--barca-rule);
+}
+
+.barca-share__label {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--barca-muted);
+  margin-right: 4px;
+}
+
+.barca-share__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--barca-border);
+  background-color: var(--barca-surface);
+  color: var(--barca-ink) !important;
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1.2;
+  text-decoration: none !important;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.barca-share__btn:hover,
+.barca-share__btn:focus {
+  background-color: var(--barca-paper);
+  border-color: var(--barca-blue);
+  color: var(--barca-blue) !important;
+}
+
+.barca-share__btn--x {
+  background-color: #14181f;
+  border-color: #14181f;
+  color: #ffffff !important;
+}
+
+.barca-share__btn--x:hover,
+.barca-share__btn--x:focus {
+  background-color: #004D98;
+  border-color: #004D98;
+  color: #ffffff !important;
+}
+
+.barca-share__btn--copy.is-copied {
+  background-color: #dcfce7;
+  border-color: #86efac;
+  color: #166534 !important;
+}
+
+/* Footer podcast & data links */
+.barca-footer-links {
+  margin-top: 22px;
+  text-align: center;
+}
+
+.barca-footer-links__label {
+  display: block;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--barca-muted);
+  margin-bottom: 10px;
+}
+
+.barca-footer-links__list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+.barca-footer-links__list a {
+  display: inline-block;
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--barca-border);
+  background-color: var(--barca-surface);
+  color: var(--barca-ink) !important;
+  font-size: 12.5px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+}
+
+.barca-footer-links__list a:hover,
+.barca-footer-links__list a:focus {
+  border-color: var(--barca-blue);
+  background-color: var(--barca-paper);
+  color: var(--barca-blue) !important;
+}
+
+.barca-footer-sublinks {
+  margin-top: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px 14px;
+  font-size: 12px;
+}
+
+.barca-footer-sublinks a {
+  color: var(--barca-muted);
+  text-decoration: underline;
+}
+
+.barca-footer-sublinks a:hover,
+.barca-footer-sublinks a:focus {
+  color: var(--barca-blue);
+}
+
+@media only screen and (max-width: 767px) {
+  .barca-broadcast-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .barca-share {
+    margin-top: 22px;
+    gap: 8px;
+  }
+
+  .barca-share__label {
+    flex-basis: 100%;
+    margin-right: 0;
+  }
+}
+

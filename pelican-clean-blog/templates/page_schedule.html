@@ -1,5 +1,50 @@
 {% extends "page.html" %}
 
+{% block structured_data %}
+    {% set base_url = SITEURL or CANONICAL_SITEURL %}
+    {% set page_desc = page.description or page.subtitle or (page.summary|striptags|trim if page.summary else '') or SITE_DESCRIPTION or SITESUBTITLE %}
+    {% set webpage_obj = {
+        "@type": "WebPage",
+        "name": page.title ~ " - " ~ SITENAME,
+        "url": base_url ~ "/" ~ page.url,
+        "description": page_desc,
+        "inLanguage": "ja",
+        "isPartOf": {"@type": "WebSite", "@id": base_url ~ "/#website", "name": SITENAME, "url": base_url ~ "/"}
+    } %}
+    {% if TEAM_STATUS and TEAM_STATUS.updated_at %}
+        {% set _ = webpage_obj.update({"dateModified": TEAM_STATUS.updated_at}) %}
+    {% endif %}
+    {% set graph_items = [webpage_obj] %}
+    {% set upcoming = TEAM_STATUS.schedule.upcoming if TEAM_STATUS and TEAM_STATUS.schedule and TEAM_STATUS.schedule.upcoming else [] %}
+    {% for match in upcoming %}
+        {% if match.date_jst and '頃' not in match.date_jst and '未定' not in match.date_jst and ':' in match.date_jst %}
+            {% set date_part = match.date_jst[:10] %}
+            {% set time_part = match.date_jst.split()[-1] %}
+            {% if date_part|length == 10 and time_part|length == 5 and time_part[2] == ':' %}
+                {% set event_obj = {
+                    "@type": "SportsEvent",
+                    "name": match.competition ~ " FCバルセロナ vs " ~ match.opponent,
+                    "startDate": date_part ~ "T" ~ time_part ~ ":00+09:00",
+                    "eventStatus": "https://schema.org/EventScheduled",
+                    "competitor": [
+                        {"@type": "SportsTeam", "name": "FCバルセロナ"},
+                        {"@type": "SportsTeam", "name": match.opponent}
+                    ],
+                    "url": base_url ~ "/" ~ page.url
+                } %}
+                {% if match.stadium %}
+                    {% set _ = event_obj.update({"location": {"@type": "Place", "name": match.stadium}}) %}
+                {% endif %}
+                {% if match.note %}
+                    {% set _ = event_obj.update({"description": match.note}) %}
+                {% endif %}
+                {% set _ = graph_items.append(event_obj) %}
+            {% endif %}
+        {% endif %}
+    {% endfor %}
+    <script type="application/ld+json">{{ {"@context": "https://schema.org", "@graph": graph_items}|tojson }}</script>
+{% endblock structured_data %}
+
 {% block container_class %}col-lg-10 col-lg-offset-1 col-md-12{% endblock container_class %}
 
 {% block content %}
@@ -23,6 +68,7 @@
         </div>
 
         {% set schedule = TEAM_STATUS.schedule if TEAM_STATUS and TEAM_STATUS.schedule else {} %}
+        {% set broadcasts = TEAM_STATUS.broadcasts if TEAM_STATUS and TEAM_STATUS.broadcasts else {} %}
 
         <section class="barca-info-section">
             <h2 class="barca-info-heading">今後の試合日程</h2>
@@ -35,10 +81,23 @@
                                 <th>大会</th>
                                 <th>対戦相手</th>
                                 <th>会場・備考</th>
+                                <th>視聴先（日本）</th>
                             </tr>
                         </thead>
                         <tbody>
                             {% for match in schedule.upcoming %}
+                                {% set ns = namespace(services=[]) %}
+                                {% if match.broadcast %}
+                                    {% set ns.services = match.broadcast %}
+                                {% elif broadcasts.competitions %}
+                                    {% for comp in broadcasts.competitions %}
+                                        {% for kw in comp.match_keywords %}
+                                            {% if kw in match.competition and not ns.services %}
+                                                {% set ns.services = comp.services %}
+                                            {% endif %}
+                                        {% endfor %}
+                                    {% endfor %}
+                                {% endif %}
                                 <tr>
                                     <td class="barca-col-nowrap">
                                         <div class="barca-primary-text">{{ match.date_jst }}</div>
@@ -60,6 +119,18 @@
                                             <div class="barca-sub-text">{{ match.note }}</div>
                                         {% endif %}
                                     </td>
+                                    <td class="barca-col-nowrap">
+                                        {% if ns.services %}
+                                            <div class="barca-broadcast-badges">
+                                                {% for svc in ns.services %}
+                                                    {% set svc_cls = svc|lower|replace('-', '')|replace(' ', '') %}
+                                                    <span class="barca-broadcast-badge barca-broadcast-badge--{{ svc_cls }}">{{ svc }}</span>
+                                                {% endfor %}
+                                            </div>
+                                        {% else %}
+                                            <span class="barca-sub-text">確認中</span>
+                                        {% endif %}
+                                    </td>
                                 </tr>
                             {% endfor %}
                         </tbody>
@@ -69,6 +140,40 @@
                 <p class="barca-empty-text">現在登録されている試合日程はありません。</p>
             {% endif %}
         </section>
+
+        {% if broadcasts.competitions %}
+            <section class="barca-info-section" id="broadcast-guide" aria-label="日本での放送・配信ガイド">
+                <h2 class="barca-info-heading">日本での放送・配信ガイド{% if broadcasts.season %}（{{ broadcasts.season }}シーズン）{% endif %}</h2>
+                <div class="barca-broadcast-grid">
+                    {% for b in broadcasts.competitions %}
+                        <div class="barca-broadcast-card">
+                            <div class="barca-broadcast-card__head">
+                                <h3 class="barca-broadcast-card__title">{{ b.competition }}</h3>
+                                <div class="barca-broadcast-badges">
+                                    {% for svc in b.services %}
+                                        {% set svc_cls = svc|lower|replace('-', '')|replace(' ', '') %}
+                                        <span class="barca-broadcast-badge barca-broadcast-badge--{{ svc_cls }}">{{ svc }}</span>
+                                    {% endfor %}
+                                </div>
+                            </div>
+                            {% if b.detail %}
+                                <p class="barca-broadcast-card__detail">{{ b.detail }}</p>
+                            {% endif %}
+                            {% if b.links %}
+                                <div class="barca-broadcast-card__links">
+                                    {% for link in b.links %}
+                                        <a href="{{ link.url }}" target="_blank" rel="noopener noreferrer" class="barca-source-link">{{ link.label }}</a>
+                                    {% endfor %}
+                                </div>
+                            {% endif %}
+                        </div>
+                    {% endfor %}
+                </div>
+                {% if broadcasts.note %}
+                    <p class="barca-broadcast-note">{{ broadcasts.note }}</p>
+                {% endif %}
+            </section>
+        {% endif %}
 
         <section class="barca-info-section">
             <h2 class="barca-info-heading">直近の試合結果</h2>
@@ -132,6 +237,7 @@
             {% endif %}
         </section>
 
+        {% include 'sharing.html' %}
         {% include "partials/latest_podcast_banner.html" %}
     </div>
 {% endblock content %}

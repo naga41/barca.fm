@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+{% set base_url = SITEURL or CANONICAL_SITEURL %}
+{% set default_lastmod = TEAM_STATUS.updated_at if TEAM_STATUS and TEAM_STATUS.updated_at else (articles[0].date.strftime('%Y-%m-%d') if articles else '') %}
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>{{ base_url }}/</loc>
+    {% if default_lastmod %}
+    <lastmod>{{ default_lastmod }}</lastmod>
+    {% endif %}
+    <changefreq>daily</changefreq>
+    <priority>1.0</priority>
+  </url>
+  {% for p in pages %}
+  <url>
+    <loc>{{ base_url }}/{{ p.url }}</loc>
+    {% set p_lastmod = TEAM_STATUS.updated_at if TEAM_STATUS and TEAM_STATUS.updated_at else (p.modified or p.date).strftime('%Y-%m-%d') if (p.modified or p.date) else '' %}
+    {% if p_lastmod %}
+    <lastmod>{{ p_lastmod }}</lastmod>
+    {% endif %}
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+  </url>
+  {% endfor %}
+  {% for a in articles %}
+  <url>
+    <loc>{{ base_url }}/{{ a.url }}</loc>
+    <lastmod>{{ (a.modified or a.date).strftime('%Y-%m-%d') }}</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  {% endfor %}
+</urlset>

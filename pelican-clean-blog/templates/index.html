@@ -1,5 +1,74 @@
 {% extends "base.html" %}
 
+{% block canonical %}
+    {% set base_url = SITEURL or CANONICAL_SITEURL %}
+    {% set page_url = base_url ~ '/index' ~ articles_page.number ~ '.html' if articles_page and articles_page.number > 1 else base_url ~ '/' %}
+    <link rel="canonical" href="{{ page_url }}">
+{% endblock canonical %}
+
+{% block opengraph %}
+    {% set base_url = SITEURL or CANONICAL_SITEURL %}
+    {% set page_url = base_url ~ '/index' ~ articles_page.number ~ '.html' if articles_page and articles_page.number > 1 else base_url ~ '/' %}
+    <meta property="og:site_name" content="{{ SITENAME }}">
+    <meta property="og:locale" content="{{ DEFAULT_LANG }}">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="{{ page_url }}">
+    <meta property="og:title" content="{{ SITENAME }}{% if SITESUBTITLE %} - {{ SITESUBTITLE }}{% endif %}">
+    <meta property="og:description" content="{{ SITE_DESCRIPTION or SITESUBTITLE }}">
+    {% if HEADER_COVER %}
+        <meta property="og:image" content="{{ base_url }}/{{ HEADER_COVER.lstrip('/') }}">
+    {% else %}
+        <meta property="og:image" content="{{ base_url }}/{{ THEME_STATIC_DIR }}/images/home-bg.jpg">
+    {% endif %}
+{% endblock opengraph %}
+
+{% block twitter_card %}
+    {% for name,link in SOCIAL if name in ['twitter'] %}
+        {% set base_url = SITEURL or CANONICAL_SITEURL %}
+        <meta name="twitter:card" content="summary_large_image">
+        <meta name="twitter:site" content="@{{ link|replace('http://', 'https://')|replace('https://twitter.com/', '') }}">
+        <meta name="twitter:title" content="{{ SITENAME }}{% if SITESUBTITLE %} - {{ SITESUBTITLE }}{% endif %}">
+        <meta name="twitter:description" content="{{ SITE_DESCRIPTION or SITESUBTITLE }}">
+        {% if HEADER_COVER %}
+            <meta name="twitter:image" content="{{ base_url }}/{{ HEADER_COVER.lstrip('/') }}">
+        {% else %}
+            <meta name="twitter:image" content="{{ base_url }}/{{ THEME_STATIC_DIR }}/images/home-bg.jpg">
+        {% endif %}
+    {% endfor %}
+{% endblock twitter_card %}
+
+{% block structured_data %}
+    {% set base_url = SITEURL or CANONICAL_SITEURL %}
+    {% set same_as = [] %}
+    {% for name, link in SOCIAL %}
+        {% set _ = same_as.append(link) %}
+    {% endfor %}
+    {% for name, link in LINKS %}
+        {% set _ = same_as.append(link) %}
+    {% endfor %}
+    {% set website_obj = {
+        "@type": "WebSite",
+        "@id": base_url ~ "/#website",
+        "name": SITENAME,
+        "url": base_url ~ "/",
+        "description": SITE_DESCRIPTION or SITESUBTITLE,
+        "inLanguage": "ja"
+    } %}
+    {% set podcast_obj = {
+        "@type": "PodcastSeries",
+        "@id": base_url ~ "/#podcast",
+        "name": SITENAME,
+        "url": base_url ~ "/",
+        "description": SITE_DESCRIPTION or SITESUBTITLE,
+        "inLanguage": "ja",
+        "sameAs": same_as
+    } %}
+    {% if FEED_ALL_ATOM %}
+        {% set _ = podcast_obj.update({"webFeed": base_url ~ "/" ~ FEED_ALL_ATOM}) %}
+    {% endif %}
+    <script type="application/ld+json">{{ {"@context": "https://schema.org", "@graph": [website_obj, podcast_obj]}|tojson }}</script>
+{% endblock structured_data %}
+
 {% block header %}
     <!-- Page Header -->
     <!-- Set your background image for this header on the line below. -->

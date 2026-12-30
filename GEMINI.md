@@ -20,14 +20,17 @@
 
 ## チーム状況ページ（日程・負傷者・移籍噂）の更新
 
-トップページの「チーム最新状況」サマリーカードと、以下の固定ページ3種は `content/data/team_status.json` で一元管理されています。
+トップページの「チーム最新状況」サマリーカードと、以下の固定ページ3種、および機械読取用データ（`/data/team_status.json`）は `content/data/team_status.json` で一元管理されています。
 
-*   `/schedule/`（試合日程・結果）
+*   `/schedule/`（試合日程・結果・日本での視聴先ガイド）
 *   `/injuries/`（負傷者・出場停止情報）
 *   `/transfers/`（移籍情報・噂）
+*   `/data/team_status.json`（公開JSONデータ）
+
+ビルド時には `sitemap.xml` / `robots.txt` / `llms.txt` も自動生成されます。
 
 ### 更新手順
-1. `content/data/team_status.json` の該当項目（`schedule.upcoming` / `schedule.results` / `injuries` / `transfers`）を更新し、`updated_at`（最終更新日）を書き換えます。
+1. `content/data/team_status.json` の該当項目（`schedule.upcoming` / `schedule.results` / `injuries` / `transfers` / `broadcasts`）を更新し、`updated_at`（最終更新日）を書き換えます。
    - 試合結果に紐づくポッドキャスト回がある場合は `episode` にエピソード番号（例: `"74"`）を指定すると、自動で該当エピソードへのリンクが表示されます。
 2. `python3 -m json.tool content/data/team_status.json > /dev/null` でJSONの構文チェックを行います。
 3. ローカルでビルド・表示確認後、変更をコミット・push して公開サイトに反映します。
