@@ -11,6 +11,7 @@ import json
 import os
 import re
 import sys
+import time
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -410,6 +411,37 @@ def format_month_label(month_str: str) -> str:
         return month_str
 
 
+RETRYABLE_HTTP_STATUSES = {429, 500, 502, 503, 504}
+RETRY_DELAYS_SECONDS = (2, 5)
+
+
+def urlopen_with_retry(req: urllib.request.Request, timeout: int) -> bytes:
+    max_attempts = len(RETRY_DELAYS_SECONDS) + 1
+    for attempt in range(max_attempts):
+        try:
+            with urllib.request.urlopen(req, timeout=timeout) as resp:
+                return resp.read()
+        except urllib.error.HTTPError as exc:
+            if exc.code not in RETRYABLE_HTTP_STATUSES or attempt == max_attempts - 1:
+                raise
+            delay = RETRY_DELAYS_SECONDS[attempt]
+            print(
+                f"[WARN] Transient HTTP {exc.code}; retrying in {delay}s ({attempt + 1}/{max_attempts - 1})",
+                file=sys.stderr,
+            )
+            time.sleep(delay)
+        except (urllib.error.URLError, TimeoutError) as exc:
+            if attempt == max_attempts - 1:
+                raise
+            delay = RETRY_DELAYS_SECONDS[attempt]
+            print(
+                f"[WARN] Transient network error ({exc}); retrying in {delay}s ({attempt + 1}/{max_attempts - 1})",
+                file=sys.stderr,
+            )
+            time.sleep(delay)
+    raise RuntimeError("Unreachable retry loop exit")
+
+
 def fetch_url(url: str) -> bytes:
     req = urllib.request.Request(
         url,
@@ -418,8 +450,7 @@ def fetch_url(url: str) -> bytes:
             "Accept": "application/rss+xml, application/atom+xml, application/xml, text/xml, */*",
         },
     )
-    with urllib.request.urlopen(req, timeout=REQUEST_TIMEOUT) as resp:
-        return resp.read()
+    return urlopen_with_retry(req, timeout=REQUEST_TIMEOUT)
 
 
 def parse_feed_xml(xml_bytes: bytes, feed: dict, now_jst: datetime) -> list[dict]:
@@ -693,8 +724,8 @@ def call_gemini_batch(batch: list[dict], api_key: str, model: str) -> list[dict]
         },
         method="POST",
     )
-    with urllib.request.urlopen(req, timeout=45) as resp:
-        data = json.loads(resp.read().decode("utf-8"))
+    raw = urlopen_with_retry(req, timeout=45)
+    data = json.loads(raw.decode("utf-8"))
 
     candidates = data.get("candidates") or []
     if not candidates:
