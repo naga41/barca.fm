@@ -10,12 +10,18 @@
     {% set base_url = SITEURL or CANONICAL_SITEURL %}
     {% set page_url = base_url ~ '/index' ~ articles_page.number ~ '.html' if articles_page and articles_page.number > 1 else base_url ~ '/' %}
     <meta property="og:site_name" content="{{ SITENAME }}">
-    <meta property="og:locale" content="{{ DEFAULT_LANG }}">
+    <meta property="og:locale" content="ja_JP">
     <meta property="og:type" content="website">
     <meta property="og:url" content="{{ page_url }}">
     <meta property="og:title" content="{{ SITENAME }}{% if SITESUBTITLE %} - {{ SITESUBTITLE }}{% endif %}">
     <meta property="og:description" content="{{ SITE_DESCRIPTION or SITESUBTITLE }}">
-    {% if HEADER_COVER %}
+    {% if OGP_IMAGE %}
+        <meta property="og:image" content="{{ base_url }}/{{ OGP_IMAGE.lstrip('/') }}">
+        <meta property="og:image:width" content="1200">
+        <meta property="og:image:height" content="630">
+        <meta property="og:image:type" content="image/jpeg">
+        <meta property="og:image:alt" content="{{ SITENAME }} - FCバルセロナ ポッドキャスト＆最新情報">
+    {% elif HEADER_COVER %}
         <meta property="og:image" content="{{ base_url }}/{{ HEADER_COVER.lstrip('/') }}">
     {% else %}
         <meta property="og:image" content="{{ base_url }}/{{ THEME_STATIC_DIR }}/images/home-bg.jpg">
@@ -29,7 +35,10 @@
         <meta name="twitter:site" content="@{{ link|replace('http://', 'https://')|replace('https://twitter.com/', '') }}">
         <meta name="twitter:title" content="{{ SITENAME }}{% if SITESUBTITLE %} - {{ SITESUBTITLE }}{% endif %}">
         <meta name="twitter:description" content="{{ SITE_DESCRIPTION or SITESUBTITLE }}">
-        {% if HEADER_COVER %}
+        {% if OGP_IMAGE %}
+            <meta name="twitter:image" content="{{ base_url }}/{{ OGP_IMAGE.lstrip('/') }}">
+            <meta name="twitter:image:alt" content="{{ SITENAME }} - FCバルセロナ ポッドキャスト＆最新情報">
+        {% elif HEADER_COVER %}
             <meta name="twitter:image" content="{{ base_url }}/{{ HEADER_COVER.lstrip('/') }}">
         {% else %}
             <meta name="twitter:image" content="{{ base_url }}/{{ THEME_STATIC_DIR }}/images/home-bg.jpg">

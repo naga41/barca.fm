@@ -50,6 +50,7 @@ CSS_OVERRIDE = 'theme/css/custom.css'
 SITESUBTITLE = 'バルサ好きの二人によるFCバルセロナについてのゆるトーク'
 SHOW_FULL_ARTICLE = False
 HEADER_COVER = 'images/camp_nou_main.jpg'
+OGP_IMAGE = 'images/ogp.jpg'
 FAVICON = 'images/favicon.ico'
 
 # set slug source filename
