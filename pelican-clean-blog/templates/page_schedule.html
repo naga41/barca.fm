@@ -74,8 +74,8 @@
         <section class="barca-info-section">
             <h2 class="barca-info-heading">今後の試合日程</h2>
             {% if schedule.upcoming %}
-                <div class="barca-table-wrap">
-                    <table class="barca-table">
+                <div class="barca-table-wrap barca-table-wrap--cards">
+                    <table class="barca-table barca-table--cards">
                         <thead>
                             <tr>
                                 <th>日時（JST / 現地）</th>
@@ -100,27 +100,30 @@
                                     {% endfor %}
                                 {% endif %}
                                 <tr>
-                                    <td class="barca-col-nowrap">
+                                    <td class="barca-col-nowrap" data-label="日時（JST / 現地）">
                                         <div class="barca-primary-text">{{ match.date_jst }}</div>
                                         {% if match.date_local %}
                                             <div class="barca-sub-text">{{ match.date_local }}</div>
                                         {% endif %}
                                     </td>
-                                    <td class="barca-col-nowrap">{{ match.competition }}</td>
-                                    <td class="barca-col-nowrap">
+                                    <td class="barca-col-nowrap" data-label="大会">{{ match.competition }}</td>
+                                    <td class="barca-col-nowrap barca-cell--title" data-label="対戦相手">
                                         <span class="barca-primary-text">vs {{ match.opponent }}</span>
                                         {% set venue_cls = 'home' if match.venue == 'H' else ('away' if match.venue == 'A' else 'neutral') %}
                                         <span class="barca-badge barca-badge--{{ venue_cls }}">{{ match.venue }}</span>
                                     </td>
-                                    <td>
+                                    <td data-label="会場・備考">
                                         {% if match.stadium %}
                                             <div class="barca-primary-text">{{ match.stadium }}</div>
                                         {% endif %}
                                         {% if match.note %}
                                             <div class="barca-sub-text">{{ match.note }}</div>
                                         {% endif %}
+                                        {% if not match.stadium and not match.note %}
+                                            <span class="barca-sub-text">—</span>
+                                        {% endif %}
                                     </td>
-                                    <td class="barca-col-nowrap">
+                                    <td class="barca-col-nowrap" data-label="視聴先（日本）">
                                         {% if ns.services %}
                                             <div class="barca-broadcast-badges">
                                                 {% for svc in ns.services %}
@@ -179,8 +182,8 @@
         <section class="barca-info-section">
             <h2 class="barca-info-heading">直近の試合結果</h2>
             {% if schedule.results %}
-                <div class="barca-table-wrap">
-                    <table class="barca-table">
+                <div class="barca-table-wrap barca-table-wrap--cards">
+                    <table class="barca-table barca-table--cards">
                         <thead>
                             <tr>
                                 <th>日付</th>
@@ -194,19 +197,19 @@
                         <tbody>
                             {% for match in schedule.results %}
                                 <tr>
-                                    <td class="barca-col-nowrap">{{ match.date }}</td>
-                                    <td class="barca-col-nowrap">{{ match.competition }}</td>
-                                    <td class="barca-col-nowrap">
+                                    <td class="barca-col-nowrap" data-label="日付">{{ match.date }}</td>
+                                    <td class="barca-col-nowrap" data-label="大会">{{ match.competition }}</td>
+                                    <td class="barca-col-nowrap barca-cell--title" data-label="対戦相手">
                                         <span class="barca-primary-text">vs {{ match.opponent }}</span>
                                         {% set venue_cls = 'home' if match.venue == 'H' else ('away' if match.venue == 'A' else 'neutral') %}
                                         <span class="barca-badge barca-badge--{{ venue_cls }}">{{ match.venue }}</span>
                                     </td>
-                                    <td class="barca-col-nowrap">
+                                    <td class="barca-col-nowrap barca-cell--score" data-label="結果・スコア">
                                         {% set res_cls = 'win' if match.result == 'W' else ('draw' if match.result == 'D' else 'loss') %}
                                         <span class="barca-score">{{ match.score }}</span>
                                         <span class="barca-badge barca-badge--{{ res_cls }}">{{ match.result }}</span>
                                     </td>
-                                    <td>
+                                    <td data-label="得点者・メモ">
                                         {% if match.scorers %}
                                             <div class="barca-primary-text">{{ match.scorers }}</div>
                                         {% endif %}
@@ -214,7 +217,7 @@
                                             <div class="barca-sub-text">{{ match.note }}</div>
                                         {% endif %}
                                     </td>
-                                    <td class="barca-col-nowrap">
+                                    <td class="barca-col-nowrap" data-label="関連・ソース">
                                         <div class="barca-links-stack">
                                             {% if match.episode %}
                                                 {% for ep in articles %}

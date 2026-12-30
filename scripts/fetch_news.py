@@ -4,6 +4,7 @@ and store monthly JSON archives under content/data/news/."""
 
 from __future__ import annotations
 
+import difflib
 import email.utils
 import hashlib
 import html
@@ -296,6 +297,215 @@ def normalize_title_key(title: str) -> str:
     text = re.sub(r"\s+", "", text)
     text = re.sub(r"[「」『』“”\"'‘’・、。,.!！?？:：\-–—\[\]()（）|｜]", "", text)
     return text
+
+
+_JA_CHAR_RE = re.compile(r"[\u3040-\u309f\u30a0-\u30ff\u4e00-\u9fff]")
+_LATIN_CHAR_RE = re.compile(r"[A-Za-z]")
+_BOILERPLATE_TITLE_TOKENS = (
+    "fcバルセロナ",
+    "バルセロナ",
+    "バルサ",
+    "fc barcelona",
+    "barcelona",
+    "barça",
+    "barca",
+    "ラ・リーガ",
+    "gossip",
+    "preview",
+    "速報",
+)
+
+
+def has_japanese(text: str) -> bool:
+    return bool(_JA_CHAR_RE.search(text or ""))
+
+
+def is_untranslated_title(title: str) -> bool:
+    t = (title or "").strip()
+    if not t:
+        return False
+    latin_count = len(_LATIN_CHAR_RE.findall(t))
+    if latin_count == 0:
+        return False
+    ja_count = len(_JA_CHAR_RE.findall(t))
+    return (ja_count == 0) or (ja_count < 2 and latin_count >= 6)
+
+
+def canonical_url_key(url: str) -> str:
+    raw = (url or "").strip()
+    if not raw:
+        return ""
+    parsed = urllib.parse.urlsplit(raw)
+    netloc = parsed.netloc.lower()
+    if netloc.startswith("www."):
+        netloc = netloc[4:]
+    path = parsed.path or "/"
+    if netloc in ("youtube.com", "m.youtube.com"):
+        qs = dict(urllib.parse.parse_qsl(parsed.query, keep_blank_values=False))
+        vid = qs.get("v", "").strip()
+        if vid:
+            return f"youtube.com/watch?v={vid}"
+    if netloc == "youtu.be":
+        vid = path.strip("/").split("/", 1)[0]
+        if vid:
+            return f"youtube.com/watch?v={vid}"
+    if len(path) > 1:
+        path = path.rstrip("/")
+    if path.lower().endswith("/amp"):
+        path = path[:-4] or "/"
+    if len(path) > 1:
+        path = path.rstrip("/")
+    query_pairs = [
+        (k, v)
+        for k, v in urllib.parse.parse_qsl(parsed.query, keep_blank_values=False)
+        if not k.lower().startswith("utm_") and k.lower() not in TRACKING_PARAMS
+    ]
+    query_pairs.sort()
+    query_str = urllib.parse.urlencode(query_pairs)
+    return f"{netloc}{path}?{query_str}" if query_str else f"{netloc}{path}"
+
+
+def normalize_title_for_similarity(title: str) -> str:
+    text = (title or "").lower()
+    for token in _BOILERPLATE_TITLE_TOKENS:
+        text = text.replace(token.lower(), "")
+    text = re.sub(r"\s+", "", text)
+    text = re.sub(r"[「」『』“”\"'‘’・、。,.!！?？:：\-–—\[\]()（）|｜/／]", "", text)
+    return text
+
+
+def char_bigrams(text: str) -> set[str]:
+    if not text:
+        return set()
+    if len(text) == 1:
+        return {text}
+    return {text[i : i + 2] for i in range(len(text) - 1)}
+
+
+def title_similarity(a: str, b: str) -> tuple[float, float]:
+    na = normalize_title_for_similarity(a)
+    nb = normalize_title_for_similarity(b)
+    if not na or not nb:
+        return 0.0, 0.0
+    ratio = difflib.SequenceMatcher(None, na, nb).ratio()
+    ba, bb = char_bigrams(na), char_bigrams(nb)
+    jac = len(ba & bb) / max(1, len(ba | bb))
+    return ratio, jac
+
+
+def item_quality_key(item: dict) -> tuple:
+    title = item.get("title", "")
+    ja_ok = 1 if has_japanese(title) and not is_untranslated_title(title) else 0
+    official_ja = (
+        1
+        if (item.get("lang") == "ja" and item.get("category") == "official" and ja_ok)
+        else 0
+    )
+    has_summary = 1 if (item.get("summary") or "").strip() else 0
+    ai_tr = 1 if item.get("ai_translated") else 0
+    return (ja_ok, official_ja, has_summary, ai_tr, item.get("published_at", ""))
+
+
+def _published_delta_hours(a: dict, b: dict) -> float | None:
+    dt_a = parse_datetime_jst(a.get("published_at", ""))
+    dt_b = parse_datetime_jst(b.get("published_at", ""))
+    if dt_a is None or dt_b is None:
+        return None
+    return abs((dt_a - dt_b).total_seconds()) / 3600.0
+
+
+def is_duplicate_item(a: dict, b: dict) -> bool:
+    url_a = canonical_url_key(a.get("url", ""))
+    url_b = canonical_url_key(b.get("url", ""))
+    if url_a and url_b and url_a == url_b:
+        return True
+
+    exact_a = {
+        k
+        for k in (
+            normalize_title_key(a.get("title", "")),
+            normalize_title_key(a.get("original_title", "")),
+        )
+        if k
+    }
+    exact_b = {
+        k
+        for k in (
+            normalize_title_key(b.get("title", "")),
+            normalize_title_key(b.get("original_title", "")),
+        )
+        if k
+    }
+    if exact_a & exact_b:
+        return True
+
+    if a.get("category") == "video" and b.get("category") == "video":
+        return False
+
+    delta_h = _published_delta_hours(a, b)
+    if delta_h is None or delta_h > 72.0:
+        return False
+
+    ta = normalize_title_for_similarity(a.get("title", ""))
+    tb = normalize_title_for_similarity(b.get("title", ""))
+    if len(ta) >= 6 and len(tb) >= 6:
+        r_t, j_t = title_similarity(a.get("title", ""), b.get("title", ""))
+        if r_t >= 0.72 or j_t >= 0.55:
+            return True
+        if (
+            a.get("category") == "official"
+            and b.get("category") == "official"
+            and a.get("lang") != b.get("lang")
+            and delta_h <= 48.0
+            and (r_t >= 0.55 or j_t >= 0.45)
+        ):
+            return True
+
+    oa = normalize_title_for_similarity(a.get("original_title", ""))
+    ob = normalize_title_for_similarity(b.get("original_title", ""))
+    if len(oa) >= 12 and len(ob) >= 12:
+        r_orig = difflib.SequenceMatcher(None, oa, ob).ratio()
+        if r_orig >= 0.75:
+            return True
+
+    return False
+
+
+def deduplicate_month_items(items: list[dict]) -> tuple[list[dict], int]:
+    ordered = sorted(
+        items,
+        key=lambda x: x.get("published_at", ""),
+        reverse=True,
+    )
+    kept: list[dict] = []
+    removed = 0
+    for cand in ordered:
+        dup_idx = None
+        for idx, existing in enumerate(kept):
+            if is_duplicate_item(cand, existing):
+                dup_idx = idx
+                break
+        if dup_idx is None:
+            kept.append(cand)
+        else:
+            removed += 1
+            if item_quality_key(cand) > item_quality_key(kept[dup_idx]):
+                kept[dup_idx] = cand
+    kept.sort(key=lambda x: x.get("published_at", ""), reverse=True)
+    if len(kept) > MAX_ITEMS_PER_MONTH:
+        removed += len(kept) - MAX_ITEMS_PER_MONTH
+        kept = kept[:MAX_ITEMS_PER_MONTH]
+    return kept, removed
+
+
+def deduplicate_months(months: dict[str, list[dict]]) -> tuple[dict[str, list[dict]], int]:
+    deduped_months: dict[str, list[dict]] = {}
+    total_removed = 0
+    for month, items in months.items():
+        deduped, removed = deduplicate_month_items(items)
+        deduped_months[month] = deduped
+        total_removed += removed
+    return deduped_months, total_removed
 
 
 def build_translate_url(url: str, lang: str) -> str:
@@ -630,30 +840,10 @@ def merge_items(
         month_map[item_id] = item
         added_count += 1
 
-    # Deduplicate by normalized title within each month and sort descending
+    # Deduplicate by canonical URL, exact title, and title similarity within each month
     final_months: dict[str, list[dict]] = {}
     for month, item_map in merged.items():
-        ordered = sorted(
-            item_map.values(),
-            key=lambda x: x.get("published_at", ""),
-            reverse=True,
-        )
-        deduped: list[dict] = []
-        seen_titles: set[str] = set()
-        for it in ordered:
-            # Prefer checking both original_title and title
-            orig_key = normalize_title_key(it.get("original_title") or it.get("title", ""))
-            title_key = normalize_title_key(it.get("title", ""))
-            if (orig_key and orig_key in seen_titles) or (title_key and title_key in seen_titles):
-                # Keep already-translated version if current is earlier/duplicate
-                continue
-            if orig_key:
-                seen_titles.add(orig_key)
-            if title_key:
-                seen_titles.add(title_key)
-            deduped.append(it)
-            if len(deduped) >= MAX_ITEMS_PER_MONTH:
-                break
+        deduped, _ = deduplicate_month_items(list(item_map.values()))
         final_months[month] = deduped
 
     return final_months, added_count
@@ -670,7 +860,7 @@ def apply_gemini_results(items_by_id: dict[str, dict], ai_results: list[dict]) -
         target = items_by_id[item_id]
         title_ja = strip_html(str(rec.get("title_ja") or "")).strip()
         summary_ja = strip_html(str(rec.get("summary_ja") or "")).strip()
-        if not title_ja:
+        if not title_ja or not has_japanese(title_ja) or is_untranslated_title(title_ja):
             continue
         target["title"] = title_ja
         target["summary"] = summary_ja
@@ -699,11 +889,11 @@ def call_gemini_batch(batch: list[dict], api_key: str, model: str) -> list[dict]
         "以下の外国語（英語・スペイン語）記事リストを読み、各記事についてJSON配列で返してください。\n"
         "出力スキーマ: [{\"id\": \"...\", \"title_ja\": \"...\", \"summary_ja\": \"...\", \"is_interview\": true/false}]\n"
         "ルール:\n"
-        "- title_ja: 自然な日本語見出し（50文字以内目安）。監督・選手・幹部の会見や発言記事は「フリック監督『〜』」のように発言者が分かる形にする。\n"
+        "- title_ja: 必ず自然な日本語見出し（50文字以内目安）に翻訳・要約すること。英語・スペイン語の原文をそのまま残すことは絶対に禁止。「How to watch ...」「When and where to watch ...」等の視聴ガイド記事は「○○戦の放送予定・視聴方法」のような日本語にする。監督・選手・幹部の会見や発言記事は「フリック監督『〜』」のように発言者が分かる形にする。\n"
         "- summary_ja: 入力の original_title / raw_summary に書かれている事実のみに基づく1〜2文の日本語要約（100文字以内目安）。推測や事実の追加は絶対に禁止。材料が乏しい場合は空文字 \"\" にする。\n"
         "- is_interview: 監督・選手・クラブ幹部の会見、インタビュー、コメント、発言が中心の記事なら true、それ以外は false。\n"
         "- 選手・監督・幹部名は自然なカタカナ表記にする（ハンジ・フリック、ラミン・ヤマル、ペドリ、ラフィーニャ、フレンキー・デ・ヨング、ガビ、パウ・クバルシ、フェルミン・ロペス、ダニ・オルモ、アレハンドロ・バルデ、ジュール・クンデ、ロナルド・アラウホ、ジョアン・カンセロ、ジョアン・ラポルタ、デコ、ラファ・ユステ、エリック・ガルシア等）。\n"
-        "- 入力の全 id をそのまま維持して返すこと。\n\n"
+        "- 入力に含まれるすべての id を1件も漏らさずそのまま維持して返すこと。\n\n"
         f"入力:\n{json.dumps(payload_items, ensure_ascii=False)}"
     )
 
@@ -759,7 +949,9 @@ def translate_with_gemini(months: dict[str, list[dict]]) -> int:
     candidates: list[dict] = []
     for month in sorted(months.keys(), reverse=True):
         for it in months[month]:
-            if it.get("lang") != "ja" and not it.get("ai_translated"):
+            if (it.get("lang") != "ja" and not it.get("ai_translated")) or is_untranslated_title(
+                it.get("title", "")
+            ):
                 candidates.append(it)
 
     if not candidates:
@@ -778,11 +970,28 @@ def translate_with_gemini(months: dict[str, list[dict]]) -> int:
     print(f"[INFO] Translating {len(targets)} items with {model}...")
     for i in range(0, len(targets), AI_BATCH_SIZE):
         batch = targets[i : i + AI_BATCH_SIZE]
+        batch_num = i // AI_BATCH_SIZE + 1
         try:
             ai_results = call_gemini_batch(batch, api_key, model)
             applied = apply_gemini_results(by_id, ai_results)
             total_applied += applied
-            print(f"  [OK] Batch {i // AI_BATCH_SIZE + 1}: applied {applied}/{len(batch)}")
+            print(f"  [OK] Batch {batch_num}: applied {applied}/{len(batch)}")
+
+            missing = [
+                it
+                for it in batch
+                if not it.get("ai_translated") or is_untranslated_title(it.get("title", ""))
+            ]
+            if missing:
+                print(
+                    f"  [INFO] Retrying {len(missing)} missing/untranslated item(s) from batch {batch_num}..."
+                )
+                retry_results = call_gemini_batch(missing, api_key, model)
+                retry_applied = apply_gemini_results(by_id, retry_results)
+                total_applied += retry_applied
+                print(
+                    f"  [OK] Batch {batch_num} retry: applied {retry_applied}/{len(missing)}"
+                )
         except urllib.error.HTTPError as exc:
             err_body = ""
             try:
@@ -790,12 +999,12 @@ def translate_with_gemini(months: dict[str, list[dict]]) -> int:
             except Exception:
                 pass
             print(
-                f"  [WARN] Gemini batch {i // AI_BATCH_SIZE + 1} HTTP {exc.code}: {err_body}",
+                f"  [WARN] Gemini batch {batch_num} HTTP {exc.code}: {err_body}",
                 file=sys.stderr,
             )
         except Exception as exc:
             print(
-                f"  [WARN] Gemini batch {i // AI_BATCH_SIZE + 1} failed: {exc}",
+                f"  [WARN] Gemini batch {batch_num} failed: {exc}",
                 file=sys.stderr,
             )
 
@@ -894,6 +1103,7 @@ def main() -> int:
 
     merged_months, added_count = merge_items(existing_months, fetched_all)
     translated_count = translate_with_gemini(merged_months)
+    merged_months, dedup_removed = deduplicate_months(merged_months)
     changed = save_archives(NEWS_DIR, merged_months, now_jst)
 
     total_items = sum(len(v) for v in merged_months.values())
@@ -905,8 +1115,8 @@ def main() -> int:
 
     print(
         f"[DONE] feeds={ok_feeds}/{len(FEEDS)}, added={added_count}, "
-        f"ai_translated={translated_count}, total={total_items}, changed={changed}, "
-        f"categories={cat_counts}"
+        f"ai_translated={translated_count}, dedup_removed={dedup_removed}, "
+        f"total={total_items}, changed={changed}, categories={cat_counts}"
     )
     return 0
 

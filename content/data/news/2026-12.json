@@ -1,7 +1,7 @@
 {
   "month": "2026-12",
   "label": "2026年12月",
-  "count": 97,
+  "count": 91,
   "items": [
     {
       "id": "df5709f5d212",
@@ -154,23 +154,6 @@
       "summary": "ジュール・クンデの好調は、ハンジ・フリックが彼を再び右サイドバックのレギュラーとして起用し始めた時期と一致している。",
       "url": "https://www.mundodeportivo.com/futbol/fc-barcelona/20261229/1004268166/clave-resurgimiento-kounde.html",
       "translate_url": "https://translate.google.com/translate?sl=es&tl=ja&u=https%3A%2F%2Fwww.mundodeportivo.com%2Ffutbol%2Ffc-barcelona%2F20261229%2F1004268166%2Fclave-resurgimiento-kounde.html",
-      "ai_translated": true
-    },
-    {
-      "id": "157858ae047f",
-      "month": "2026-12",
-      "date": "2026-12-30",
-      "date_label": "12/30（水）",
-      "time": "06:08",
-      "published_at": "2026-12-30T06:08:28+09:00",
-      "category": "interview",
-      "source": "Barca Blaugranes",
-      "lang": "en",
-      "title": "ラファ・ユステ「1月の移籍市場は静かになる」",
-      "original_title": "‘January will be quiet’ – Barcelona’s Rafa Yuste talks transfer plans and Alejandro Balde",
-      "summary": "ラファ・ユステは、バルセロナの1月の移籍市場は静かなものになると確認し、アレハンドロ・バルデが残留することに満足していると述べた。",
-      "url": "https://www.barcablaugranes.com/fc-barcelona-transfer-rumors-news/142131/january-quiet-barcelonas-rafa-yuste-talks-transfer-plans-and-alejandro-balde",
-      "translate_url": "https://translate.google.com/translate?sl=en&tl=ja&u=https%3A%2F%2Fwww.barcablaugranes.com%2Ffc-barcelona-transfer-rumors-news%2F142131%2Fjanuary-quiet-barcelonas-rafa-yuste-talks-transfer-plans-and-alejandro-balde",
       "ai_translated": true
     },
     {
@@ -514,23 +497,6 @@
       "ai_translated": true
     },
     {
-      "id": "3e894d2ceb57",
-      "month": "2026-12",
-      "date": "2026-12-29",
-      "date_label": "12/29（火）",
-      "time": "21:00",
-      "published_at": "2026-12-29T21:00:00+09:00",
-      "category": "local",
-      "source": "Barca Blaugranes",
-      "lang": "en",
-      "title": "バルセロナが公開練習を実施、ラミン・ヤマルが復帰",
-      "original_title": "Lamine Yamal returns & Joan Garcia shows off his mask as Barcelona hold open training session",
-      "summary": "クリスマス休暇明けの火曜日、バルセロナは恒例の公開練習を行った。ハムストリングの負傷で2026年末の試合を欠場していたラミン・ヤマルが練習に復帰した。",
-      "url": "https://www.barcablaugranes.com/barcelona-team-news/142080/lamine-yamal-joan-garcia-open-training",
-      "translate_url": "https://translate.google.com/translate?sl=en&tl=ja&u=https%3A%2F%2Fwww.barcablaugranes.com%2Fbarcelona-team-news%2F142080%2Flamine-yamal-joan-garcia-open-training",
-      "ai_translated": true
-    },
-    {
       "id": "ae8d57a064da",
       "month": "2026-12",
       "date": "2026-12-29",
@@ -710,12 +676,12 @@
       "category": "local",
       "source": "Barca Blaugranes",
       "lang": "en",
-      "title": "Erling Haaland’s rumored secret release clause puts Barcelona on alert",
+      "title": "ハーランドの秘密の契約解除条項の噂にバルセロナが警戒",
       "original_title": "Erling Haaland’s rumored secret release clause puts Barcelona on alert",
       "summary": "",
       "url": "https://www.barcablaugranes.com/fc-barcelona-transfer-rumors-news/142056/erling-haalands-rumored-secret-release-clause-puts-barcelona-on-alert",
       "translate_url": "https://translate.google.com/translate?sl=en&tl=ja&u=https%3A%2F%2Fwww.barcablaugranes.com%2Ffc-barcelona-transfer-rumors-news%2F142056%2Ferling-haalands-rumored-secret-release-clause-puts-barcelona-on-alert",
-      "ai_translated": false
+      "ai_translated": true
     },
     {
       "id": "6a5089b14a2e",
@@ -727,12 +693,12 @@
       "category": "interview",
       "source": "Barca Blaugranes",
       "lang": "en",
-      "title": "Andreas Christensen on the comeback trail but Barcelona won’t rush return from injury",
+      "title": "クリステンセンが復帰へ前進も、バルセロナは負傷からの復帰を急がず",
       "original_title": "Andreas Christensen on the comeback trail but Barcelona won’t rush return from injury",
       "summary": "",
       "url": "https://www.barcablaugranes.com/barcelona-team-news/142022/andreas-christensen-on-the-comeback-trail-but-barcelona-wont-rush-return-from-injury",
       "translate_url": "https://translate.google.com/translate?sl=en&tl=ja&u=https%3A%2F%2Fwww.barcablaugranes.com%2Fbarcelona-team-news%2F142022%2Fandreas-christensen-on-the-comeback-trail-but-barcelona-wont-rush-return-from-injury",
-      "ai_translated": false
+      "ai_translated": true
     },
     {
       "id": "aeb9220f4de0",
@@ -778,12 +744,12 @@
       "category": "interview",
       "source": "Barca Blaugranes",
       "lang": "en",
-      "title": "‘Playing for Barcelona is an honor’ – Lamine Yamal speaks out after picking up La Liga’s Best Player Award",
+      "title": "ラミン・ヤマル「バルセロナでプレーできるのは光栄」ラ・リーガ最優秀選手賞受賞後にコメント",
       "original_title": "‘Playing for Barcelona is an honor’ – Lamine Yamal speaks out after picking up La Liga’s Best Player Award",
       "summary": "",
       "url": "https://www.barcablaugranes.com/barcelona-team-news/142041/honor-lamine-yamal-best-player-la-liga",
       "translate_url": "https://translate.google.com/translate?sl=en&tl=ja&u=https%3A%2F%2Fwww.barcablaugranes.com%2Fbarcelona-team-news%2F142041%2Fhonor-lamine-yamal-best-player-la-liga",
-      "ai_translated": false
+      "ai_translated": true
     },
     {
       "id": "8767003a1d6a",
@@ -795,12 +761,12 @@
       "category": "interview",
       "source": "Barca Blaugranes",
       "lang": "en",
-      "title": "‘Alejandro Balde is going to stay’ – Jorge Mendes confirms decision made on defender’s future at Barcelona",
+      "title": "ホルヘ・メンデス「アレハンドロ・バルデは残留する」去就決定を明言",
       "original_title": "‘Alejandro Balde is going to stay’ – Jorge Mendes confirms decision made on defender’s future at Barcelona",
       "summary": "",
       "url": "https://www.barcablaugranes.com/fc-barcelona-transfer-rumors-news/142030/alejandro-balde-is-going-to-stay-jorge-mendes-confirms-decision-made-on-defenders-future-at-barcelona",
       "translate_url": "https://translate.google.com/translate?sl=en&tl=ja&u=https%3A%2F%2Fwww.barcablaugranes.com%2Ffc-barcelona-transfer-rumors-news%2F142030%2Falejandro-balde-is-going-to-stay-jorge-mendes-confirms-decision-made-on-defenders-future-at-barcelona",
-      "ai_translated": false
+      "ai_translated": true
     },
     {
       "id": "a7256f8d2fea",
@@ -812,12 +778,12 @@
       "category": "local",
       "source": "Barca Blaugranes",
       "lang": "en",
-      "title": "Do Barcelona need to make any signings in the January transfer window?",
+      "title": "バルセロナは1月の移籍市場で補強が必要か",
       "original_title": "Do Barcelona need to make any signings in the January transfer window?",
       "summary": "",
       "url": "https://www.barcablaugranes.com/cant-del-blog-barcelona-opinion/142012/do-barcelona-need-to-make-any-signings-in-the-january-transfer-window",
       "translate_url": "https://translate.google.com/translate?sl=en&tl=ja&u=https%3A%2F%2Fwww.barcablaugranes.com%2Fcant-del-blog-barcelona-opinion%2F142012%2Fdo-barcelona-need-to-make-any-signings-in-the-january-transfer-window",
-      "ai_translated": false
+      "ai_translated": true
     },
     {
       "id": "27d33604d60a",
@@ -969,23 +935,6 @@
       "original_title": "🔥 ALL OF LAMINE YAMAL GOALS IN 2026 | FC Barcelona 🔵🔴",
       "summary": "",
       "url": "https://www.youtube.com/watch?v=XjhgyS6-8e8",
-      "translate_url": "",
-      "ai_translated": true
-    },
-    {
-      "id": "bba70d647e44",
-      "month": "2026-12",
-      "date": "2026-12-27",
-      "date_label": "12/27（日）",
-      "time": "19:17",
-      "published_at": "2026-12-27T19:17:32+09:00",
-      "category": "official",
-      "source": "FC Barcelona",
-      "lang": "en",
-      "title": "マンチェスター・シティ戦の勝利が12月のベストモーメントに選出",
-      "original_title": "Win over Manchester City voted best moment of December",
-      "summary": "",
-      "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxPTXpqbTE5elhFdDVPNHlGTFVuWU5QV3pRQjRtTG9ieVBYdkR1emVyTVNwazF5QVFyZ0hPbTJWQ3BoU3IwendjX3d2bTFadEhqTUViT0pwZE5JMUNCc0ctdXFROHVDN3NWd3pqQUNoREh6bk01T0l0aGVCLTRtSGY1ODU0OEM3bTJXQVdsbThsRjdXYXNoTloxRmRxRHNTbm9ERFZkNEVQbkhOblQtYjBXV0ZmV01VdnZ2aDNaZENyRUpJT09iaHc?oc=5",
       "translate_url": "",
       "ai_translated": true
     },
@@ -1143,23 +1092,6 @@
       "ai_translated": true
     },
     {
-      "id": "e0d52026de4f",
-      "month": "2026-12",
-      "date": "2026-12-24",
-      "date_label": "12/24（木）",
-      "time": "20:42",
-      "published_at": "2026-12-24T20:42:05+09:00",
-      "category": "official",
-      "source": "FC Barcelona",
-      "lang": "en",
-      "title": "ラミン・ヤマル：忘れられない2026年",
-      "original_title": "Lamine Yamal: An unforgettable 2026",
-      "summary": "",
-      "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQSkRoTjFrR25ZdU1KV1JkOGlYTy1WcEFNdlJhdmh0aHNTOW1IRWdNcEh4d3duQ2VIWkR6RWdLSnRxWWttVURrb1pMTXhvU01LbmpIVUVHNmxLUGVrQXBGWmpRMnhpV0VyV2hIZjVSNk9YNmF5ckx1WWF5V2NlUXU4U3pBSGRUYjkyQTdTR0FmX2hkd1lYbDNHcFo3SUJjQ0xHUi1MT3hoR0dITXc?oc=5",
-      "translate_url": "",
-      "ai_translated": true
-    },
-    {
       "id": "b77abe347edb",
       "month": "2026-12",
       "date": "2026-12-24",
@@ -1173,23 +1105,6 @@
       "original_title": "フリック率いるバルセロナが世界中から称賛！ かつてのバイエルンを超える完成度に？ 指揮官も「惚れ込む」チームの強さとは",
       "summary": "",
       "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPUE5kY2NrWXVlb3p2eHhWSFRac1VJTzlOT0dRV1RDamdhVE5jVVB0YzVsSlFRdEJ6RjliWnZZYUZXNl9kc0xTRlhzRGpkMldFcjhITWtnLUJ5eHAzbkpRc1FfSER2VF9sSHZ6amRTQXFYMnJMektxMnF6RndZU2xGcTJ5MUJ0WGM5OVg1SjNWWXTSAZYBQVVfeXFMTk15V3pfLUh0RkRXMV9zaFY4UGtZVGRndFlHbGQ0WUhnSFpIMy01TjlUbzU4cTRjV3JtQmFHUGZJdV9kZExhTTcwOGJsemxpQnFPbzFvMVdSMFJ1WWkxZUZmTFIyLXpyRUxVX2JCV3pScHlZc3ZaLXA3RU9PazJLVF8yc2dLV0k2MC1hSWd4cWJ1YVNPR0dB?oc=5",
-      "translate_url": "",
-      "ai_translated": false
-    },
-    {
-      "id": "1ab6eb422826",
-      "month": "2026-12",
-      "date": "2026-12-24",
-      "date_label": "12/24（木）",
-      "time": "14:59",
-      "published_at": "2026-12-24T14:59:00+09:00",
-      "category": "jp",
-      "source": "ゲキサカ",
-      "lang": "ja",
-      "title": "バルセロナの19歳MFマルク・ベルナルが長期契約締結! フリック監督の下で2024年にトップデビュー",
-      "original_title": "バルセロナの19歳MFマルク・ベルナルが長期契約締結! フリック監督の下で2024年にトップデビュー",
-      "summary": "",
-      "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE9FYU4yYnhDckpzVnM4VFpCSlhVSmtzTmdHMExzUnpEOGs4b2lYejZYd1FwdGFUVzcxNE9KeEdJellUS2REM3VZb2htcXk2YlNyTEJ6MVBjT01QOWViQjNtLTNHZWw4YjNjVENr?oc=5",
       "translate_url": "",
       "ai_translated": false
     },
@@ -1260,23 +1175,6 @@
       "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE52OW1faHIwRG5HcmZRcFBsSVVGVjdOakUxVDc4TGR6VTl0MlV1WFA1RXh6Sm1Xd2dMZEZvQ1VEZkZVTTdxT0RoNXJZd19HUW15VzA3dXpEQnA1cEJf?oc=5",
       "translate_url": "",
       "ai_translated": false
-    },
-    {
-      "id": "f94957351e95",
-      "month": "2026-12",
-      "date": "2026-12-23",
-      "date_label": "12/23（水）",
-      "time": "17:00",
-      "published_at": "2026-12-23T17:00:00+09:00",
-      "category": "official",
-      "source": "FC Barcelona",
-      "lang": "en",
-      "title": "フェルミンにとってさらに素晴らしい年",
-      "original_title": "Even better year for Fermín",
-      "summary": "",
-      "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTFBGaU1aeHpjUEpFR2ZvZ2xTZnl5NnU4VVVkaUlWN1hBNS1ZdV9LUEF0MlZyeGRvSmZPM1prQUVoMmlxaVVqUmg2WFlTdUtMUVhFYmZRc1lTTE9MR1ZuczBENTdhX1hYRl9aVnk3WmZPZXdTSHI4Y29iNENic0UwT1E?oc=5",
-      "translate_url": "",
-      "ai_translated": true
     },
     {
       "id": "afc4a9f73b01",
@@ -1440,13 +1338,13 @@
       "published_at": "2026-12-19T17:00:00+09:00",
       "category": "official",
       "source": "FCバルセロナ公式サイト",
-      "lang": "ja",
-      "title": "Moussa Wague operated successfully",
+      "lang": "en",
+      "title": "ムサ・ワゲの手術が成功",
       "original_title": "Moussa Wague operated successfully",
       "summary": "",
       "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxNa1RRc1NMRTZraEVmRlV4a29FVHlVZ1JPVlB2TkwwVWlMMXdjZVZ6cGcxbHpRVnJlZ1otalQyRjJqaXp5R2FGb1pkQUxqc09pUTA1dU16aWpvd1VYdWNtN01vb3gwcE9sOUMxZ1JON09PdkctWXJCbXdJenAwUDlMYzh5MA?oc=5",
       "translate_url": "",
-      "ai_translated": false
+      "ai_translated": true
     },
     {
       "id": "b062b104ebc0",

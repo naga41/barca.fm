@@ -46,8 +46,8 @@
         <section class="barca-info-section">
             <h2 class="barca-info-heading">IN（獲得候補・噂）</h2>
             {% if transfers.in %}
-                <div class="barca-table-wrap">
-                    <table class="barca-table">
+                <div class="barca-table-wrap barca-table-wrap--cards">
+                    <table class="barca-table barca-table--cards">
                         <thead>
                             <tr>
                                 <th>選手 / 現所属 / POS</th>
@@ -60,7 +60,7 @@
                         <tbody>
                             {% for item in transfers.in %}
                                 <tr>
-                                    <td class="barca-col-nowrap">
+                                    <td class="barca-col-nowrap barca-cell--title" data-label="選手 / 現所属 / POS">
                                         <div class="barca-primary-text">{{ item.player }}</div>
                                         <div class="barca-sub-text">
                                             {% if item.club %}{{ item.club }}{% endif %}
@@ -68,16 +68,16 @@
                                             {% if item.position %}{{ item.position }}{% endif %}
                                         </div>
                                     </td>
-                                    <td class="barca-col-nowrap">{{ item.window }}</td>
-                                    <td class="barca-col-nowrap">
+                                    <td class="barca-col-nowrap" data-label="時期">{{ item.window }}</td>
+                                    <td class="barca-col-nowrap" data-label="ステータス">
                                         <span class="barca-badge barca-badge--{{ item.status_type }}">{{ item.status_label }}</span>
                                     </td>
-                                    <td class="barca-col-nowrap">
+                                    <td class="barca-col-nowrap barca-cell--highlight" data-label="信頼度・種別">
                                         {% if item.tier %}
                                             <span class="barca-source-tag">{{ item.tier }}</span>
                                         {% endif %}
                                     </td>
-                                    <td>
+                                    <td data-label="要点・リンク">
                                         {% if item.note %}
                                             <div class="barca-primary-text barca-primary-text--normal">{{ item.note }}</div>
                                         {% endif %}
@@ -100,8 +100,8 @@
         <section class="barca-info-section">
             <h2 class="barca-info-heading">OUT（放出噂・契約関連）</h2>
             {% if transfers.out %}
-                <div class="barca-table-wrap">
-                    <table class="barca-table">
+                <div class="barca-table-wrap barca-table-wrap--cards">
+                    <table class="barca-table barca-table--cards">
                         <thead>
                             <tr>
                                 <th>選手 / POS</th>
@@ -115,23 +115,23 @@
                         <tbody>
                             {% for item in transfers.out %}
                                 <tr>
-                                    <td class="barca-col-nowrap">
+                                    <td class="barca-col-nowrap barca-cell--title" data-label="選手 / POS">
                                         <div class="barca-primary-text">{{ item.player }}</div>
                                         {% if item.position %}
                                             <div class="barca-sub-text">{{ item.position }}</div>
                                         {% endif %}
                                     </td>
-                                    <td>{{ item.target }}</td>
-                                    <td class="barca-col-nowrap">{{ item.window }}</td>
-                                    <td class="barca-col-nowrap">
+                                    <td data-label="相手先・内容">{{ item.target }}</td>
+                                    <td class="barca-col-nowrap" data-label="時期">{{ item.window }}</td>
+                                    <td class="barca-col-nowrap" data-label="ステータス">
                                         <span class="barca-badge barca-badge--{{ item.status_type }}">{{ item.status_label }}</span>
                                     </td>
-                                    <td class="barca-col-nowrap">
+                                    <td class="barca-col-nowrap barca-cell--highlight" data-label="信頼度・種別">
                                         {% if item.tier %}
                                             <span class="barca-source-tag">{{ item.tier }}</span>
                                         {% endif %}
                                     </td>
-                                    <td>
+                                    <td data-label="要点・リンク">
                                         {% if item.note %}
                                             <div class="barca-primary-text barca-primary-text--normal">{{ item.note }}</div>
                                         {% endif %}

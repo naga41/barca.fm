@@ -1,8 +1,10 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*- #
 from __future__ import unicode_literals
+import html
 import json
 import os
+import re
 
 AUTHOR = 'barca.fm'
 SITENAME = 'barca.fm'
@@ -105,4 +107,76 @@ if _NEWS_LATEST_PATH and os.path.exists(_NEWS_LATEST_PATH):
 else:
     NEWS_LATEST = {}
 
+_SPOTIFY_EMBED_RE = re.compile(
+    r'(?:<p>\s*)?(<iframe\b[^>]*\bsrc=["\'](https://open\.spotify\.com/embed/([^"\'?#]+)[^"\']*)["\'][^>]*>.*?</iframe>)(?:\s*</p>)?',
+    re.IGNORECASE | re.DOTALL,
+)
+_SPOTIFY_ICON_SVG = (
+    '<svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" '
+    'aria-hidden="true" focusable="false">'
+    '<path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12'
+    'S18.627 0 12 0zm5.503 17.308a.748.748 0 01-1.029.248c-2.82-1.723'
+    '-6.369-2.112-10.548-1.158a.748.748 0 11-.333-1.459c4.573-1.045 '
+    '8.497-.595 11.662 1.34a.75.75 0 01.248 1.029zm1.469-3.268a.936.936 '
+    '0 01-1.287.308c-3.227-1.983-8.148-2.558-11.965-1.399a.937.937 0 '
+    '01-.544-1.793c4.361-1.324 9.782-.682 13.488 1.596a.936.936 0 '
+    '01.308 1.288zm.126-3.403c-3.87-2.299-10.255-2.51-13.95-1.389a1.123 '
+    '1.123 0 11-.651-2.15c4.242-1.287 11.294-1.038 15.748 1.606a1.124 '
+    '1.124 0 01-1.147 1.933z"/></svg>'
+)
 
+
+def _decorate_spotify_iframe(iframe_html):
+    def add_class_to_tag(match):
+        attrs = match.group(1)
+        if re.search(r'\bclass\s*=', attrs, re.IGNORECASE):
+            attrs = re.sub(
+                r'\bclass\s*=\s*(["\'])(.*?)\1',
+                lambda m: f'class={m.group(1)}{m.group(2)} barca-embed__iframe{m.group(1)}',
+                attrs,
+                count=1,
+                flags=re.IGNORECASE,
+            )
+        else:
+            attrs += ' class="barca-embed__iframe"'
+        if not re.search(r'\btitle\s*=', attrs, re.IGNORECASE):
+            attrs += ' title="Spotify ポッドキャストプレイヤー"'
+        return f'<iframe{attrs}>'
+
+    return re.sub(r'<iframe\b([^>]*)>', add_class_to_tag, iframe_html, count=1, flags=re.IGNORECASE)
+
+
+def enhance_podcast_embeds(content):
+    if not content or 'open.spotify.com/embed/' not in content:
+        return content
+
+    def _replace(match):
+        iframe_html = _decorate_spotify_iframe(match.group(1))
+        embed_path = match.group(3).lstrip('/')
+        direct_url = html.escape(f'https://open.spotify.com/{embed_path}', quote=True)
+        return (
+            '<div class="barca-embed barca-embed--spotify" data-barca-embed>'
+            '<div class="barca-embed__frame">'
+            '<div class="barca-embed__placeholder" aria-hidden="true">'
+            '<span class="barca-embed__spinner"></span>'
+            '<span class="barca-embed__placeholder-text" data-embed-status>Spotifyプレイヤーを読み込み中…</span>'
+            '<span class="barca-embed__placeholder-sub">表示されない場合は下のボタンから直接お聴きいただけます</span>'
+            '</div>'
+            f'{iframe_html}'
+            '</div>'
+            '<div class="barca-embed__fallback">'
+            f'<a href="{direct_url}" class="barca-embed__link" target="_blank" rel="noopener noreferrer">'
+            f'{_SPOTIFY_ICON_SVG}'
+            '<span>Spotifyで聴く</span>'
+            '</a>'
+            '<span class="barca-embed__hint">埋め込みプレイヤーが表示されない場合はこちら</span>'
+            '</div>'
+            '</div>'
+        )
+
+    return _SPOTIFY_EMBED_RE.sub(_replace, content)
+
+
+JINJA_FILTERS = {
+    'enhance_podcast_embeds': enhance_podcast_embeds,
+}

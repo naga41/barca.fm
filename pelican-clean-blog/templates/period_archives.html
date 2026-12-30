@@ -26,7 +26,7 @@
 {% block content %}
     <dl>
         {% for article in dates %}
-            <dt>{{ article.locale_date }}</dt>
+            <dt><time datetime="{{ article.date.strftime('%Y-%m-%d') }}">{{ article.date.year }}年{{ article.date.month }}月{{ article.date.day }}日</time></dt>
             <dd><a href="{{ SITEURL }}/{{ article.url }}">{{ article.title }}</a></dd>
         {% endfor %}
         <hr>
