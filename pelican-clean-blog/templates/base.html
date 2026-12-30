@@ -177,6 +177,21 @@
 
     {% block header %}{% endblock header %}
 
+    {% if MENUITEMS %}
+    <nav class="barca-mobile-nav" aria-label="セクション移動">
+        <ul class="barca-mobile-nav__list">
+            {% for title, link in MENUITEMS %}
+                {% set is_external = link.startswith('http://') or link.startswith('https://') %}
+                {% set href = link if is_external else SITEURL ~ link %}
+                {% set is_active = (link == '/' and output_file == 'index.html') or (page and '/' ~ page.url == link) or (category and '/' ~ category.url == link) %}
+                <li class="barca-mobile-nav__item{% if is_active %} is-active{% endif %}">
+                    <a href="{{ href }}" class="barca-mobile-nav__link"{% if is_active %} aria-current="page"{% endif %}>{{ title }}</a>
+                </li>
+            {% endfor %}
+        </ul>
+    </nav>
+    {% endif %}
+
     {% block above_content %}{% endblock above_content %}
 
     <!-- Main Content -->

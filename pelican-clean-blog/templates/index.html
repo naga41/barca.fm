@@ -268,6 +268,35 @@
                                     {% endif %}
                                 </a>
                             </div>
+
+                            {% set news_items = NEWS_LATEST.get('items', []) if NEWS_LATEST else [] %}
+                            {% set news_cat_labels = {'official': '公式', 'interview': '会見・発言', 'jp': '日本語', 'local': '現地報道', 'video': '動画'} %}
+                            <a href="{{ SITEURL }}/news/" class="barca-briefing__news">
+                                <div class="barca-briefing__col-head">
+                                    <span class="barca-briefing__col-head-group">
+                                        <span class="barca-briefing__eyebrow">最新ニュース＆会見</span>
+                                        {% if NEWS_INDEX and NEWS_INDEX.updated_at_label %}
+                                            <span class="barca-briefing__window">更新 {{ NEWS_INDEX.updated_at_label[:10] }}</span>
+                                        {% endif %}
+                                    </span>
+                                    <span class="barca-briefing__more">ニュース一覧 <svg class="barca-briefing__arrow" width="13" height="13" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 6H9.5M9.5 6L6.5 3M9.5 6L6.5 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                                </div>
+                                {% if news_items %}
+                                    <ul class="barca-briefing__news-list">
+                                        {% for item in news_items[:3] %}
+                                            <li>
+                                                <span class="barca-briefing__news-meta">
+                                                    <span class="barca-news-cat barca-news-cat--{{ item.category }}">{{ news_cat_labels.get(item.category, item.category) }}</span>
+                                                    <span class="barca-briefing__news-date">{{ item.date[5:]|replace('-', '/') }}{% if item.time %} {{ item.time }}{% endif %}</span>
+                                                </span>
+                                                <span class="barca-briefing__news-title">{{ item.title }}</span>
+                                            </li>
+                                        {% endfor %}
+                                    </ul>
+                                {% else %}
+                                    <p class="barca-briefing__empty">最新の公式発表・会見・現地報道をチェック</p>
+                                {% endif %}
+                            </a>
                         </div>
                     </div>
                 </div>
