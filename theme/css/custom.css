@@ -1270,6 +1270,126 @@ h1, h2, h3, h4, h5, h6,
   color: var(--barca-muted);
 }
 
+.post-meta__sep {
+  margin: 0 6px;
+}
+
+.intro-header .post-heading .meta {
+  font-style: normal;
+}
+
+/* Podcast Embeds & Spotify Loading Placeholder / Fallback */
+article iframe {
+  max-width: 100%;
+}
+
+.barca-embed {
+  margin: 20px 0 26px;
+}
+
+.barca-embed__frame {
+  position: relative;
+  min-height: 152px;
+  border-radius: 12px;
+  overflow: hidden;
+  background-color: var(--barca-paper);
+  border: 1px solid var(--barca-rule);
+}
+
+.barca-embed__placeholder {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 16px;
+  text-align: center;
+  color: var(--barca-ink-muted);
+}
+
+.barca-embed__spinner {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 2px solid var(--barca-rule);
+  border-top-color: var(--barca-blue);
+  animation: barca-ptr-spin 0.9s linear infinite;
+}
+
+.barca-embed__placeholder-text {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--barca-ink);
+  line-height: 1.4;
+}
+
+.barca-embed__placeholder-sub {
+  font-size: 11.5px;
+  color: var(--barca-ink-muted);
+  line-height: 1.4;
+}
+
+.barca-embed.is-loaded .barca-embed__placeholder,
+.barca-embed.is-timeout .barca-embed__spinner {
+  display: none;
+}
+
+.barca-embed.is-timeout .barca-embed__frame {
+  background-color: var(--barca-paper);
+  border-color: #cbc7bc;
+}
+
+.barca-embed__iframe {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  border: 0;
+  background: transparent;
+}
+
+.barca-embed__fallback {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin-top: 10px;
+}
+
+.barca-embed__link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 8px 15px;
+  border-radius: 2px;
+  background-color: var(--barca-ink);
+  border: 1px solid var(--barca-ink);
+  color: #ffffff !important;
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1.25;
+  text-decoration: none !important;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.barca-embed__link:hover,
+.barca-embed__link:focus {
+  background-color: var(--barca-blue);
+  border-color: var(--barca-blue);
+  color: #ffffff !important;
+  text-decoration: none !important;
+}
+
+.barca-embed__hint {
+  font-size: 12px;
+  color: var(--barca-ink-muted);
+  line-height: 1.4;
+}
+
 /* Responsive Breakpoints */
 @media only screen and (min-width: 768px) and (max-width: 991px) {
   .barca-briefing__masthead {
@@ -1288,6 +1408,131 @@ h1, h2, h3, h4, h5, h6,
     margin-bottom: 0;
   }
 
+  .barca-embed__link {
+    min-height: 40px;
+  }
+
+  /* Mobile Card Layout for Fixed Page Tables (/schedule/, /injuries/, /transfers/) */
+  .barca-table-wrap--cards {
+    border: none;
+    border-top: none;
+    background-color: transparent;
+    overflow-x: visible;
+  }
+
+  .barca-table--cards {
+    display: block;
+    width: 100%;
+  }
+
+  .barca-table--cards thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  .barca-table--cards tbody {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 100%;
+  }
+
+  .barca-table--cards tbody tr {
+    display: flex;
+    flex-direction: column;
+    background-color: #ffffff;
+    border: 1px solid var(--barca-rule);
+    border-top: 2px solid var(--barca-ink);
+    border-radius: 2px;
+    padding: 14px 15px;
+    overflow: hidden;
+  }
+
+  .barca-table--cards tbody tr:hover {
+    background-color: #ffffff;
+  }
+
+  .barca-table--cards tbody td,
+  .barca-table--cards tbody td.barca-col-nowrap {
+    display: block;
+    width: 100%;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--barca-rule-subtle);
+    white-space: normal;
+    word-break: break-word;
+    overflow-wrap: anywhere;
+  }
+
+  .barca-table--cards tbody td::before {
+    content: attr(data-label);
+    display: block;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    color: var(--barca-ink-muted);
+    margin-bottom: 3px;
+    line-height: 1.3;
+  }
+
+  .barca-table--cards tbody td:last-child {
+    padding-bottom: 0;
+    border-bottom: none;
+  }
+
+  .barca-table--cards tbody td.barca-cell--title {
+    order: -2;
+    padding: 0 0 10px;
+    margin-bottom: 2px;
+    border-bottom: 1px solid var(--barca-rule);
+  }
+
+  .barca-table--cards tbody td.barca-cell--title::before {
+    display: none;
+  }
+
+  .barca-table--cards tbody td.barca-cell--title .barca-primary-text {
+    font-size: 16px;
+    line-height: 1.35;
+  }
+
+  .barca-table--cards tbody td.barca-cell--score {
+    order: -1;
+    padding: 8px 0 9px;
+  }
+
+  .barca-table--cards tbody td.barca-cell--score .barca-score {
+    font-size: 17px;
+  }
+
+  .barca-table--cards tbody td.barca-cell--highlight {
+    background-color: var(--barca-paper);
+    margin: 4px -15px;
+    padding: 9px 15px;
+    width: auto;
+    border-top: 1px solid var(--barca-rule-subtle);
+    border-bottom: 1px solid var(--barca-rule-subtle);
+    font-weight: 600;
+    color: var(--barca-ink);
+  }
+
+  .barca-table--cards .barca-links-stack {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 10px;
+  }
+
+  .barca-table--cards .barca-source-link {
+    overflow-wrap: anywhere;
+  }
+
   .barca-mobile-nav {
     display: block;
     position: sticky;
@@ -1298,6 +1543,23 @@ h1, h2, h3, h4, h5, h6,
     margin-bottom: 20px;
   }
 
+  .barca-mobile-nav::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: 28px;
+    pointer-events: none;
+    background: linear-gradient(90deg, rgba(246, 245, 241, 0), var(--barca-paper));
+    opacity: 0;
+    transition: opacity 0.15s ease;
+  }
+
+  .barca-mobile-nav.is-scrollable-right::after {
+    opacity: 1;
+  }
+
   .barca-mobile-nav__list {
     display: flex;
     align-items: stretch;
@@ -1305,6 +1567,7 @@ h1, h2, h3, h4, h5, h6,
     padding: 0 6px;
     list-style: none;
     overflow-x: auto;
+    scroll-snap-type: x proximity;
     -webkit-overflow-scrolling: touch;
     scrollbar-width: none;
   }
@@ -1316,6 +1579,7 @@ h1, h2, h3, h4, h5, h6,
   .barca-mobile-nav__item {
     flex: 1 0 auto;
     display: flex;
+    scroll-snap-align: start;
   }
 
   .barca-mobile-nav__link {
@@ -1323,11 +1587,12 @@ h1, h2, h3, h4, h5, h6,
     align-items: center;
     justify-content: center;
     width: 100%;
-    padding: 11px 8px 9px;
-    font-size: 12.5px;
+    min-height: 44px;
+    padding: 0 11px;
+    font-size: 13.5px;
     font-weight: 700;
-    letter-spacing: 0.02em;
-    line-height: 1.3;
+    letter-spacing: 0.01em;
+    line-height: 1.25;
     white-space: nowrap;
     color: var(--barca-ink-muted);
     text-decoration: none;
@@ -2076,11 +2341,16 @@ h1, h2, h3, h4, h5, h6,
   }
 
   .barca-news-filters {
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
+    flex-wrap: wrap;
+    overflow-x: visible;
     width: 100%;
-    padding-bottom: 4px;
+    gap: 6px;
+    padding-bottom: 0;
+  }
+
+  .barca-news-filter {
+    padding: 6px 10px;
+    min-height: 36px;
   }
 
   .barca-news-month-wrap {

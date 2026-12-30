@@ -297,11 +297,67 @@
         }, { passive: true });
     }
 
+    function initEmbedPlaceholders() {
+        var embeds = document.querySelectorAll('[data-barca-embed]');
+        Array.prototype.forEach.call(embeds, function (wrap) {
+            var iframe = wrap.querySelector('iframe');
+            var status = wrap.querySelector('[data-embed-status]');
+            if (!iframe) {
+                return;
+            }
+            var settled = false;
+            var timer = window.setTimeout(function () {
+                if (settled) {
+                    return;
+                }
+                wrap.classList.add('is-timeout');
+                if (status) {
+                    status.textContent = '埋め込みプレイヤーを表示できませんでした';
+                }
+            }, 6000);
+
+            iframe.addEventListener('load', function () {
+                settled = true;
+                window.clearTimeout(timer);
+                wrap.classList.remove('is-timeout');
+                wrap.classList.add('is-loaded');
+            });
+
+            iframe.addEventListener('error', function () {
+                settled = true;
+                window.clearTimeout(timer);
+                wrap.classList.add('is-timeout');
+                if (status) {
+                    status.textContent = '埋め込みプレイヤーを表示できませんでした';
+                }
+            });
+        });
+    }
+
+    function initMobileNavScrollHint() {
+        var nav = document.querySelector('.barca-mobile-nav');
+        var list = nav ? nav.querySelector('.barca-mobile-nav__list') : null;
+        if (!nav || !list) {
+            return;
+        }
+
+        function update() {
+            var remaining = list.scrollWidth - list.clientWidth - list.scrollLeft;
+            nav.classList.toggle('is-scrollable-right', remaining > 4);
+        }
+
+        list.addEventListener('scroll', update, { passive: true });
+        window.addEventListener('resize', update);
+        update();
+    }
+
     function init() {
         initNavbarCollapse();
         initStickyHeader();
         initCopyButtons();
         initPullToRefresh();
+        initEmbedPlaceholders();
+        initMobileNavScrollHint();
     }
 
     if (document.readyState === 'loading') {
