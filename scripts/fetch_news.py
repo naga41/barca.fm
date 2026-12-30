@@ -30,7 +30,7 @@ USER_AGENT = (
 REQUEST_TIMEOUT = 15
 MAX_AGE_DAYS = 30
 MAX_ITEMS_PER_MONTH = 300
-DEFAULT_MAX_AI_ITEMS = 25
+DEFAULT_MAX_AI_ITEMS = 60
 AI_BATCH_SIZE = 10
 DEFAULT_GEMINI_MODEL = "gemini-3.5-flash-lite"
 
@@ -735,14 +735,9 @@ def translate_with_gemini(months: dict[str, list[dict]]) -> int:
         print("[INFO] No new foreign-language items to translate.")
         return 0
 
-    # Prioritize latest month, then official/interview, then newest first
-    priority_cat = {"official": 0, "interview": 1, "video": 2, "local": 3}
+    # Prioritize newest items first so the top of the timeline is always translated
     candidates.sort(
-        key=lambda it: (
-            it.get("month", ""),
-            -priority_cat.get(it.get("category", "local"), 9),
-            it.get("published_at", ""),
-        ),
+        key=lambda it: it.get("published_at", ""),
         reverse=True,
     )
     targets = candidates[:max_items]

@@ -41,7 +41,7 @@
 
 *   `/news/` ページは `content/data/news/index.json` および月別ファイル（`content/data/news/YYYY-MM.json`）から生成されます（初期表示は最新月のみ静的HTML出力、過去月はオンデマンド読み込み）。
 *   収集・分類スクリプト: `scripts/fetch_news.py`（Python 3.12 標準ライブラリのみ）
-*   自動実行ワークフロー: `.github/workflows/update-news.yml`（6時間ごと＋手動実行）
+*   自動実行ワークフロー: `.github/workflows/update-news.yml`（毎日1回・朝7時JST＋手動実行）
 *   英語・スペイン語の会見・現地報道を自動で日本語見出し＆1〜2行要約にする場合は、GitHub リポジトリの `Settings > Secrets and variables > Actions` に `GEMINI_API_KEY` を登録してください（未設定でもエラーにならず、元タイトル＋Google翻訳リンク付きで動作します）。モデルを変更したい場合は Variables に `GEMINI_MODEL`（既定: `gemini-3.5-flash-lite`）を設定できます。
 
 ---
