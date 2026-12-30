@@ -155,10 +155,153 @@
         });
     }
 
+    function initPullToRefresh() {
+        var isStandalone = (window.navigator && window.navigator.standalone === true) ||
+            (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches);
+        if (!isStandalone || !document.body) {
+            return;
+        }
+
+        var indicator = document.createElement('div');
+        indicator.className = 'barca-ptr';
+        indicator.setAttribute('role', 'status');
+        indicator.setAttribute('aria-live', 'polite');
+        indicator.setAttribute('aria-hidden', 'true');
+
+        var iconEl = document.createElement('span');
+        iconEl.className = 'barca-ptr__icon';
+        iconEl.setAttribute('aria-hidden', 'true');
+        iconEl.textContent = '↓';
+
+        var textEl = document.createElement('span');
+        textEl.className = 'barca-ptr__text';
+        textEl.textContent = '引っ張って更新';
+
+        indicator.appendChild(iconEl);
+        indicator.appendChild(textEl);
+        document.body.insertBefore(indicator, document.body.firstChild);
+
+        var THRESHOLD = 52;
+        var MAX_PULL = 88;
+        var tracking = false;
+        var pulling = false;
+        var refreshing = false;
+        var startX = 0;
+        var startY = 0;
+        var pull = 0;
+
+        function getScrollY() {
+            return window.pageYOffset || document.documentElement.scrollTop || 0;
+        }
+
+        function isIgnoredTarget(target) {
+            if (!target || !target.tagName) {
+                return false;
+            }
+            var tag = target.tagName.toUpperCase();
+            return tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || tag === 'OPTION';
+        }
+
+        function reset() {
+            tracking = false;
+            pulling = false;
+            pull = 0;
+            indicator.classList.remove('is-pulling', 'is-ready');
+            indicator.style.transform = '';
+            indicator.setAttribute('aria-hidden', 'true');
+            iconEl.textContent = '↓';
+            textEl.textContent = '引っ張って更新';
+        }
+
+        document.addEventListener('touchstart', function (event) {
+            if (refreshing || event.touches.length !== 1) {
+                return;
+            }
+            if (getScrollY() > 2 || isIgnoredTarget(event.target)) {
+                return;
+            }
+            if (document.querySelector('.navbar-collapse.in')) {
+                return;
+            }
+            startX = event.touches[0].clientX;
+            startY = event.touches[0].clientY;
+            tracking = true;
+            pulling = false;
+            pull = 0;
+        }, { passive: true });
+
+        document.addEventListener('touchmove', function (event) {
+            if (!tracking || refreshing || event.touches.length !== 1) {
+                return;
+            }
+            if (getScrollY() > 2) {
+                reset();
+                return;
+            }
+            var dx = event.touches[0].clientX - startX;
+            var dy = event.touches[0].clientY - startY;
+
+            if (dy <= 0 || Math.abs(dx) > dy) {
+                if (pulling) {
+                    reset();
+                } else {
+                    tracking = false;
+                }
+                return;
+            }
+
+            if (dy > 8) {
+                pulling = true;
+                pull = Math.min(MAX_PULL, Math.round(dy * 0.45));
+                indicator.classList.add('is-pulling');
+                indicator.setAttribute('aria-hidden', 'false');
+                indicator.style.transform = 'translate(-50%, ' + (pull - 40) + 'px)';
+                if (pull >= THRESHOLD) {
+                    indicator.classList.add('is-ready');
+                    iconEl.textContent = '↻';
+                    textEl.textContent = '離して更新';
+                } else {
+                    indicator.classList.remove('is-ready');
+                    iconEl.textContent = '↓';
+                    textEl.textContent = '引っ張って更新';
+                }
+            }
+        }, { passive: true });
+
+        document.addEventListener('touchend', function () {
+            if (!tracking || refreshing) {
+                return;
+            }
+            if (pulling && pull >= THRESHOLD) {
+                refreshing = true;
+                tracking = false;
+                pulling = false;
+                indicator.classList.remove('is-ready');
+                indicator.classList.add('is-pulling', 'is-refreshing');
+                indicator.style.transform = 'translate(-50%, 14px)';
+                indicator.setAttribute('aria-hidden', 'false');
+                iconEl.textContent = '↻';
+                textEl.textContent = '更新中…';
+                window.setTimeout(function () {
+                    window.location.reload();
+                }, 120);
+                return;
+            }
+            reset();
+        }, { passive: true });
+
+        document.addEventListener('touchcancel', function () {
+            if (!refreshing) {
+                reset();
+            }
+        }, { passive: true });
+    }
+
     function init() {
         initNavbarCollapse();
         initStickyHeader();
         initCopyButtons();
+        initPullToRefresh();
     }
 
     if (document.readyState === 'loading') {

@@ -100,6 +100,14 @@
     {% if FAVICON %}
     <link rel="icon" href="/{{FAVICON}}">
     {% endif %}
+    <link rel="apple-touch-icon" sizes="180x180" href="{{ SITEURL }}/images/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="{{ SITEURL }}/images/icon-192.png">
+    <link rel="manifest" href="{{ SITEURL }}/manifest.webmanifest">
+    <meta name="theme-color" content="#182232">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="barca.fm">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
     {% block structured_data %}{% endblock structured_data %}
 </head>
 

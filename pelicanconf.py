@@ -9,9 +9,10 @@ SITENAME = 'barca.fm'
 SITEURL = ''
 
 PATH = 'content'
-STATIC_PATHS = ['images', 'extra/CNAME', 'data']
+STATIC_PATHS = ['images', 'extra/CNAME', 'extra/manifest.webmanifest', 'data']
 EXTRA_PATH_METADATA = {
     'extra/CNAME': {'path': 'CNAME'},
+    'extra/manifest.webmanifest': {'path': 'manifest.webmanifest'},
     }
 
 TIMEZONE = 'Asia/Tokyo'

@@ -1944,5 +1944,63 @@ h1, h2, h3, h4, h5, h6,
   }
 }
 
+/* Pull-to-Refresh indicator (standalone / Home Screen app mode only) */
+.barca-ptr {
+  position: fixed;
+  top: 52px;
+  left: 50%;
+  transform: translate(-50%, -140%);
+  z-index: 1020;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  background-color: var(--barca-paper);
+  border: 1px solid var(--barca-rule);
+  border-top: 2px solid var(--barca-ink);
+  border-radius: 2px;
+  color: var(--barca-ink);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.16s ease, transform 0.18s ease, border-color 0.16s ease, color 0.16s ease;
+}
 
+.barca-ptr.is-pulling {
+  opacity: 1;
+  transition: border-color 0.16s ease, color 0.16s ease;
+}
 
+.barca-ptr.is-ready {
+  border-top-color: var(--barca-blue);
+  color: var(--barca-blue);
+}
+
+.barca-ptr.is-refreshing {
+  opacity: 1;
+  border-top-color: var(--barca-blue);
+  color: var(--barca-blue);
+  transition: opacity 0.16s ease, transform 0.18s ease;
+}
+
+.barca-ptr__icon {
+  display: inline-block;
+  font-size: 13px;
+  line-height: 1;
+}
+
+.barca-ptr.is-refreshing .barca-ptr__icon {
+  animation: barca-ptr-spin 0.8s linear infinite;
+}
+
+@keyframes barca-ptr-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
