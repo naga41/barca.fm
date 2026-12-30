@@ -84,9 +84,81 @@
         });
     }
 
+    function copyTextFallback(text) {
+        var textarea = document.createElement('textarea');
+        textarea.value = text;
+        textarea.setAttribute('readonly', '');
+        textarea.style.position = 'fixed';
+        textarea.style.left = '-9999px';
+        textarea.style.top = '0';
+        document.body.appendChild(textarea);
+        textarea.select();
+        var copied = false;
+        try {
+            copied = document.execCommand('copy');
+        } catch (err) {
+            copied = false;
+        }
+        document.body.removeChild(textarea);
+        return copied;
+    }
+
+    function initCopyButtons() {
+        var buttons = document.querySelectorAll('[data-copy-url]');
+        Array.prototype.forEach.call(buttons, function (btn) {
+            var resetTimer = null;
+            btn.addEventListener('click', function () {
+                var url = btn.getAttribute('data-copy-url');
+                if (!url) {
+                    return;
+                }
+                var label = btn.querySelector('[data-copy-label]');
+                var status = btn.parentElement ? btn.parentElement.querySelector('[data-copy-status]') : null;
+                var originalText = label ? label.textContent : '';
+
+                function showFeedback(ok) {
+                    var message = ok ? 'コピーしました' : 'コピーできませんでした';
+                    if (label) {
+                        label.textContent = message;
+                    }
+                    if (status) {
+                        status.textContent = message;
+                    }
+                    btn.classList.toggle('is-copied', ok);
+                    if (resetTimer) {
+                        clearTimeout(resetTimer);
+                    }
+                    resetTimer = setTimeout(function () {
+                        if (label) {
+                            label.textContent = originalText || 'URLをコピー';
+                        }
+                        if (status) {
+                            status.textContent = '';
+                        }
+                        btn.classList.remove('is-copied');
+                    }, 2000);
+                }
+
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    navigator.clipboard.writeText(url).then(
+                        function () {
+                            showFeedback(true);
+                        },
+                        function () {
+                            showFeedback(copyTextFallback(url));
+                        }
+                    );
+                } else {
+                    showFeedback(copyTextFallback(url));
+                }
+            });
+        });
+    }
+
     function init() {
         initNavbarCollapse();
         initStickyHeader();
+        initCopyButtons();
     }
 
     if (document.readyState === 'loading') {
