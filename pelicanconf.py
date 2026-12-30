@@ -9,10 +9,9 @@ SITENAME = 'barca.fm'
 SITEURL = ''
 
 PATH = 'content'
-STATIC_PATHS = ['images', 'extra/CNAME', '.circleci']
+STATIC_PATHS = ['images', 'extra/CNAME']
 EXTRA_PATH_METADATA = {
     'extra/CNAME': {'path': 'CNAME'},
-    '.circleci/config.yml': {'path': '.circleci/config.yml'}
     }
 
 TIMEZONE = 'Asia/Tokyo'
@@ -38,7 +37,7 @@ LINKS = (
 # Social widget
 # SOCIAL = (('You can add links in your config file', '#'),
 #           ('Another social link', '#'),)
-SOCIAL = (('twitter', 'http://twitter.com/barca_fm_14'),)
+SOCIAL = (('twitter', 'https://twitter.com/barca_fm_14'),)
 
 DEFAULT_PAGINATION = 10
 
