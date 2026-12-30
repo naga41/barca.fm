@@ -17,8 +17,6 @@
     <script type="application/ld+json">{{ {"@context": "https://schema.org", "@graph": [col_obj]}|tojson }}</script>
 {% endblock structured_data %}
 
-{% block container_class %}col-lg-10 col-lg-offset-1 col-md-12{% endblock container_class %}
-
 {% block content %}
     {% set news_index = NEWS_INDEX if NEWS_INDEX else {} %}
     {% set news_latest = NEWS_LATEST if NEWS_LATEST else {} %}
@@ -42,13 +40,14 @@
 
     <div class="barca-info-page barca-news-page">
         <div class="barca-meta-bar">
-            {% if news_index.updated_at_label %}
-                <span class="barca-updated-at">最終更新: {{ news_index.updated_at_label }}</span>
-            {% endif %}
+            <span class="barca-briefing__crest" aria-hidden="true"></span>
             <span class="barca-summary-pill" id="barca-news-active-count">
                 {% if news_latest.label %}{{ news_latest.label }}{% else %}最新月{% endif %} {{ items|length }}件
             </span>
             <span class="barca-meta-pill">毎日自動更新</span>
+            {% if news_index.updated_at_label %}
+                <span class="barca-updated-at">更新 {{ news_index.updated_at_label }}</span>
+            {% endif %}
         </div>
 
         <div class="barca-page-intro">

@@ -51,14 +51,15 @@
     <div class="barca-info-page">
         {% if TEAM_STATUS %}
             <div class="barca-meta-bar">
-                {% if TEAM_STATUS.updated_at %}
-                    <span class="barca-updated-at">最終更新: {{ TEAM_STATUS.updated_at }}</span>
-                {% endif %}
+                <span class="barca-briefing__crest" aria-hidden="true"></span>
                 {% if TEAM_STATUS.season %}
                     <span class="barca-meta-pill">{{ TEAM_STATUS.season }} シーズン</span>
                 {% endif %}
                 {% if TEAM_STATUS.league_summary %}
                     <span class="barca-summary-pill">{{ TEAM_STATUS.league_summary }}</span>
+                {% endif %}
+                {% if TEAM_STATUS.updated_at %}
+                    <span class="barca-updated-at">更新 {{ TEAM_STATUS.updated_at }}</span>
                 {% endif %}
             </div>
         {% endif %}

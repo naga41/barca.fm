@@ -8,11 +8,12 @@
 
         {% if TEAM_STATUS %}
             <div class="barca-meta-bar">
-                {% if TEAM_STATUS.updated_at %}
-                    <span class="barca-updated-at">最終更新: {{ TEAM_STATUS.updated_at }}</span>
-                {% endif %}
+                <span class="barca-briefing__crest" aria-hidden="true"></span>
                 {% if transfers.window %}
                     <span class="barca-meta-pill">対象市場: {{ transfers.window }}</span>
+                {% endif %}
+                {% if TEAM_STATUS.updated_at %}
+                    <span class="barca-updated-at">更新 {{ TEAM_STATUS.updated_at }}</span>
                 {% endif %}
             </div>
         {% endif %}

@@ -11,12 +11,13 @@
 
         {% if TEAM_STATUS %}
             <div class="barca-meta-bar">
-                {% if TEAM_STATUS.updated_at %}
-                    <span class="barca-updated-at">最終更新: {{ TEAM_STATUS.updated_at }}</span>
-                {% endif %}
+                <span class="barca-briefing__crest" aria-hidden="true"></span>
                 <span class="barca-count-badge barca-count-badge--out">負傷・確認中 {{ out_list|length }}名</span>
                 <span class="barca-count-badge barca-count-badge--susp">出場停止 {{ suspended_list|length }}名</span>
                 <span class="barca-count-badge barca-count-badge--returned">直近復帰 {{ returned_list|length }}名</span>
+                {% if TEAM_STATUS.updated_at %}
+                    <span class="barca-updated-at">更新 {{ TEAM_STATUS.updated_at }}</span>
+                {% endif %}
             </div>
         {% endif %}
 
