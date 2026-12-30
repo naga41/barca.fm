@@ -148,6 +148,36 @@ h1, h2, h3, h4, h5, h6,
   }
 }
 
+/* Inline SVG social icon buttons (replaces Font Awesome 4.7 CDN) */
+.barca-social-link {
+  display: inline-block;
+  text-decoration: none;
+}
+
+.barca-social-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #404040;
+  color: #ffffff;
+  transition: background-color 0.2s ease;
+}
+
+.barca-social-link:hover .barca-social-icon,
+.barca-social-link:focus .barca-social-icon {
+  background-color: var(--barca-blue);
+  color: #ffffff;
+}
+
+.barca-social-icon svg {
+  width: 20px;
+  height: 20px;
+  display: block;
+}
+
 /* Reset clean-blog aggressive paragraph margins inside new UI components */
 .barca-briefing-section p,
 .barca-info-page p,
