@@ -9,7 +9,7 @@ SITENAME = 'barca.fm'
 SITEURL = ''
 
 PATH = 'content'
-STATIC_PATHS = ['images', 'extra/CNAME', 'data/team_status.json']
+STATIC_PATHS = ['images', 'extra/CNAME', 'data']
 EXTRA_PATH_METADATA = {
     'extra/CNAME': {'path': 'CNAME'},
     }
@@ -17,7 +17,7 @@ EXTRA_PATH_METADATA = {
 TIMEZONE = 'Asia/Tokyo'
 DEFAULT_LANG = 'ja_JP'
 CANONICAL_SITEURL = 'https://barca.fm'
-SITE_DESCRIPTION = 'バルサ好きの二人によるFCバルセロナについてのポッドキャスト「barca.fm」。最新の試合日程・結果（日本時間）、負傷者・出場停止情報、移籍噂、エピソードのShow Notesを発信しています。'
+SITE_DESCRIPTION = 'バルサ好きの二人によるFCバルセロナについてのポッドキャスト「barca.fm」。最新ニュース・会見まとめ、試合日程・結果（日本時間）、負傷者・出場停止情報、移籍噂、エピソードのShow Notesを発信しています。'
 
 # Feed generation is usually not desired when developing
 FEED_ALL_ATOM = None
@@ -63,6 +63,7 @@ DISPLAY_PAGES_ON_MENU = False
 DISPLAY_CATEGORIES_ON_MENU = False
 MENUITEMS = (
     ('Podcast', '/'),
+    ('ニュース', '/news/'),
     ('日程・結果', '/schedule/'),
     ('負傷者', '/injuries/'),
     ('移籍噂', '/transfers/'),
@@ -77,13 +78,29 @@ ROBOTS_SAVE_AS = 'robots.txt'
 LLMS_SAVE_AS = 'llms.txt'
 
 # Load centralized team status data
-_TEAM_STATUS_PATH = os.path.join(
-    os.path.dirname(os.path.abspath(__file__)),
-    'content', 'data', 'team_status.json'
-)
+_BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+_TEAM_STATUS_PATH = os.path.join(_BASE_DIR, 'content', 'data', 'team_status.json')
 if os.path.exists(_TEAM_STATUS_PATH):
     with open(_TEAM_STATUS_PATH, encoding='utf-8') as _f:
         TEAM_STATUS = json.load(_f)
 else:
     TEAM_STATUS = {}
+
+# Load monthly news archive index & latest month data
+_NEWS_DIR = os.path.join(_BASE_DIR, 'content', 'data', 'news')
+_NEWS_INDEX_PATH = os.path.join(_NEWS_DIR, 'index.json')
+if os.path.exists(_NEWS_INDEX_PATH):
+    with open(_NEWS_INDEX_PATH, encoding='utf-8') as _f:
+        NEWS_INDEX = json.load(_f)
+else:
+    NEWS_INDEX = {}
+
+_LATEST_MONTH = NEWS_INDEX.get('latest_month', '') if isinstance(NEWS_INDEX, dict) else ''
+_NEWS_LATEST_PATH = os.path.join(_NEWS_DIR, f'{_LATEST_MONTH}.json') if _LATEST_MONTH else ''
+if _NEWS_LATEST_PATH and os.path.exists(_NEWS_LATEST_PATH):
+    with open(_NEWS_LATEST_PATH, encoding='utf-8') as _f:
+        NEWS_LATEST = json.load(_f)
+else:
+    NEWS_LATEST = {}
+
 

@@ -1,0 +1,162 @@
+{% extends "page.html" %}
+
+{% block structured_data %}
+    {% set base_url = SITEURL or CANONICAL_SITEURL %}
+    {% set page_desc = page.description or page.subtitle or SITE_DESCRIPTION or SITESUBTITLE %}
+    {% set col_obj = {
+        "@type": "CollectionPage",
+        "name": page.title ~ " - " ~ SITENAME,
+        "url": base_url ~ "/" ~ page.url,
+        "description": page_desc,
+        "inLanguage": "ja",
+        "isPartOf": {"@type": "WebSite", "@id": base_url ~ "/#website", "name": SITENAME, "url": base_url ~ "/"}
+    } %}
+    {% if NEWS_INDEX and NEWS_INDEX.updated_at %}
+        {% set _ = col_obj.update({"dateModified": NEWS_INDEX.updated_at}) %}
+    {% endif %}
+    <script type="application/ld+json">{{ {"@context": "https://schema.org", "@graph": [col_obj]}|tojson }}</script>
+{% endblock structured_data %}
+
+{% block container_class %}col-lg-10 col-lg-offset-1 col-md-12{% endblock container_class %}
+
+{% block content %}
+    {% set news_index = NEWS_INDEX if NEWS_INDEX else {} %}
+    {% set news_latest = NEWS_LATEST if NEWS_LATEST else {} %}
+    {% set items = news_latest.get('items', []) %}
+    {% set cat_labels = {
+        'official': '公式',
+        'interview': '会見・発言',
+        'jp': '日本語',
+        'local': '現地報道',
+        'video': '動画'
+    } %}
+    {% set counts = namespace(official=0, interview=0, jp=0, local=0, video=0) %}
+    {% for it in items %}
+        {% if it.category == 'official' %}{% set counts.official = counts.official + 1 %}
+        {% elif it.category == 'interview' %}{% set counts.interview = counts.interview + 1 %}
+        {% elif it.category == 'jp' %}{% set counts.jp = counts.jp + 1 %}
+        {% elif it.category == 'local' %}{% set counts.local = counts.local + 1 %}
+        {% elif it.category == 'video' %}{% set counts.video = counts.video + 1 %}
+        {% endif %}
+    {% endfor %}
+
+    <div class="barca-info-page barca-news-page">
+        <div class="barca-meta-bar">
+            {% if news_index.updated_at_label %}
+                <span class="barca-updated-at">最終更新: {{ news_index.updated_at_label }}</span>
+            {% endif %}
+            <span class="barca-summary-pill" id="barca-news-active-count">
+                {% if news_latest.label %}{{ news_latest.label }}{% else %}最新月{% endif %} {{ items|length }}件
+            </span>
+            <span class="barca-meta-pill">6時間ごとに自動更新</span>
+        </div>
+
+        <div class="barca-page-intro">
+            {{ page.content }}
+        </div>
+
+        <div class="barca-news-controls" aria-label="ニュース絞り込みとアーカイブ">
+            <div class="barca-news-filters" role="group" aria-label="カテゴリで絞り込む">
+                <button type="button" class="barca-news-filter is-active" data-news-filter="all" aria-pressed="true">
+                    <span>すべて</span>
+                    <span class="barca-news-filter__count" data-filter-count="all">{{ items|length }}</span>
+                </button>
+                <button type="button" class="barca-news-filter" data-news-filter="official" aria-pressed="false">
+                    <span>公式</span>
+                    <span class="barca-news-filter__count" data-filter-count="official">{{ counts.official }}</span>
+                </button>
+                <button type="button" class="barca-news-filter" data-news-filter="interview" aria-pressed="false">
+                    <span>会見・発言</span>
+                    <span class="barca-news-filter__count" data-filter-count="interview">{{ counts.interview }}</span>
+                </button>
+                <button type="button" class="barca-news-filter" data-news-filter="jp" aria-pressed="false">
+                    <span>日本語</span>
+                    <span class="barca-news-filter__count" data-filter-count="jp">{{ counts.jp }}</span>
+                </button>
+                <button type="button" class="barca-news-filter" data-news-filter="local" aria-pressed="false">
+                    <span>現地報道</span>
+                    <span class="barca-news-filter__count" data-filter-count="local">{{ counts.local }}</span>
+                </button>
+                <button type="button" class="barca-news-filter" data-news-filter="video" aria-pressed="false">
+                    <span>動画</span>
+                    <span class="barca-news-filter__count" data-filter-count="video">{{ counts.video }}</span>
+                </button>
+            </div>
+
+            {% if news_index.months %}
+                <div class="barca-news-month-wrap">
+                    <label for="barca-news-month" class="barca-news-month-label">アーカイブ</label>
+                    <select id="barca-news-month"
+                            class="barca-news-month-select"
+                            data-news-base="{{ SITEURL }}/data/news/"
+                            data-initial-month="{{ news_latest.month or news_index.latest_month or '' }}">
+                        {% for m in news_index.months %}
+                            <option value="{{ m.month }}"{% if m.month == (news_latest.month or news_index.latest_month) %} selected{% endif %}>
+                                {{ m.label }}（{{ m.count }}件）
+                            </option>
+                        {% endfor %}
+                    </select>
+                </div>
+            {% endif %}
+        </div>
+
+        <p class="barca-news-status" id="barca-news-status" role="status" aria-live="polite" hidden></p>
+
+        <div id="barca-news-timeline" class="barca-news-timeline">
+            {% if items %}
+                {% set ns = namespace(current_date='') %}
+                {% for item in items %}
+                    {% if item.date != ns.current_date %}
+                        {% if not loop.first %}
+                            </div>
+                        </section>
+                        {% endif %}
+                        {% set ns.current_date = item.date %}
+                        <section class="barca-news-day" data-date="{{ item.date }}">
+                            <h2 class="barca-news-day__head">
+                                <span>{{ item.date_label or item.date }}</span>
+                            </h2>
+                            <div class="barca-news-day__list">
+                    {% endif %}
+                                <article class="barca-news-item" data-category="{{ item.category }}">
+                                    <div class="barca-news-item__aside">
+                                        <time class="barca-news-item__time" datetime="{{ item.published_at }}">{{ item.time }}</time>
+                                        <span class="barca-news-cat barca-news-cat--{{ item.category }}">{{ cat_labels.get(item.category, item.category) }}</span>
+                                    </div>
+                                    <div class="barca-news-item__body">
+                                        <h3 class="barca-news-item__title">
+                                            <a href="{{ item.url }}" target="_blank" rel="noopener noreferrer">{{ item.title }}</a>
+                                        </h3>
+                                        {% if item.summary %}
+                                            <p class="barca-news-item__summary">{{ item.summary }}</p>
+                                        {% endif %}
+                                        <div class="barca-news-item__meta">
+                                            <span class="barca-news-item__source">{{ item.source }}</span>
+                                            {% if item.lang in ('es', 'en') %}
+                                                <span class="barca-news-lang">{{ item.lang|upper }}</span>
+                                            {% endif %}
+                                            {% if item.ai_translated %}
+                                                <span class="barca-news-ai-tag">AI日本語要約</span>
+                                            {% endif %}
+                                            {% if item.translate_url %}
+                                                <a href="{{ item.translate_url }}" target="_blank" rel="noopener noreferrer" class="barca-news-translate">Google翻訳で読む</a>
+                                            {% endif %}
+                                        </div>
+                                    </div>
+                                </article>
+                {% endfor %}
+                            </div>
+                        </section>
+            {% endif %}
+        </div>
+
+        <p class="barca-empty-text" id="barca-news-empty"{% if items %} hidden{% endif %}>
+            該当するニュース記事はありません。別のカテゴリや月をお試しください。
+        </p>
+
+        {% include 'sharing.html' %}
+        {% include "partials/latest_podcast_banner.html" %}
+    </div>
+
+    <script src="{{ SITEURL }}/{{ THEME_STATIC_DIR }}/js/news.js" defer></script>
+{% endblock content %}

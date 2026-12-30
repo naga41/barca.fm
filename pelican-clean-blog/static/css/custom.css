@@ -1509,3 +1509,327 @@ h1, h2, h3, h4, h5, h6,
   }
 }
 
+/* News & Interviews Timeline (/news/) */
+.barca-news-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 16px;
+  padding: 14px 16px;
+  margin-bottom: 24px;
+  background-color: var(--barca-paper);
+  border: 1px solid var(--barca-rule);
+  border-top: 2px solid var(--barca-ink);
+  border-radius: 4px;
+}
+
+.barca-news-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.barca-news-filter {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--barca-rule);
+  background-color: #ffffff;
+  color: var(--barca-ink-body);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.3;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.barca-news-filter:hover,
+.barca-news-filter:focus {
+  border-color: var(--barca-blue);
+  color: var(--barca-blue);
+}
+
+.barca-news-filter.is-active {
+  background-color: var(--barca-blue);
+  border-color: var(--barca-blue);
+  color: #ffffff;
+}
+
+.barca-news-filter__count {
+  display: inline-block;
+  padding: 0 5px;
+  border-radius: 999px;
+  background-color: rgba(20, 24, 31, 0.08);
+  color: inherit;
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+
+.barca-news-filter.is-active .barca-news-filter__count {
+  background-color: rgba(255, 255, 255, 0.22);
+}
+
+.barca-news-month-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.barca-news-month-label {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--barca-ink-muted);
+  margin: 0;
+  white-space: nowrap;
+}
+
+.barca-news-month-select {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--barca-ink);
+  background-color: #ffffff;
+  border: 1px solid var(--barca-rule);
+  border-radius: 6px;
+  padding: 5px 10px;
+}
+
+.barca-news-status {
+  margin-bottom: 16px !important;
+  padding: 10px 14px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  background-color: #eff6ff;
+  border: 1px solid #bfdbfe;
+  color: #1e40af;
+}
+
+.barca-news-status.is-error {
+  background-color: #fef2f2;
+  border-color: #fecaca;
+  color: #991b1b;
+}
+
+.barca-news-timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+}
+
+.barca-news-day__head {
+  margin: 0 0 8px;
+  padding-bottom: 6px;
+  border-bottom: 2px solid var(--barca-ink);
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--barca-ink);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.barca-news-day__head span {
+  display: inline-block;
+  padding-left: 8px;
+  border-left: 3px solid var(--barca-garnet);
+}
+
+.barca-news-day__list {
+  display: flex;
+  flex-direction: column;
+}
+
+.barca-news-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 14px 4px;
+  border-bottom: 1px solid var(--barca-rule);
+}
+
+.barca-news-item:last-child {
+  border-bottom: none;
+}
+
+.barca-news-item[hidden],
+.barca-news-day[hidden] {
+  display: none !important;
+}
+
+.barca-news-item__aside {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 148px;
+  flex-shrink: 0;
+  padding-top: 2px;
+}
+
+.barca-news-item__time {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--barca-ink-muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.barca-news-cat {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2px 7px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 1.35;
+  white-space: nowrap;
+  background-color: #e2e8f0;
+  color: #334155;
+}
+
+.barca-news-cat--official {
+  background-color: rgba(0, 77, 152, 0.12);
+  color: var(--barca-blue);
+}
+
+.barca-news-cat--interview {
+  background-color: rgba(165, 0, 68, 0.12);
+  color: var(--barca-garnet);
+}
+
+.barca-news-cat--jp {
+  background-color: rgba(237, 187, 0, 0.24);
+  color: #7c5800;
+}
+
+.barca-news-cat--local {
+  background-color: #e0e7ff;
+  color: #3730a3;
+}
+
+.barca-news-cat--video {
+  background-color: #fee2e2;
+  color: #b91c1c;
+}
+
+.barca-news-item__body {
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.barca-news-item__title {
+  margin: 0;
+  font-size: 15.5px;
+  font-weight: 700;
+  line-height: 1.48;
+}
+
+.barca-news-item__title a {
+  color: var(--barca-ink);
+  text-decoration: none;
+}
+
+.barca-news-item__title a:hover,
+.barca-news-item__title a:focus {
+  color: var(--barca-blue);
+  text-decoration: underline;
+}
+
+.barca-news-item__summary {
+  margin: 5px 0 0 !important;
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--barca-ink-body);
+}
+
+.barca-news-item__meta {
+  margin-top: 6px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  font-size: 12px;
+  color: var(--barca-muted);
+}
+
+.barca-news-item__source {
+  font-weight: 600;
+}
+
+.barca-news-lang {
+  display: inline-block;
+  padding: 0 5px;
+  border-radius: 3px;
+  border: 1px solid var(--barca-border);
+  background-color: var(--barca-surface-alt);
+  font-size: 10.5px;
+  font-weight: 800;
+  color: #475569;
+  line-height: 1.4;
+}
+
+.barca-news-ai-tag {
+  display: inline-block;
+  padding: 0 6px;
+  border-radius: 3px;
+  background-color: rgba(0, 77, 152, 0.08);
+  color: var(--barca-blue);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.45;
+}
+
+.barca-news-translate {
+  color: var(--barca-blue);
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+.barca-news-translate:hover,
+.barca-news-translate:focus {
+  color: var(--barca-garnet);
+}
+
+@media only screen and (max-width: 767px) {
+  .barca-news-controls {
+    padding: 12px;
+  }
+
+  .barca-news-filters {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    width: 100%;
+    padding-bottom: 4px;
+  }
+
+  .barca-news-month-wrap {
+    width: 100%;
+    justify-content: space-between;
+    padding-top: 8px;
+    border-top: 1px solid var(--barca-rule);
+  }
+
+  .barca-news-item {
+    flex-direction: column;
+    gap: 6px;
+    padding: 13px 2px;
+  }
+
+  .barca-news-item__aside {
+    width: auto;
+    padding-top: 0;
+  }
+
+  .barca-news-item__title {
+    font-size: 15px;
+  }
+}
+
+
