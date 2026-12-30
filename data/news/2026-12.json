@@ -1,8 +1,42 @@
 {
   "month": "2026-12",
   "label": "2026年12月",
-  "count": 85,
+  "count": 92,
   "items": [
+    {
+      "id": "df5709f5d212",
+      "month": "2026-12",
+      "date": "2026-12-30",
+      "date_label": "12/30（水）",
+      "time": "14:30",
+      "published_at": "2026-12-30T14:30:00+09:00",
+      "category": "interview",
+      "source": "Mundo Deportivo",
+      "lang": "es",
+      "title": "ダービーに向けた1つの確信と1つの疑問",
+      "original_title": "Una confirmación y una duda de cara al derbi",
+      "summary": "クリスマス恒例の非公開なしの公開練習がエスタディ・ヨハン・クライフで行われ、5,713人のファンが訪れた。ハンジ・フリック率いるチームが9日間の休暇を経て練習を再開し、19歳のラミン・ヤマルは通常通り全体練習をこなした。",
+      "url": "https://www.mundodeportivo.com/futbol/fc-barcelona/20261230/1004268175/confirmacion-duda-cara-derbi.html",
+      "translate_url": "https://translate.google.com/translate?sl=es&tl=ja&u=https%3A%2F%2Fwww.mundodeportivo.com%2Ffutbol%2Ffc-barcelona%2F20261230%2F1004268175%2Fconfirmacion-duda-cara-derbi.html",
+      "ai_translated": true
+    },
+    {
+      "id": "9bb6533d180d",
+      "month": "2026-12",
+      "date": "2026-12-30",
+      "date_label": "12/30（水）",
+      "time": "14:30",
+      "published_at": "2026-12-30T14:30:00+09:00",
+      "category": "local",
+      "source": "Mundo Deportivo",
+      "lang": "es",
+      "title": "Flick, con F de flexible",
+      "original_title": "Flick, con F de flexible",
+      "summary": "",
+      "url": "https://www.mundodeportivo.com/futbol/fc-barcelona/20261230/1004267920/flick-f-flexible.html",
+      "translate_url": "https://translate.google.com/translate?sl=es&tl=ja&u=https%3A%2F%2Fwww.mundodeportivo.com%2Ffutbol%2Ffc-barcelona%2F20261230%2F1004267920%2Fflick-f-flexible.html",
+      "ai_translated": false
+    },
     {
       "id": "5936abf74680",
       "month": "2026-12",
@@ -64,12 +98,12 @@
       "category": "interview",
       "source": "Barca Blaugranes",
       "lang": "en",
-      "title": "Barcelona told the ‘perfect player’ for Hansi Flick’s side",
+      "title": "バルセロナ、ハンジ・フリックのチームにとって「完璧な選手」を指摘される",
       "original_title": "Barcelona told the ‘perfect player’ for Hansi Flick’s side",
-      "summary": "",
+      "summary": "バルセロナに対し、ハンジ・フリックのスクワッドにとっての「完璧な選手」はマンチェスター・シティのDFヨシュコ・グヴァルディオルであると告げられた。クラブは守備陣の強化を熱望しているが、新選手の獲得は夏の移籍市場まで待つ見込みである。",
       "url": "https://www.barcablaugranes.com/fc-barcelona-transfer-rumors-news/142109/barcelona-told-the-perfect-player-for-hansi-flicks-side",
       "translate_url": "https://translate.google.com/translate?sl=en&tl=ja&u=https%3A%2F%2Fwww.barcablaugranes.com%2Ffc-barcelona-transfer-rumors-news%2F142109%2Fbarcelona-told-the-perfect-player-for-hansi-flicks-side",
-      "ai_translated": false
+      "ai_translated": true
     },
     {
       "id": "d1391c149bcd",
@@ -98,12 +132,12 @@
       "category": "interview",
       "source": "Mundo Deportivo",
       "lang": "es",
-      "title": "Yuste explica los detalles del mercado de invierno y desvela su gran objetivo del 2027",
+      "title": "ラファ・ユステ「1月市場は静かになる」",
       "original_title": "Yuste explica los detalles del mercado de invierno y desvela su gran objetivo del 2027",
-      "summary": "",
+      "summary": "FCバルセロナのラファ・ユステ副会長が1月の移籍市場の動向について言及し、静かな市場になると語った。またアレハンドロ・バルデの去就についても触れている。",
       "url": "https://www.mundodeportivo.com/futbol/fc-barcelona/20261230/1004268200/yuste-explica-detalles-mercado-invierno-desvela-gran-objetivo-2027.html",
       "translate_url": "https://translate.google.com/translate?sl=es&tl=ja&u=https%3A%2F%2Fwww.mundodeportivo.com%2Ffutbol%2Ffc-barcelona%2F20261230%2F1004268200%2Fyuste-explica-detalles-mercado-invierno-desvela-gran-objetivo-2027.html",
-      "ai_translated": false
+      "ai_translated": true
     },
     {
       "id": "b1a398f6c3c1",
@@ -132,12 +166,12 @@
       "category": "interview",
       "source": "Barca Blaugranes",
       "lang": "en",
-      "title": "‘January will be quiet’ – Barcelona’s Rafa Yuste talks transfer plans and Alejandro Balde",
+      "title": "ラファ・ユステ「1月の移籍市場は静かになる」",
       "original_title": "‘January will be quiet’ – Barcelona’s Rafa Yuste talks transfer plans and Alejandro Balde",
-      "summary": "",
+      "summary": "ラファ・ユステは、バルセロナの1月の移籍市場は静かなものになると確認し、アレハンドロ・バルデが残留することに満足していると述べた。",
       "url": "https://www.barcablaugranes.com/fc-barcelona-transfer-rumors-news/142131/january-quiet-barcelonas-rafa-yuste-talks-transfer-plans-and-alejandro-balde",
       "translate_url": "https://translate.google.com/translate?sl=en&tl=ja&u=https%3A%2F%2Fwww.barcablaugranes.com%2Ffc-barcelona-transfer-rumors-news%2F142131%2Fjanuary-quiet-barcelonas-rafa-yuste-talks-transfer-plans-and-alejandro-balde",
-      "ai_translated": false
+      "ai_translated": true
     },
     {
       "id": "06bdb5bf43b5",
@@ -149,12 +183,12 @@
       "category": "interview",
       "source": "Barca Blaugranes",
       "lang": "en",
-      "title": "‘Watching Barcelona is a real treat’ – Inigo Martinez impressed by Hansi Flick’s squad",
+      "title": "イニゴ・マルティネス「バルセロナを見るのは本当に楽しい」",
       "original_title": "‘Watching Barcelona is a real treat’ – Inigo Martinez impressed by Hansi Flick’s squad",
-      "summary": "",
+      "summary": "元バルセロナのイニゴ・マルティネスがハンジ・フリック率いるチームを称賛し、現在のチームのプレーを見るのは本当に楽しいと語った。",
       "url": "https://www.barcablaugranes.com/barcelona-team-news/142078/barcelona-is-a-real-treat-inigo-martinez-impressed-by-hansi-flicks-squad",
       "translate_url": "https://translate.google.com/translate?sl=en&tl=ja&u=https%3A%2F%2Fwww.barcablaugranes.com%2Fbarcelona-team-news%2F142078%2Fbarcelona-is-a-real-treat-inigo-martinez-impressed-by-hansi-flicks-squad",
-      "ai_translated": false
+      "ai_translated": true
     },
     {
       "id": "e0c8fda8f582",
@@ -387,12 +421,12 @@
       "category": "official",
       "source": "FC Barcelona",
       "lang": "en",
-      "title": "More than a training session at Estadi Johan Cruyff",
+      "title": "ヨハン・クライフ・スタディオンでの特別なトレーニング",
       "original_title": "More than a training session at Estadi Johan Cruyff",
       "summary": "",
       "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxPV3RDTDA0UEVpaTExa01MelR1YUlXallpTXJEa2w2ak1Ta2s1bFljVnV1T2lUX09DYnQ4djBqeno0dzgtbWt1RkY5a20wM3JYUDNoZHRFMjdBMFV6b2ZSMmRVUnRIU1hydmVOVnVqcHdSdG1YZ20xX2VWY01hLUFpek4tUWh2bFVMbUhRRTVBcHlqU2ZHWkh4VzlLdzkweld2QnMxbEdtbFJQbEVETHJfMGJZUmdWcjBsY0dTZ3N0S3hnUQ?oc=5",
       "translate_url": "",
-      "ai_translated": false
+      "ai_translated": true
     },
     {
       "id": "027c74eb4c53",
@@ -421,12 +455,12 @@
       "category": "interview",
       "source": "Barca Blaugranes",
       "lang": "en",
-      "title": "‘Barcelona will never sell him’ – Jorge Mendes says Lamine Yamal will spend whole career at club",
+      "title": "ホルヘ・メンデス「バルセロナがラミン・ヤマルを売却することは決してない」",
       "original_title": "‘Barcelona will never sell him’ – Jorge Mendes says Lamine Yamal will spend whole career at club",
-      "summary": "",
+      "summary": "ラミン・ヤマルの代理人であるホルヘ・メンデスは、クラブが彼を絶対に売却しないため、この10代の選手はキャリアのすべてをバルセロナで過ごすと述べた。",
       "url": "https://www.barcablaugranes.com/fc-barcelona-transfer-rumors-news/142091/never-sell-jorge-mendes-lamine-yamal-barcelona",
       "translate_url": "https://translate.google.com/translate?sl=en&tl=ja&u=https%3A%2F%2Fwww.barcablaugranes.com%2Ffc-barcelona-transfer-rumors-news%2F142091%2Fnever-sell-jorge-mendes-lamine-yamal-barcelona",
-      "ai_translated": false
+      "ai_translated": true
     },
     {
       "id": "8c6dd3d66669",
@@ -438,12 +472,12 @@
       "category": "interview",
       "source": "Mundo Deportivo",
       "lang": "es",
-      "title": "Eric: \"Un derbi es lo mejor para comenzar 2027\"",
+      "title": "エリック・ガルシア「ダービーは2027年を始めるのに最高だ」",
       "original_title": "Eric: \"Un derbi es lo mejor para comenzar 2027\"",
-      "summary": "",
+      "summary": "公開練習の後、エリック・ガルシア、シャビ・エスパルト、ガブリエウ・ジェズスの3選手がメディアの取材に応じ、仕事への復帰やダービーマッチについて語った。",
       "url": "https://www.mundodeportivo.com/futbol/fc-barcelona/20261229/1004267911/eric-derbi-mejor-comenzar-2027.html",
       "translate_url": "https://translate.google.com/translate?sl=es&tl=ja&u=https%3A%2F%2Fwww.mundodeportivo.com%2Ffutbol%2Ffc-barcelona%2F20261229%2F1004267911%2Feric-derbi-mejor-comenzar-2027.html",
-      "ai_translated": false
+      "ai_translated": true
     },
     {
       "id": "66d6024088d4",
@@ -633,6 +667,23 @@
       "ai_translated": false
     },
     {
+      "id": "5f821cb942b8",
+      "month": "2026-12",
+      "date": "2026-12-29",
+      "date_label": "12/29（火）",
+      "time": "10:36",
+      "published_at": "2026-12-29T10:36:04+09:00",
+      "category": "official",
+      "source": "FCバルセロナ公式サイト",
+      "lang": "ja",
+      "title": "試合データ",
+      "original_title": "試合データ",
+      "summary": "",
+      "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE91VDNQX2drbWFUdnR3VXJzZS1QSkdmZHl0S1gyNEpEWExnUFlab190cC10eDkySDlIcWpxWDd6SmZKek11TXQxbnpMb1VEdTdyY2NPbA?oc=5",
+      "translate_url": "",
+      "ai_translated": false
+    },
+    {
       "id": "cf2b8e637763",
       "month": "2026-12",
       "date": "2026-12-29",
@@ -710,12 +761,12 @@
       "category": "official",
       "source": "FC Barcelona",
       "lang": "en",
-      "title": "FC Barcelona's history of derby dominance",
+      "title": "FCバルセロナのダービーにおける優勢の歴史",
       "original_title": "FC Barcelona's history of derby dominance",
       "summary": "",
       "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQd0pFZXVaeEFfOEU1V3ZFbGR3c3BhUkNaVVh0bEF4VUNIY0prVUNmSm1WQlZwQTBWMDRaaW8wYlFMV0JYMDhObHJLNEstdHV4M3hBcS1OX2xDa0tKMlp3UWJtOTg5aWJ3Smcza3ZyNE9fbjJWSXk4SXN4M3FOTjB0VGdZaUNXTWxnY3VRZHNHU29QdUFhc2JoNlNQNWFlUVR0SFpvdkdCMA?oc=5",
       "translate_url": "",
-      "ai_translated": false
+      "ai_translated": true
     },
     {
       "id": "f2cc90546155",
@@ -846,12 +897,12 @@
       "category": "official",
       "source": "FC Barcelona",
       "lang": "en",
-      "title": "Win over Manchester City voted best moment of December",
+      "title": "マンチェスター・シティ戦の勝利が12月のベストモーメントに選出",
       "original_title": "Win over Manchester City voted best moment of December",
       "summary": "",
       "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxPTXpqbTE5elhFdDVPNHlGTFVuWU5QV3pRQjRtTG9ieVBYdkR1emVyTVNwazF5QVFyZ0hPbTJWQ3BoU3IwendjX3d2bTFadEhqTUViT0pwZE5JMUNCc0ctdXFROHVDN3NWd3pqQUNoREh6bk01T0l0aGVCLTRtSGY1ODU0OEM3bTJXQVdsbThsRjdXYXNoTloxRmRxRHNTbm9ERFZkNEVQbkhOblQtYjBXV0ZmV01VdnZ2aDNaZENyRUpJT09iaHc?oc=5",
       "translate_url": "",
-      "ai_translated": false
+      "ai_translated": true
     },
     {
       "id": "bfa0bf33637b",
@@ -999,12 +1050,12 @@
       "category": "official",
       "source": "FC Barcelona",
       "lang": "en",
-      "title": "Football the Patri and Rodri way",
+      "title": "パトリとロドリのスタイルのサッカー",
       "original_title": "Football the Patri and Rodri way",
       "summary": "",
       "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNNXdEVFlDbmdwQjNiN29EbHZybURZcVI0NUQ0aHdvd2tfdldLMjFJNkxzUlRKc01KUEdvZVhZRVNCcDNzTTBQZ1IwLVJQVmlhUUQzY1Ywdlc3QVRxWXBwVFJfTVM4YkV1MjR1T2xUbWpKNjVMZUgxdXVlNmdiUDJ4cGZmRFBQMFAwZklrX29lTzJ0RG9OY254UDlKUjBvcVo2N01vVGxXcEo?oc=5",
       "translate_url": "",
-      "ai_translated": false
+      "ai_translated": true
     },
     {
       "id": "e0d52026de4f",
@@ -1016,10 +1067,27 @@
       "category": "official",
       "source": "FC Barcelona",
       "lang": "en",
-      "title": "Lamine Yamal: An unforgettable 2026",
+      "title": "ラミン・ヤマル：忘れられない2026年",
       "original_title": "Lamine Yamal: An unforgettable 2026",
       "summary": "",
       "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQSkRoTjFrR25ZdU1KV1JkOGlYTy1WcEFNdlJhdmh0aHNTOW1IRWdNcEh4d3duQ2VIWkR6RWdLSnRxWWttVURrb1pMTXhvU01LbmpIVUVHNmxLUGVrQXBGWmpRMnhpV0VyV2hIZjVSNk9YNmF5ckx1WWF5V2NlUXU4U3pBSGRUYjkyQTdTR0FmX2hkd1lYbDNHcFo3SUJjQ0xHUi1MT3hoR0dITXc?oc=5",
+      "translate_url": "",
+      "ai_translated": true
+    },
+    {
+      "id": "b77abe347edb",
+      "month": "2026-12",
+      "date": "2026-12-24",
+      "date_label": "12/24（木）",
+      "time": "18:50",
+      "published_at": "2026-12-24T18:50:00+09:00",
+      "category": "interview",
+      "source": "ｄメニューニュース",
+      "lang": "ja",
+      "title": "フリック率いるバルセロナが世界中から称賛！ かつてのバイエルンを超える完成度に？ 指揮官も「惚れ込む」チームの強さとは",
+      "original_title": "フリック率いるバルセロナが世界中から称賛！ かつてのバイエルンを超える完成度に？ 指揮官も「惚れ込む」チームの強さとは",
+      "summary": "",
+      "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPUE5kY2NrWXVlb3p2eHhWSFRac1VJTzlOT0dRV1RDamdhVE5jVVB0YzVsSlFRdEJ6RjliWnZZYUZXNl9kc0xTRlhzRGpkMldFcjhITWtnLUJ5eHAzbkpRc1FfSER2VF9sSHZ6amRTQXFYMnJMektxMnF6RndZU2xGcTJ5MUJ0WGM5OVg1SjNWWXTSAZYBQVVfeXFMTk15V3pfLUh0RkRXMV9zaFY4UGtZVGRndFlHbGQ0WUhnSFpIMy01TjlUbzU4cTRjV3JtQmFHUGZJdV9kZExhTTcwOGJsemxpQnFPbzFvMVdSMFJ1WWkxZUZmTFIyLXpyRUxVX2JCV3pScHlZc3ZaLXA3RU9PazJLVF8yc2dLV0k2MC1hSWd4cWJ1YVNPR0dB?oc=5",
       "translate_url": "",
       "ai_translated": false
     },
@@ -1075,6 +1143,23 @@
       "ai_translated": false
     },
     {
+      "id": "c7e97c41c682",
+      "month": "2026-12",
+      "date": "2026-12-24",
+      "date_label": "12/24（木）",
+      "time": "02:45",
+      "published_at": "2026-12-24T02:45:55+09:00",
+      "category": "official",
+      "source": "FCバルセロナ公式サイト",
+      "lang": "ja",
+      "title": "ジョアン・カンセロ、左膝の内側側副靱帯を損傷",
+      "original_title": "ジョアン・カンセロ、左膝の内側側副靱帯を損傷",
+      "summary": "",
+      "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTFBsd1BRb1VndkRpeXZfVURqVW9CMFJzRlNGTkVmVDJRaWtGckZHNlc0by1UZmFEdjJTRXJfSGpHRFBQQlBSaHNBRjBmMEN1R2EyYV9CSg?oc=5",
+      "translate_url": "",
+      "ai_translated": false
+    },
+    {
       "id": "d6a32bc374d6",
       "month": "2026-12",
       "date": "2026-12-24",
@@ -1092,6 +1177,23 @@
       "ai_translated": false
     },
     {
+      "id": "f94957351e95",
+      "month": "2026-12",
+      "date": "2026-12-23",
+      "date_label": "12/23（水）",
+      "time": "17:00",
+      "published_at": "2026-12-23T17:00:00+09:00",
+      "category": "official",
+      "source": "FC Barcelona",
+      "lang": "en",
+      "title": "フェルミンにとってさらに素晴らしい年",
+      "original_title": "Even better year for Fermín",
+      "summary": "",
+      "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTFBGaU1aeHpjUEpFR2ZvZ2xTZnl5NnU4VVVkaUlWN1hBNS1ZdV9LUEF0MlZyeGRvSmZPM1prQUVoMmlxaVVqUmg2WFlTdUtMUVhFYmZRc1lTTE9MR1ZuczBENTdhX1hYRl9aVnk3WmZPZXdTSHI4Y29iNENic0UwT1E?oc=5",
+      "translate_url": "",
+      "ai_translated": true
+    },
+    {
       "id": "afc4a9f73b01",
       "month": "2026-12",
       "date": "2026-12-23",
@@ -1107,6 +1209,23 @@
       "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE1wSGpuRE9FNXg5VDcwTEtESHZOV0JTeEVFMGwwNkVGcW5UVXBnbS11Z2taN2NJSFpWd2o3YUhoQ3lJQnlzRUR2ZG9aSlVTeEpwMjRRUlNxTQ?oc=5",
       "translate_url": "",
       "ai_translated": false
+    },
+    {
+      "id": "8a12ae6d99f8",
+      "month": "2026-12",
+      "date": "2026-12-22",
+      "date_label": "12/22（火）",
+      "time": "22:34",
+      "published_at": "2026-12-22T22:34:57+09:00",
+      "category": "official",
+      "source": "FC Barcelona",
+      "lang": "en",
+      "title": "冬のブレイク時にリーグ首位に立つことの縁起の良さ",
+      "original_title": "Leading the league at the winter break bodes well",
+      "summary": "",
+      "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQWTE2a2tLY0wwcGtwdzFkSF9PSVRLU0ZFVWNrZ1BoMi1BM1NBRkJYWVZiUFlsM281dGdPUGplSEVacWhaM3RPX3FXOTRSMmZUZ3pYR1A3OHp2V2ozR2F4QWR5dWhvSkJ1eG4tXzJLd2NsRHJhU1htal8tOGVMQXI3VHJaTWVhVGVPSkJJdGlYUGJNTkEwN3VrOE9UNU42ckgzM2ljVnB1Z041SzhBMXZkOVZFTUNHck1tT1F3U3pXRQ?oc=5",
+      "translate_url": "",
+      "ai_translated": true
     },
     {
       "id": "9b039cf9c4aa",
@@ -1186,12 +1305,12 @@
       "category": "official",
       "source": "FC Barcelona",
       "lang": "en",
-      "title": "Record number of wins in a year",
+      "title": "1年間における最多勝利数の記録",
       "original_title": "Record number of wins in a year",
       "summary": "",
       "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQNVR6WVJqYi14X3pCVDlsdW5FTXF4VjU5YTVicm0zWndrWENoVW5ZZFFhOUVHQ0pNdVZVTHdUcng4RlprRVlid0tNbWZaRzg3YWdobVNQNzJ4MDVMb3RLdzYxTlU2SFNONGdCUTVUc3EzVWtFeHdDVEF3TTFwSDB2bEo1c0xIM2pNY0NrT0dYZENzU2c4eXRkSnZQRQ?oc=5",
       "translate_url": "",
-      "ai_translated": false
+      "ai_translated": true
     },
     {
       "id": "5108e23a4dab",
@@ -1203,12 +1322,12 @@
       "category": "official",
       "source": "FC Barcelona",
       "lang": "en",
-      "title": "FC Barcelona's 2026 in stats",
+      "title": "スタッツで振り返るFCバルセロナの2026年",
       "original_title": "FC Barcelona's 2026 in stats",
       "summary": "",
       "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQNnZHbER3NnpjQXc4VExuN25UT1ZlVGpPdVh3V3VIUmxtMlpSVVVnbHB6WHhvMk1UWnhxaGw5enZlc2ZHR2czRHJxajItcWlMUk9yMHJ0YUN4bnUtSm9sam8xQzM0dkRCZTBRQnoycVBWZktwbFN1MnRjNTJ6VnlzZnNBZ3FWWEx2MHY4cnlFcnFZR1h1alE?oc=5",
       "translate_url": "",
-      "ai_translated": false
+      "ai_translated": true
     },
     {
       "id": "9a3eb5fa7cb5",
@@ -1220,12 +1339,12 @@
       "category": "official",
       "source": "FC Barcelona",
       "lang": "en",
-      "title": "Best run of wins in the Flick era",
+      "title": "ハンジ・フリック体制下での最多連勝記録",
       "original_title": "Best run of wins in the Flick era",
       "summary": "",
       "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOTnhnalU5N0JKUkR3djhuQTJLVUdib2N0Y3R4azI1ZDZQSFREQmI3YnZtcmdNSkl3WGxOWmdNQS1kdDN4XzhjQ3dRVGN6X1Z2eUowMVN2X1ZNYmxWMktQSXl2NjdCUUpDTldVWHFDcGR3WTdsWDVsd21tcHRLNjdUZl9yZG11U3pQY1FMaFVDMXcyc0ZJOU1scHJPaGxXRHZwYnFtaEhMTFRvUQ?oc=5",
       "translate_url": "",
-      "ai_translated": false
+      "ai_translated": true
     },
     {
       "id": "e658a2f236cb",
@@ -1254,12 +1373,12 @@
       "category": "official",
       "source": "FC Barcelona",
       "lang": "en",
-      "title": "FC Barcelona 3-0 Real Sociedad: Winning end to 2026",
+      "title": "FCバルセロナ 3-0 レアル・ソシエダ：2026年を勝利で締めくくる",
       "original_title": "FC Barcelona 3-0 Real Sociedad: Winning end to 2026",
       "summary": "",
       "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPbmVrZEx4UVc3OE04N3AzWHVSVmdPcFprZjVyUkVma0J3ZC1kZHh0cXltc0g4ZFB2N0dPMVVfVFJ5cGV4emtJbTBMTExZWkpsOHZmQ1JpSjRuZHRtVTNoMXNNNmZWZFQxVjJHdHFaWVVPblN1clVjVVRVN01IZHQwV3hjSEFvMFJnY0NXTHRsaldwdmJEOWVzRUNncjdFa2ctaDQ1WkhuVTJONG1JLS10eHIyX2E?oc=5",
       "translate_url": "",
-      "ai_translated": false
+      "ai_translated": true
     },
     {
       "id": "c03a39215a5b",
@@ -1288,12 +1407,12 @@
       "category": "official",
       "source": "FC Barcelona",
       "lang": "en",
-      "title": "PREVIEW | FC Barcelona v Real Sociedad",
+      "title": "試合プレビュー：FCバルセロナ対レアル・ソシエダ",
       "original_title": "PREVIEW | FC Barcelona v Real Sociedad",
       "summary": "",
       "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQVW1xSWZTOTRlbFBIVGlRYldTTkd6RFdNb0FhV0NPbzg2bHZlTXJuclpYcnB4aU1Xc3NyR2VSbGxKcDR3ZmV0R1FEc2FVYVlBTWtlNDlLbG5Pbmx4bE90TUptSkVDZFZzOXRPanlkNTIyTWhIWl9FMjNZX21JYkJDNlZTaGk3LXAxd1Y3UGs3ZEQtMFhoZGMwLUo5aldXbUxlOEE?oc=5",
       "translate_url": "",
-      "ai_translated": false
+      "ai_translated": true
     },
     {
       "id": "b011285ffb54",
@@ -1305,12 +1424,12 @@
       "category": "official",
       "source": "FC Barcelona",
       "lang": "en",
-      "title": "Two new faces in squad to face Real Sociedad",
+      "title": "レアル・ソシエダ戦の招集メンバーに新顔2名が加入",
       "original_title": "Two new faces in squad to face Real Sociedad",
       "summary": "",
       "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPemYxRXZlQ1dlWnk5ZkkwR0w0V1FUVEZMc0ZDWTItSUJWS2c1SWFBaDlGQmNMLU1wTEVnRFJRcVZjM3dLeWRfRy13TTlMWUpNUHU5a3lCV1o3SkhNUldTNVZQU09qbjdiRDJReGRqX1Z1YTRwTjN0c2RtNWY2ZFBQYy00QmFXSzZQRkhmcXRYYWtCemM4b0RzNm9ZQjhVaEtuTXl2ckE0eGVzbFFFbERB?oc=5",
       "translate_url": "",
-      "ai_translated": false
+      "ai_translated": true
     },
     {
       "id": "23039865e626",
@@ -1322,12 +1441,12 @@
       "category": "official",
       "source": "FC Barcelona",
       "lang": "en",
-      "title": "Marc Márquez takes ceremonial kick-off at Spotify Camp Nou",
+      "title": "マルク・マルケスがスポティファイ・カンプ・ノウで始球式を務める",
       "original_title": "Marc Márquez takes ceremonial kick-off at Spotify Camp Nou",
       "summary": "",
       "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPWUl2Vm8wN0l6ODhzYWx2MGx5aks2bGxWLXBwNUVidHFPWWZJdG42MkxFT0toNVNqY09vRzUwY0NjQkxxXzFkLWdRQkpQYnlEVVEtYmJpN0VVNWhqTnJfSWpac2RGY1ZPQ1ZIUHE4eHoxeVJsZVRYUGxObUVpTDdpQ25IdGhQZnphQlU5Y0xsaWd6VFZpeFBGWlNpbm9lc0VKSXlZUVpEbjJDeXRlajhnTjJXTzdmdnkwMnh2WQ?oc=5",
       "translate_url": "",
-      "ai_translated": false
+      "ai_translated": true
     },
     {
       "id": "07c9b525a375",
@@ -1339,12 +1458,12 @@
       "category": "official",
       "source": "FC Barcelona",
       "lang": "en",
-      "title": "FC Barcelona to face Sporting Gijón in the last 16 of the Copa del Rey",
+      "title": "FCバルセロナ、コパ・デル・レイベスト16でスポルティング・ヒホンと対戦へ",
       "original_title": "FC Barcelona to face Sporting Gijón in the last 16 of the Copa del Rey",
       "summary": "",
       "url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxNQU1VaG1reGpuX1lBQ0RrTUJxSlVmMFFyWDFBckhCSDA5Zzd3U2Y0SThiTmdNQkxOdm5MMzhBbnVlbFRQWGJhaldDQ05ramxYRlk5Rm9SNUFrN2tWUXg1UlBTd2p1OUVQOHJVQTRGWUhaWklpNUNUUlNJUWhXX1VQSXZZNXFHVlNTOURGRWJwM1B4R1hzMzdPaXp4ZVFweGRkRGFSOFlaZWFES0JDenZrcllwSkZtUEtfMjlwOFRsYXNXMmtkejVvd24tRHFLOVdVNWwyWi1iZ0FUSjQ?oc=5",
       "translate_url": "",
-      "ai_translated": false
+      "ai_translated": true
     },
     {
       "id": "6189a771bbb4",
@@ -1356,12 +1475,12 @@
       "category": "official",
       "source": "FC Barcelona",
       "lang": "en",
-      "title": "Fond memories of final games of the year",
+      "title": "年間最終戦の思い出深い記憶たち",
       "original_title": "Fond memories of final games of the year",
       "summary": "",
       "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNTlczOHZfUHZJMHpRd3B1TmJZdGs1ZWM3MU1lX25kbjd4eFpza0JnNDcwc3Q3enlreHdVUVpnSHJYN2o4TVljSm8yNl8wTENTeEZJanZfVVI1c1dGUnk5aE14RGdmVFBoT3E2Z2R3clBTaG45S0NxVW5lZXdMY3VqOVQyeUpDU0FBWnZiTGxiWjg5WHJ0N3IyM1d4cTR1Y2RXaW5MdDJDNm5sUExnbUQ1TDhXbw?oc=5",
       "translate_url": "",
-      "ai_translated": false
+      "ai_translated": true
     },
     {
       "id": "fc86a5ac535f",
@@ -1390,12 +1509,12 @@
       "category": "official",
       "source": "FC Barcelona",
       "lang": "en",
-      "title": "When and where to watch FC Barcelona v Real Sociedad",
+      "title": "FCバルセロナ対レアル・ソシエダの放送予定・視聴方法",
       "original_title": "When and where to watch FC Barcelona v Real Sociedad",
       "summary": "",
       "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxQQWY0ekQ0bTJTcGtTWFNYSktObVZ1cExTMWxOVUJRS2pkakM2ZW9WRW5CSE1EV3ZvWlNXRk4ydEpnYTVSZmxtdS14MlRma0tQNmF2cmNTNUVvV3lqRDcwbm45S2twMmVXa1MzRDNIVWxjMmdTdHFJOFNhTkIxa3EwZmxFbW5KNXZHNHNtRTlyWHNDcTVoemdTME5mUGE1cWhJRWxHQTlUdE9JQUJDRE40RnRLR2wzVmoxcVNTN3AxTDB1S1E?oc=5",
       "translate_url": "",
-      "ai_translated": false
+      "ai_translated": true
     },
     {
       "id": "ff064021f41b",
@@ -1424,12 +1543,12 @@
       "category": "official",
       "source": "FC Barcelona",
       "lang": "en",
-      "title": "Aiming to end 2026 with a win",
+      "title": "2026年を勝利で締めくくることを目指して",
       "original_title": "Aiming to end 2026 with a win",
       "summary": "",
       "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxOVXNTUTFZRzZydUpNQzJQUnFaT3EzOEVZQXB1Q1NPNGx1MEUwTGY2UzRYR19Pa2lLTDk4Q0pYV2dzQmhqQ0o5NmQtQUZ5QTYtNE1zRW85akJHVjFNQldkTmJiR1VTbGJtZlFWRUxMR1Y5UUM5bkZXR1ZjcFFsbEs1NjFFWFZCQkFtQlRCUGx5RHZlTmpTQmg3eg?oc=5",
       "translate_url": "",
-      "ai_translated": false
+      "ai_translated": true
     },
     {
       "id": "ef4483975feb",
