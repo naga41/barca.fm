@@ -20,7 +20,7 @@ EXTRA_PATH_METADATA = {
 TIMEZONE = 'Asia/Tokyo'
 DEFAULT_LANG = 'ja_JP'
 CANONICAL_SITEURL = 'https://barca.fm'
-SITE_DESCRIPTION = 'バルサ好きの二人によるFCバルセロナについてのポッドキャスト「barca.fm」。最新ニュース・会見まとめ、試合日程・結果（日本時間）、負傷者・出場停止情報、移籍噂、エピソードのShow Notesを発信しています。'
+SITE_DESCRIPTION = 'バルサ好きの二人によるFCバルセロナについてのポッドキャスト「barca.fm」。最新ニュース・会見まとめ、試合日程・結果（日本時間）、順位表・選手スタッツ・スカッド分析、負傷者・出場停止情報、移籍噂、エピソードのShow Notesを発信しています。'
 
 # Feed generation is usually not desired when developing
 FEED_ALL_ATOM = None
@@ -69,6 +69,7 @@ MENUITEMS = (
     ('Podcast', '/'),
     ('ニュース', '/news/'),
     ('日程・結果', '/schedule/'),
+    ('データ', '/stats/'),
     ('負傷者', '/injuries/'),
     ('移籍噂', '/transfers/'),
 )
@@ -106,6 +107,21 @@ if _NEWS_LATEST_PATH and os.path.exists(_NEWS_LATEST_PATH):
         NEWS_LATEST = json.load(_f)
 else:
     NEWS_LATEST = {}
+
+# Load centralized team statistics and squad profile data
+_TEAM_STATS_PATH = os.path.join(_BASE_DIR, 'content', 'data', 'stats.json')
+if os.path.exists(_TEAM_STATS_PATH):
+    with open(_TEAM_STATS_PATH, encoding='utf-8') as _f:
+        TEAM_STATS = json.load(_f)
+else:
+    TEAM_STATS = {}
+
+_SQUAD_PROFILE_PATH = os.path.join(_BASE_DIR, 'content', 'data', 'squad_profile.json')
+if os.path.exists(_SQUAD_PROFILE_PATH):
+    with open(_SQUAD_PROFILE_PATH, encoding='utf-8') as _f:
+        SQUAD_PROFILE = json.load(_f)
+else:
+    SQUAD_PROFILE = {}
 
 _SPOTIFY_EMBED_RE = re.compile(
     r'(?:<p>\s*)?(<iframe\b[^>]*\bsrc=["\'](https://open\.spotify\.com/embed/([^"\'?#]+)[^"\']*)["\'][^>]*>.*?</iframe>)(?:\s*</p>)?',

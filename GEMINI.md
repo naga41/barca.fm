@@ -46,6 +46,18 @@
 
 ---
 
+## チームデータ・分析ページ（`/stats/`）
+
+*   `/stats/` ページは以下2つのデータソースから生成されます。
+    *   `content/data/stats.json`（自動更新）：ラ・リーガ＆CL順位表、公式戦戦績・直近フォーム・時間帯別得失点、選手別スタッツ・累積警告リーチ、年齢構成・ラ・マシア比率。試合別キャッシュは `content/data/stats_matches_cache.json`。
+    *   `content/data/squad_profile.json`（準静的・年数回メンテ）：トップチーム登録25名の日本語表記・契約満了年・ラ・マシア判定、4-2-3-1 デプスチャート、カンプ・ノウ動員メモ。
+*   収集・集計スクリプト: `scripts/fetch_stats.py`（Python 3.12 標準ライブラリのみ、ESPN Public Soccer API 利用）
+*   自動実行ワークフロー: `.github/workflows/update-stats.yml`（毎日1回・朝7時30分JST＋手動実行）
+*   デプスチャート上の負傷・出場停止バッジは `content/data/team_status.json` の `injuries` と自動連動します（照合キーは `squad_profile.json` の `injury_match_key`）。
+*   新加入選手・契約延長があった場合は `content/data/squad_profile.json` を更新し、`python3 scripts/fetch_stats.py` で再集計してください。
+
+---
+
 ## 開発サーバーの起動
 
 ローカルで開発サーバーを起動するには、以下の手順を実行します。

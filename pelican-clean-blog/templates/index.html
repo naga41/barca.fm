@@ -269,6 +269,42 @@
                                 </a>
                             </div>
 
+                            {% if TEAM_STATS %}
+                                {% set st_ov = TEAM_STATS.overview.all if TEAM_STATS.overview and TEAM_STATS.overview.all else {} %}
+                                {% set st_ll = TEAM_STATS.standings.laliga if TEAM_STATS.standings and TEAM_STATS.standings.laliga else {} %}
+                                {% set st_ucl = TEAM_STATS.standings.ucl if TEAM_STATS.standings and TEAM_STATS.standings.ucl else {} %}
+                                {% set st_top = (TEAM_STATS.players|sort(attribute='stats.all.goals', reverse=true)|first) if TEAM_STATS.players else none %}
+                                <a href="{{ SITEURL }}/stats/" class="barca-briefing__stats">
+                                    <span class="barca-briefing__stats-items">
+                                        {% if st_ll.barca_rank %}
+                                            <span class="barca-briefing__stats-item">
+                                                <span class="barca-briefing__stats-label">リーガ</span>
+                                                <strong class="barca-briefing__stats-val">{{ st_ll.barca_rank }}位 ({{ st_ll.barca_points }}pt)</strong>
+                                            </span>
+                                        {% endif %}
+                                        {% if st_ucl.barca_rank %}
+                                            <span class="barca-briefing__stats-item">
+                                                <span class="barca-briefing__stats-label">CL</span>
+                                                <strong class="barca-briefing__stats-val">{{ st_ucl.barca_rank }}位 ({{ st_ucl.barca_points }}pt)</strong>
+                                            </span>
+                                        {% endif %}
+                                        {% if st_top and st_top.stats and st_top.stats.all %}
+                                            <span class="barca-briefing__stats-item">
+                                                <span class="barca-briefing__stats-label">得点王</span>
+                                                <strong class="barca-briefing__stats-val">{{ st_top.name_ja }} {{ st_top.stats.all.goals }}G</strong>
+                                            </span>
+                                        {% endif %}
+                                        {% if st_ov.current_streak and st_ov.current_streak.label %}
+                                            <span class="barca-briefing__stats-item">
+                                                <span class="barca-briefing__stats-label">公式戦</span>
+                                                <strong class="barca-briefing__stats-val">{{ st_ov.current_streak.label }}</strong>
+                                            </span>
+                                        {% endif %}
+                                    </span>
+                                    <span class="barca-briefing__more">データ分析 <svg class="barca-briefing__arrow" width="13" height="13" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 6H9.5M9.5 6L6.5 3M9.5 6L6.5 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                                </a>
+                            {% endif %}
+
                             {% set news_items = NEWS_LATEST.get('items', []) if NEWS_LATEST else [] %}
                             {% set news_cat_labels = {'official': '公式', 'interview': '会見・発言', 'jp': '日本語', 'local': '現地報道', 'video': '動画'} %}
                             <a href="{{ SITEURL }}/news/" class="barca-briefing__news">

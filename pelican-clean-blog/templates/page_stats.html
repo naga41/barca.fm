@@ -1,0 +1,657 @@
+{% extends "page.html" %}
+
+{% block structured_data %}
+    {% set base_url = SITEURL or CANONICAL_SITEURL %}
+    {% set page_desc = page.description or page.subtitle or SITE_DESCRIPTION or SITESUBTITLE %}
+    {% set webpage_obj = {
+        "@type": "WebPage",
+        "name": page.title ~ " - " ~ SITENAME,
+        "url": base_url ~ "/" ~ page.url,
+        "description": page_desc,
+        "inLanguage": "ja",
+        "isPartOf": {"@type": "WebSite", "@id": base_url ~ "/#website", "name": SITENAME, "url": base_url ~ "/"}
+    } %}
+    {% set dataset_obj = {
+        "@type": "Dataset",
+        "name": "FCバルセロナ " ~ (TEAM_STATS.season if TEAM_STATS and TEAM_STATS.season else '2026-27') ~ " シーズンデータ・スカッド分析",
+        "description": page_desc,
+        "url": base_url ~ "/" ~ page.url,
+        "inLanguage": "ja",
+        "isAccessibleForFree": true,
+        "distribution": [
+            {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": base_url ~ "/data/stats.json"
+            },
+            {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": base_url ~ "/data/squad_profile.json"
+            }
+        ]
+    } %}
+    {% if TEAM_STATS and TEAM_STATS.updated_at %}
+        {% set _ = webpage_obj.update({"dateModified": TEAM_STATS.updated_at}) %}
+        {% set _ = dataset_obj.update({"dateModified": TEAM_STATS.updated_at}) %}
+    {% endif %}
+    <script type="application/ld+json">{{ {"@context": "https://schema.org", "@graph": [webpage_obj, dataset_obj]}|tojson }}</script>
+{% endblock structured_data %}
+
+{% block container_class %}col-lg-10 col-lg-offset-1 col-md-12{% endblock container_class %}
+
+{% block content %}
+    {% set st = TEAM_STATS if TEAM_STATS else {} %}
+    {% set sp = SQUAD_PROFILE if SQUAD_PROFILE else {} %}
+    {% set ov = st.overview if st.overview else {} %}
+    {% set ov_all = ov.all if ov.all else {} %}
+    {% set ov_home = ov.home if ov.home else {} %}
+    {% set ov_away = ov.away if ov.away else {} %}
+    {% set by_comp = ov.by_competition if ov.by_competition else {} %}
+    {% set recent_form = ov.recent_form if ov.recent_form else [] %}
+    {% set timing = st.scoring_timing if st.scoring_timing else [] %}
+    {% set standings = st.standings if st.standings else {} %}
+    {% set ll_table = standings.laliga if standings.laliga else {} %}
+    {% set ucl_table = standings.ucl if standings.ucl else {} %}
+    {% set players = st.players if st.players else [] %}
+    {% set discipline = st.discipline_watch if st.discipline_watch else {} %}
+    {% set sq = st.squad_analytics if st.squad_analytics else {} %}
+    {% set injuries = TEAM_STATUS.injuries if TEAM_STATUS and TEAM_STATUS.injuries else {} %}
+
+    {# Build injury/suspension lookup map keyed by player Japanese name #}
+    {% set inj_map = {} %}
+    {% for item in (injuries.out if injuries.out else []) %}
+        {% set _ = inj_map.update({item.player: {'type': item.status_type or 'out', 'label': item.status_label or '離脱中', 'detail': item.injury or ''}}) %}
+    {% endfor %}
+    {% for item in (injuries.suspended if injuries.suspended else []) %}
+        {% if item.player not in inj_map %}
+            {% set _ = inj_map.update({item.player: {'type': 'suspended', 'label': '出場停止', 'detail': item.competition or ''}}) %}
+        {% endif %}
+    {% endfor %}
+
+    {# Build player lookup map keyed by espn_id #}
+    {% set player_by_id = {} %}
+    {% for p in players %}
+        {% set _ = player_by_id.update({p.espn_id: p}) %}
+    {% endfor %}
+
+    <div class="barca-info-page barca-stats-page">
+        <div class="barca-meta-bar">
+            <span class="barca-briefing__crest" aria-hidden="true"></span>
+            {% if st.season %}
+                <span class="barca-meta-pill">{{ st.season }} シーズン</span>
+            {% endif %}
+            {% if ov_all.played %}
+                <span class="barca-summary-pill">公式戦 {{ ov_all.played }}試合 {{ ov_all.wins }}勝{{ ov_all.draws }}分{{ ov_all.losses }}敗</span>
+            {% endif %}
+            <span class="barca-meta-pill">毎日自動更新</span>
+            {% if st.updated_at_label %}
+                <span class="barca-updated-at">更新 {{ st.updated_at_label }}</span>
+            {% endif %}
+        </div>
+
+        <div class="barca-page-intro">
+            {{ page.content }}
+        </div>
+
+        <nav class="barca-stats-jump" aria-label="ページ内セクション移動">
+            <a href="#overview" class="barca-stats-jump__link">戦績・傾向</a>
+            <a href="#standings" class="barca-stats-jump__link">順位表</a>
+            <a href="#players" class="barca-stats-jump__link">選手スタッツ</a>
+            <a href="#depth" class="barca-stats-jump__link">デプスチャート</a>
+            <a href="#squad" class="barca-stats-jump__link">契約・スカッド</a>
+        </nav>
+
+        {% if not st %}
+            <p class="barca-empty-text">現在、統計データを読み込めませんでした。しばらくしてから再度ご確認ください。</p>
+        {% else %}
+        <!-- Section 1: Season Overview & Team Trends -->
+        <section class="barca-info-section barca-stats-section" id="overview">
+            <h2 class="barca-info-heading">シーズン概況・チーム傾向</h2>
+
+            <div class="barca-stats-kpi-grid">
+                <div class="barca-stats-kpi barca-stats-kpi--blue">
+                    <span class="barca-stats-kpi__label">公式戦トータル戦績</span>
+                    <strong class="barca-stats-kpi__value">{{ ov_all.wins }}<small>勝</small> {{ ov_all.draws }}<small>分</small> {{ ov_all.losses }}<small>敗</small></strong>
+                    <span class="barca-stats-kpi__sub">全{{ ov_all.played }}試合 / 勝率 {{ '%.1f'|format(ov_all.win_rate or 0) }}%</span>
+                </div>
+                <div class="barca-stats-kpi barca-stats-kpi--garnet">
+                    <span class="barca-stats-kpi__label">総得点 / 総失点</span>
+                    <strong class="barca-stats-kpi__value">{{ ov_all.goals_for }}<small>得</small> {{ ov_all.goals_against }}<small>失</small></strong>
+                    <span class="barca-stats-kpi__sub">得失点 {{ '%+d'|format(ov_all.goal_diff or 0) }} / 平均 {{ '%.2f'|format(ov_all.goals_per_game or 0) }}得点</span>
+                </div>
+                <div class="barca-stats-kpi barca-stats-kpi--ink">
+                    <span class="barca-stats-kpi__label">クリーンシート</span>
+                    <strong class="barca-stats-kpi__value">{{ ov_all.clean_sheets }}<small>試合</small></strong>
+                    <span class="barca-stats-kpi__sub">完封率 {{ '%.1f'|format(ov_all.clean_sheet_rate or 0) }}% / 平均 {{ '%.2f'|format(ov_all.conceded_per_game or 0) }}失点</span>
+                </div>
+                <div class="barca-stats-kpi barca-stats-kpi--gold">
+                    <span class="barca-stats-kpi__label">現在の勢い</span>
+                    <strong class="barca-stats-kpi__value">{{ ov_all.current_streak.label if ov_all.current_streak else '-' }}</strong>
+                    {% if ov_all.biggest_win %}
+                        <span class="barca-stats-kpi__sub">最多差勝利 {{ ov_all.biggest_win.score }} vs {{ ov_all.biggest_win.opponent }} ({{ ov_all.biggest_win.venue }})</span>
+                    {% else %}
+                        <span class="barca-stats-kpi__sub">直近無敗 {{ ov_all.unbeaten_streak or 0 }}試合</span>
+                    {% endif %}
+                </div>
+            </div>
+
+            {% if recent_form %}
+                <div class="barca-stats-panel">
+                    <div class="barca-stats-panel__head">
+                        <h3 class="barca-stats-panel__title">直近{{ recent_form|length }}試合フォーム</h3>
+                        <span class="barca-stats-panel__note">左（古）→ 右（最新）</span>
+                    </div>
+                    <div class="barca-form-strip" role="list" aria-label="直近の試合結果フォーム">
+                        {% for m in recent_form %}
+                            {% set res_cls = 'win' if m.result == 'W' else ('draw' if m.result == 'D' else 'loss') %}
+                            <div class="barca-form-chip barca-form-chip--{{ res_cls }}" role="listitem" title="{{ m.date }} {{ m.competition_ja }} vs {{ m.opponent }} ({{ m.venue }}) {{ m.score }}">
+                                <span class="barca-form-chip__res">{{ m.result }}</span>
+                                <span class="barca-form-chip__score">{{ m.score }}</span>
+                                <span class="barca-form-chip__opp">{{ m.opponent|truncate(6, True, '') }}</span>
+                            </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            {% endif %}
+
+            <div class="barca-stats-two-col">
+                <div class="barca-stats-panel">
+                    <div class="barca-stats-panel__head">
+                        <h3 class="barca-stats-panel__title">大会別成績・ホーム／アウェイ</h3>
+                    </div>
+                    <div class="barca-table-wrap">
+                        <table class="barca-table barca-table--compact">
+                            <thead>
+                                <tr>
+                                    <th>大会</th>
+                                    <th class="barca-num">試</th>
+                                    <th class="barca-num">勝-分-敗</th>
+                                    <th class="barca-num">得-失</th>
+                                    <th class="barca-num">状況</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for ck in ['laliga', 'ucl', 'copa', 'supercopa'] %}
+                                    {% set c = by_comp.get(ck) %}
+                                    {% if c %}
+                                        <tr>
+                                            <td class="barca-col-nowrap"><strong>{{ c.label }}</strong></td>
+                                            <td class="barca-num">{{ c.played }}</td>
+                                            <td class="barca-num">{{ c.wins }}-{{ c.draws }}-{{ c.losses }}</td>
+                                            <td class="barca-num">{{ c.goals_for }}-{{ c.goals_against }}</td>
+                                            <td class="barca-num barca-col-nowrap">
+                                                {% if c.rank %}
+                                                    <span class="barca-rank-mini">{{ c.rank }}位 / {{ c.points }}pt</span>
+                                                {% elif c.stage %}
+                                                    <span class="barca-sub-text">{{ c.stage }}</span>
+                                                {% else %}
+                                                    <span class="barca-sub-text">—</span>
+                                                {% endif %}
+                                            </td>
+                                        </tr>
+                                    {% endif %}
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="barca-venue-split">
+                        <div class="barca-venue-split__row">
+                            <div class="barca-venue-split__meta">
+                                <span class="barca-venue-split__label">HOME</span>
+                                <span class="barca-venue-split__nums">{{ ov_home.wins }}勝{{ ov_home.draws }}分{{ ov_home.losses }}敗（{{ ov_home.goals_for }}得 / {{ ov_home.goals_against }}失）</span>
+                                <strong class="barca-venue-split__pct">{{ '%.1f'|format(ov_home.win_rate or 0) }}%</strong>
+                            </div>
+                            <div class="barca-bar-track">
+                                <div class="barca-bar-fill barca-bar-fill--blue" style="width: {{ ov_home.win_rate or 0 }}%;"></div>
+                            </div>
+                        </div>
+                        <div class="barca-venue-split__row">
+                            <div class="barca-venue-split__meta">
+                                <span class="barca-venue-split__label">AWAY</span>
+                                <span class="barca-venue-split__nums">{{ ov_away.wins }}勝{{ ov_away.draws }}分{{ ov_away.losses }}敗（{{ ov_away.goals_for }}得 / {{ ov_away.goals_against }}失）</span>
+                                <strong class="barca-venue-split__pct">{{ '%.1f'|format(ov_away.win_rate or 0) }}%</strong>
+                            </div>
+                            <div class="barca-bar-track">
+                                <div class="barca-bar-fill barca-bar-fill--garnet" style="width: {{ ov_away.win_rate or 0 }}%;"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="barca-stats-panel">
+                    <div class="barca-stats-panel__head">
+                        <h3 class="barca-stats-panel__title">時間帯別 得失点（公式戦）</h3>
+                        <span class="barca-stats-legend">
+                            <span class="barca-legend-item"><i class="barca-legend-dot barca-legend-dot--blue"></i>得点</span>
+                            <span class="barca-legend-item"><i class="barca-legend-dot barca-legend-dot--garnet"></i>失点</span>
+                        </span>
+                    </div>
+                    {% set ns_t = namespace(max_v=1) %}
+                    {% for b in timing %}
+                        {% if b.goals_for > ns_t.max_v %}{% set ns_t.max_v = b.goals_for %}{% endif %}
+                        {% if b.goals_against > ns_t.max_v %}{% set ns_t.max_v = b.goals_against %}{% endif %}
+                    {% endfor %}
+                    <div class="barca-timing-chart">
+                        {% for b in timing %}
+                            {% set gf_pct = (b.goals_for * 100.0 / ns_t.max_v)|round(1) %}
+                            {% set ga_pct = (b.goals_against * 100.0 / ns_t.max_v)|round(1) %}
+                            <div class="barca-timing-row">
+                                <span class="barca-timing-row__label">{{ b.bucket }}</span>
+                                <div class="barca-timing-row__bars">
+                                    <div class="barca-timing-bar-line">
+                                        <div class="barca-timing-bar barca-timing-bar--for" style="width: {{ gf_pct }}%;"></div>
+                                        <span class="barca-timing-val barca-timing-val--for">{{ b.goals_for }}</span>
+                                    </div>
+                                    <div class="barca-timing-bar-line">
+                                        <div class="barca-timing-bar barca-timing-bar--against" style="width: {{ ga_pct }}%;"></div>
+                                        <span class="barca-timing-val barca-timing-val--against">{{ b.goals_against }}</span>
+                                    </div>
+                                </div>
+                            </div>
+                        {% endfor %}
+                    </div>
+                    <p class="barca-stats-panel__foot">※ 前半アディショナルタイムは 31-45+'、後半アディショナルタイムは 76-90+' に集計しています。</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: Standings -->
+        <section class="barca-info-section barca-stats-section" id="standings">
+            <div class="barca-stats-head-row">
+                <h2 class="barca-info-heading">順位表</h2>
+                <div class="barca-stats-tabs" role="tablist" aria-label="順位表の大会切替">
+                    <button type="button" class="barca-stats-tab is-active" role="tab" aria-selected="true" data-standings-tab="laliga">ラ・リーガ（全20）</button>
+                    <button type="button" class="barca-stats-tab" role="tab" aria-selected="false" data-standings-tab="ucl">UEFA CL（全36）</button>
+                </div>
+            </div>
+
+            <div class="barca-standings-pane" data-standings-panel="laliga">
+                {% if ll_table.gap_label %}
+                    <p class="barca-standings-summary">
+                        <strong>FCバルセロナ {{ ll_table.barca_rank }}位（勝ち点 {{ ll_table.barca_points }}）</strong>
+                        <span class="barca-standings-gap">{{ ll_table.gap_label }}</span>
+                    </p>
+                {% endif %}
+                <div class="barca-table-wrap">
+                    <table class="barca-table barca-table--standings">
+                        <thead>
+                            <tr>
+                                <th class="barca-col-rank">#</th>
+                                <th>チーム</th>
+                                <th class="barca-num">試</th>
+                                <th class="barca-num">勝-分-敗</th>
+                                <th class="barca-num barca-hide-xs">得点/失点</th>
+                                <th class="barca-num">得失</th>
+                                <th class="barca-num">勝点</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for row in (ll_table.rows if ll_table.rows else []) %}
+                                <tr class="barca-zone--{{ row.zone }}{% if row.is_barca %} is-barca{% endif %}">
+                                    <td class="barca-col-rank">{{ row.rank }}</td>
+                                    <td class="barca-col-team">{{ row.team_ja }}</td>
+                                    <td class="barca-num">{{ row.played }}</td>
+                                    <td class="barca-num barca-col-nowrap">{{ row.wins }}-{{ row.draws }}-{{ row.losses }}</td>
+                                    <td class="barca-num barca-hide-xs">{{ row.gf }}/{{ row.ga }}</td>
+                                    <td class="barca-num">{{ '%+d'|format(row.gd) }}</td>
+                                    <td class="barca-num barca-col-pts">{{ row.points }}</td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                <div class="barca-zone-legend">
+                    <span class="barca-zone-legend__item"><i class="barca-zone-swatch barca-zone-swatch--cl"></i>CL出場圏 (1〜4位)</span>
+                    <span class="barca-zone-legend__item"><i class="barca-zone-swatch barca-zone-swatch--el"></i>EL圏 (5位)</span>
+                    <span class="barca-zone-legend__item"><i class="barca-zone-swatch barca-zone-swatch--conf"></i>ECL圏 (6位)</span>
+                    <span class="barca-zone-legend__item"><i class="barca-zone-swatch barca-zone-swatch--rel"></i>降格圏 (18〜20位)</span>
+                </div>
+            </div>
+
+            <div class="barca-standings-pane" data-standings-panel="ucl" hidden>
+                {% if ucl_table.gap_label %}
+                    <p class="barca-standings-summary">
+                        <strong>FCバルセロナ {{ ucl_table.barca_rank }}位（勝ち点 {{ ucl_table.barca_points }}）</strong>
+                        <span class="barca-standings-gap">{{ ucl_table.gap_label }}</span>
+                        {% if ucl_table.top8_cutoff_points is not none %}
+                            <span class="barca-sub-text">（8位ライン: {{ ucl_table.top8_cutoff_points }}pt / 24位ライン: {{ ucl_table.top24_cutoff_points }}pt）</span>
+                        {% endif %}
+                    </p>
+                {% endif %}
+                <div class="barca-table-wrap">
+                    <table class="barca-table barca-table--standings" id="barca-ucl-table">
+                        <thead>
+                            <tr>
+                                <th class="barca-col-rank">#</th>
+                                <th>チーム</th>
+                                <th class="barca-num">試</th>
+                                <th class="barca-num">勝-分-敗</th>
+                                <th class="barca-num barca-hide-xs">得点/失点</th>
+                                <th class="barca-num">得失</th>
+                                <th class="barca-num">勝点</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for row in (ucl_table.rows if ucl_table.rows else []) %}
+                                {% set is_extra = row.rank > 12 and row.rank != 24 and row.rank != 25 and not row.is_barca %}
+                                <tr class="barca-zone--{{ row.zone }}{% if row.is_barca %} is-barca{% endif %}{% if is_extra %} barca-ucl-extra is-collapsed{% endif %}">
+                                    <td class="barca-col-rank">{{ row.rank }}</td>
+                                    <td class="barca-col-team">{{ row.team_ja }}</td>
+                                    <td class="barca-num">{{ row.played }}</td>
+                                    <td class="barca-num barca-col-nowrap">{{ row.wins }}-{{ row.draws }}-{{ row.losses }}</td>
+                                    <td class="barca-num barca-hide-xs">{{ row.gf }}/{{ row.ga }}</td>
+                                    <td class="barca-num">{{ '%+d'|format(row.gd) }}</td>
+                                    <td class="barca-num barca-col-pts">{{ row.points }}</td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                <div class="barca-ucl-toggle-wrap">
+                    <button type="button" class="barca-btn-subtle" id="barca-ucl-expand" aria-expanded="false">全36チームを表示</button>
+                </div>
+                <div class="barca-zone-legend">
+                    <span class="barca-zone-legend__item"><i class="barca-zone-swatch barca-zone-swatch--r16"></i>ラウンド16直行 (1〜8位)</span>
+                    <span class="barca-zone-legend__item"><i class="barca-zone-swatch barca-zone-swatch--po_seeded"></i>POシード (9〜16位)</span>
+                    <span class="barca-zone-legend__item"><i class="barca-zone-swatch barca-zone-swatch--po_unseeded"></i>PO非シード (17〜24位)</span>
+                    <span class="barca-zone-legend__item"><i class="barca-zone-swatch barca-zone-swatch--elim"></i>敗退圏 (25〜36位)</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: Player Leaderboard & Discipline Watch -->
+        <section class="barca-info-section barca-stats-section" id="players">
+            <h2 class="barca-info-heading">選手スタッツ・累積警告リーチ</h2>
+
+            {% set ll_risk = discipline.laliga_risk if discipline.laliga_risk else [] %}
+            {% set ucl_risk = discipline.ucl_risk if discipline.ucl_risk else [] %}
+            {% if ll_risk or ucl_risk %}
+                <div class="barca-callout barca-discipline-box" aria-label="累積警告・出場停止リーチ">
+                    <h3 class="barca-callout__title">累積警告・出場停止リーチ注意</h3>
+                    <div class="barca-discipline-groups">
+                        {% if ll_risk %}
+                            <div class="barca-discipline-group">
+                                <span class="barca-discipline-comp">ラ・リーガ（5枚で出場停止）</span>
+                                <div class="barca-discipline-chips">
+                                    {% for item in ll_risk %}
+                                        <span class="barca-discipline-chip barca-discipline-chip--{{ item.level }}">
+                                            <strong>#{{ item.number }} {{ item.name_ja }}</strong>
+                                            <span class="barca-yc-count">黄{{ item.yellow_cards }}</span>
+                                            <span class="barca-discipline-note">{{ item.label }}</span>
+                                        </span>
+                                    {% endfor %}
+                                </div>
+                            </div>
+                        {% endif %}
+                        {% if ucl_risk %}
+                            <div class="barca-discipline-group">
+                                <span class="barca-discipline-comp">UEFA CL（3枚で出場停止）</span>
+                                <div class="barca-discipline-chips">
+                                    {% for item in ucl_risk %}
+                                        <span class="barca-discipline-chip barca-discipline-chip--{{ item.level }}">
+                                            <strong>#{{ item.number }} {{ item.name_ja }}</strong>
+                                            <span class="barca-yc-count">黄{{ item.yellow_cards }}</span>
+                                            <span class="barca-discipline-note">{{ item.label }}</span>
+                                        </span>
+                                    {% endfor %}
+                                </div>
+                            </div>
+                        {% endif %}
+                    </div>
+                </div>
+            {% endif %}
+
+            <div class="barca-player-controls">
+                <div class="barca-filter-group" role="group" aria-label="大会で絞り込む">
+                    <button type="button" class="barca-news-filter is-active" data-player-comp="all" aria-pressed="true">公式戦すべて</button>
+                    <button type="button" class="barca-news-filter" data-player-comp="laliga" aria-pressed="false">ラ・リーガ</button>
+                    <button type="button" class="barca-news-filter" data-player-comp="ucl" aria-pressed="false">UEFA CL</button>
+                    <button type="button" class="barca-news-filter" data-player-comp="copa" aria-pressed="false">コパ</button>
+                </div>
+                <div class="barca-stats-tabs" role="tablist" aria-label="選手スタッツ指標切替">
+                    <button type="button" class="barca-stats-tab is-active" role="tab" aria-selected="true" data-player-metric="ga">得点・G+A</button>
+                    <button type="button" class="barca-stats-tab" role="tab" aria-selected="false" data-player-metric="minutes">出場時間</button>
+                    <button type="button" class="barca-stats-tab" role="tab" aria-selected="false" data-player-metric="cards">カード・警告</button>
+                    <button type="button" class="barca-stats-tab" role="tab" aria-selected="false" data-player-metric="table">全選手一覧</button>
+                </div>
+            </div>
+
+            {# Static fallback / SSR initial view: all competitions x G+A TOP 12 #}
+            <div id="barca-player-board" class="barca-player-board">
+                {% set top_ga = players|sort(attribute='stats.all.goals', reverse=true)|sort(attribute='stats.all.ga', reverse=true) %}
+                {% set ns_p = namespace(max_ga=1, shown=0) %}
+                {% for p in top_ga %}
+                    {% if p.stats.all.ga > ns_p.max_ga %}{% set ns_p.max_ga = p.stats.all.ga %}{% endif %}
+                {% endfor %}
+                <div class="barca-leader-list">
+                    {% for p in top_ga %}
+                        {% if p.stats.all.ga > 0 and ns_p.shown < 12 %}
+                            {% set ns_p.shown = ns_p.shown + 1 %}
+                            {% set ps = p.stats.all %}
+                            {% set bar_pct = (ps.ga * 100.0 / ns_p.max_ga)|round(1) %}
+                            <div class="barca-leader-row">
+                                <span class="barca-leader-rank">{{ ns_p.shown }}</span>
+                                <div class="barca-leader-info">
+                                    <div class="barca-leader-name-line">
+                                        <span class="barca-shirt-num">#{{ p.number }}</span>
+                                        <span class="barca-leader-name">{{ p.name_ja }}</span>
+                                        {% if p.la_masia %}<span class="barca-lm-tag">LM</span>{% endif %}
+                                        <span class="barca-pos-mini">{{ p.position_group }}</span>
+                                    </div>
+                                    <div class="barca-leader-bar-wrap">
+                                        <div class="barca-leader-bar barca-leader-bar--goals" style="width: {{ (ps.goals * 100.0 / ns_p.max_ga)|round(1) }}%;"></div>
+                                        <div class="barca-leader-bar barca-leader-bar--assists" style="width: {{ (ps.assists * 100.0 / ns_p.max_ga)|round(1) }}%;"></div>
+                                    </div>
+                                </div>
+                                <div class="barca-leader-metrics">
+                                    <strong class="barca-leader-main">{{ ps.ga }} <small>G+A</small></strong>
+                                    <span class="barca-leader-sub">{{ ps.goals }}G / {{ ps.assists }}A（{{ ps.apps }}試）</span>
+                                </div>
+                            </div>
+                        {% endif %}
+                    {% endfor %}
+                </div>
+            </div>
+            <p class="barca-stats-foot-note">※ 出場時間は試合詳細の交代・退場イベントから算出（アディショナルタイム除く最大90分／延長120分換算）。<span class="barca-lm-tag">LM</span> はラ・マシア／カンテラ出身。</p>
+        </section>
+
+        <!-- Section 4: 4-2-3-1 Depth Chart linked with Injuries/Suspensions -->
+        <section class="barca-info-section barca-stats-section" id="depth">
+            <div class="barca-stats-head-row">
+                <h2 class="barca-info-heading">ポジション別デプスチャート（{{ sp.formation or '4-2-3-1' }}）</h2>
+                <a href="{{ SITEURL }}/injuries/" class="barca-inline-section-link">負傷者・出場停止の詳細 →</a>
+            </div>
+            <p class="barca-stats-section-desc">
+                <a href="{{ SITEURL }}/injuries/">負傷者・出場停止データ</a>と自動連動しています。各スロットの番号は序列の目安、右端の数値は今季公式戦の出場時間です。
+            </p>
+            <div class="barca-depth-legend">
+                <span class="barca-depth-legend__item"><span class="barca-badge barca-badge--out">離脱中</span></span>
+                <span class="barca-depth-legend__item"><span class="barca-badge barca-badge--doubt">出場微妙</span></span>
+                <span class="barca-depth-legend__item"><span class="barca-badge barca-badge--recovering">復帰濃厚</span></span>
+                <span class="barca-depth-legend__item"><span class="barca-badge barca-badge--suspended">出場停止</span></span>
+                <span class="barca-depth-legend__item"><span class="barca-lm-tag">LM</span> カンテラ出身</span>
+            </div>
+
+            {% set depth = sp.depth_chart if sp.depth_chart else [] %}
+            <div class="barca-pitch-board">
+                {% for row_key, row_label in [('fw', 'FW'), ('am', '2列目'), ('dm', '中盤'), ('df', 'DF'), ('gk', 'GK')] %}
+                    {% set row_slots = depth|selectattr('row', 'equalto', row_key)|list %}
+                    {% if row_slots %}
+                        <div class="barca-pitch-row barca-pitch-row--{{ row_key }}" data-row="{{ row_label }}">
+                            {% for slot in row_slots %}
+                                <div class="barca-depth-card">
+                                    <div class="barca-depth-card__head">
+                                        <span class="barca-depth-card__code">{{ slot.slot_code }}</span>
+                                        <span class="barca-depth-card__label">{{ slot.label }}</span>
+                                    </div>
+                                    <ol class="barca-depth-list">
+                                        {% for pid in slot.players %}
+                                            {% set p = player_by_id.get(pid) %}
+                                            {% if p %}
+                                                {% set inj = inj_map.get(p.injury_match_key) or inj_map.get(p.name_ja) %}
+                                                <li class="barca-depth-player{% if inj %} is-flagged is-flag-{{ inj.type }}{% endif %}">
+                                                    <span class="barca-depth-order">{{ loop.index }}</span>
+                                                    <span class="barca-depth-player__main">
+                                                        <span class="barca-depth-player__name">
+                                                            <span class="barca-shirt-num">#{{ p.number }}</span>
+                                                            {{ p.name_ja }}
+                                                            {% if p.la_masia %}<span class="barca-lm-tag">LM</span>{% endif %}
+                                                        </span>
+                                                        {% if inj %}
+                                                            <span class="barca-badge barca-badge--{{ inj.type }} barca-badge--xs">{{ inj.label }}</span>
+                                                        {% endif %}
+                                                    </span>
+                                                    <span class="barca-depth-mins">{{ p.stats.all.minutes }}'</span>
+                                                </li>
+                                            {% endif %}
+                                        {% endfor %}
+                                    </ol>
+                                </div>
+                            {% endfor %}
+                        </div>
+                    {% endif %}
+                {% endfor %}
+            </div>
+        </section>
+
+        <!-- Section 5: SD / Front Office Squad Analytics -->
+        <section class="barca-info-section barca-stats-section" id="squad">
+            <div class="barca-stats-head-row">
+                <h2 class="barca-info-heading">契約満了・スカッド分析</h2>
+                <a href="{{ SITEURL }}/transfers/" class="barca-inline-section-link">移籍情報・噂を見る →</a>
+            </div>
+
+            {% if sq.contracts %}
+                <div class="barca-stats-panel barca-contracts-panel">
+                    <div class="barca-stats-panel__head">
+                        <h3 class="barca-stats-panel__title">契約満了タイムライン（トップチーム {{ sq.first_team_count }}名）</h3>
+                        <span class="barca-stats-panel__note">最終更新: {{ sp.updated_at or '' }}</span>
+                    </div>
+                    <div class="barca-contract-timeline">
+                        {% for yr in sq.contracts %}
+                            <div class="barca-contract-col barca-contract-col--{{ yr.urgency }}">
+                                <div class="barca-contract-col__head">
+                                    <strong class="barca-contract-col__year">{{ yr.year }}</strong>
+                                    <span class="barca-contract-col__count">{{ yr.count }}名</span>
+                                    {% if yr.urgency == 'critical' %}
+                                        <span class="barca-contract-tag barca-contract-tag--critical">満了間近</span>
+                                    {% elif yr.urgency == 'warning' %}
+                                        <span class="barca-contract-tag barca-contract-tag--warning">更新注目</span>
+                                    {% endif %}
+                                </div>
+                                <ul class="barca-contract-list">
+                                    {% for cp in yr.players %}
+                                        <li class="barca-contract-chip">
+                                            <span class="barca-shirt-num">#{{ cp.number }}</span>
+                                            <span class="barca-contract-chip__name">{{ cp.name_ja }}</span>
+                                            <span class="barca-contract-chip__meta">{{ cp.position_group }} / {{ cp.age }}歳</span>
+                                        </li>
+                                    {% endfor %}
+                                </ul>
+                            </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            {% endif %}
+
+            <div class="barca-stats-two-col">
+                <div class="barca-stats-panel">
+                    <div class="barca-stats-panel__head">
+                        <h3 class="barca-stats-panel__title">年齢構成（トップチーム {{ sq.first_team_count }}名）</h3>
+                    </div>
+                    <div class="barca-age-kpis">
+                        <div class="barca-age-kpi">
+                            <span class="barca-age-kpi__label">スカッド平均年齢</span>
+                            <strong class="barca-age-kpi__val">{{ '%.1f'|format(sq.avg_age or 0) }}<small>歳</small></strong>
+                        </div>
+                        <div class="barca-age-kpi">
+                            <span class="barca-age-kpi__label">出場時間加重平均</span>
+                            <strong class="barca-age-kpi__val barca-age-kpi__val--blue">{{ '%.1f'|format(sq.weighted_avg_age or 0) }}<small>歳</small></strong>
+                        </div>
+                    </div>
+                    {% set ns_a = namespace(max_c=1) %}
+                    {% for ab in (sq.age_buckets if sq.age_buckets else []) %}
+                        {% if ab.count > ns_a.max_c %}{% set ns_a.max_c = ab.count %}{% endif %}
+                    {% endfor %}
+                    <div class="barca-age-buckets">
+                        {% for ab in (sq.age_buckets if sq.age_buckets else []) %}
+                            {% set ab_pct = (ab.count * 100.0 / ns_a.max_c)|round(1) %}
+                            <div class="barca-age-row">
+                                <span class="barca-age-row__label">{{ ab.label }}</span>
+                                <div class="barca-bar-track barca-bar-track--lg">
+                                    <div class="barca-bar-fill barca-bar-fill--blue" style="width: {{ ab_pct }}%;"></div>
+                                </div>
+                                <strong class="barca-age-row__count">{{ ab.count }}名</strong>
+                            </div>
+                        {% endfor %}
+                    </div>
+                </div>
+
+                <div class="barca-stats-panel">
+                    {% set lm = sq.la_masia if sq.la_masia else {} %}
+                    <div class="barca-stats-panel__head">
+                        <h3 class="barca-stats-panel__title">ラ・マシア／カンテラ出身比率</h3>
+                    </div>
+                    <div class="barca-lm-metrics">
+                        <div class="barca-lm-row">
+                            <div class="barca-venue-split__meta">
+                                <span class="barca-venue-split__label">人数比</span>
+                                <span class="barca-venue-split__nums">{{ lm.squad_count }} / {{ lm.squad_total }}名</span>
+                                <strong class="barca-venue-split__pct">{{ '%.1f'|format(lm.squad_pct or 0) }}%</strong>
+                            </div>
+                            <div class="barca-bar-track barca-bar-track--lg">
+                                <div class="barca-bar-fill barca-bar-fill--garnet" style="width: {{ lm.squad_pct or 0 }}%;"></div>
+                            </div>
+                        </div>
+                        <div class="barca-lm-row">
+                            <div class="barca-venue-split__meta">
+                                <span class="barca-venue-split__label">出場時間</span>
+                                <span class="barca-venue-split__nums">{{ lm.minutes }}' / {{ lm.total_minutes }}'</span>
+                                <strong class="barca-venue-split__pct">{{ '%.1f'|format(lm.minutes_share_pct or 0) }}%</strong>
+                            </div>
+                            <div class="barca-bar-track barca-bar-track--lg">
+                                <div class="barca-bar-fill barca-bar-fill--blue" style="width: {{ lm.minutes_share_pct or 0 }}%;"></div>
+                            </div>
+                        </div>
+                        <div class="barca-lm-row">
+                            <div class="barca-venue-split__meta">
+                                <span class="barca-venue-split__label">得点シェア</span>
+                                <span class="barca-venue-split__nums">{{ lm.goals }} / {{ lm.total_goals }}G（OG除く）</span>
+                                <strong class="barca-venue-split__pct">{{ '%.1f'|format(lm.goals_share_pct or 0) }}%</strong>
+                            </div>
+                            <div class="barca-bar-track barca-bar-track--lg">
+                                <div class="barca-bar-fill barca-bar-fill--gold" style="width: {{ lm.goals_share_pct or 0 }}%;"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    {% if sp.stadium %}
+                        <div class="barca-stadium-note">
+                            <span class="barca-stadium-note__eyebrow">{{ sp.stadium.name }}</span>
+                            <p class="barca-stadium-note__text">
+                                {{ sp.stadium.note }}。リーグ平均動員 <strong>{{ '{:,}'.format(sp.stadium.avg_home_league_attendance) }}人</strong>／最多 <strong>{{ '{:,}'.format(sp.stadium.highest_home_attendance) }}人</strong>（{{ sp.stadium.highest_home_match }}）
+                            </p>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+        </section>
+
+        <div class="barca-data-attribution">
+            <span>出典: {{ st.source or 'ESPN Public Soccer API' }}（毎日自動更新）</span>
+            <span class="barca-data-attribution__links">
+                <a href="{{ SITEURL }}/data/stats.json" class="barca-source-link">stats.json</a>
+                <a href="{{ SITEURL }}/data/squad_profile.json" class="barca-source-link">squad_profile.json</a>
+            </span>
+        </div>
+
+        <script type="application/json" id="barca-stats-data">{{ {'players': players, 'max_minutes_by_comp': st.max_minutes_by_comp if st.max_minutes_by_comp else {}}|tojson }}</script>
+        <script src="{{ SITEURL }}/{{ THEME_STATIC_DIR }}/js/stats.js" defer></script>
+        {% endif %}
+
+        {% include 'sharing.html' %}
+        {% include "partials/latest_podcast_banner.html" %}
+    </div>
+{% endblock content %}
