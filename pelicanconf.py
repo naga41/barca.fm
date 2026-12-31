@@ -1,6 +1,7 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*- #
 from __future__ import unicode_literals
+import hashlib
 import html
 import json
 import os
@@ -122,6 +123,22 @@ if os.path.exists(_SQUAD_PROFILE_PATH):
         SQUAD_PROFILE = json.load(_f)
 else:
     SQUAD_PROFILE = {}
+
+
+def _asset_hash(rel_path):
+    full_path = os.path.join(_BASE_DIR, 'pelican-clean-blog', 'static', rel_path)
+    if not os.path.exists(full_path):
+        return ''
+    with open(full_path, 'rb') as _af:
+        return hashlib.sha256(_af.read()).hexdigest()[:8]
+
+
+ASSET_VERSIONS = {
+    'css/custom.css': _asset_hash('css/custom.css'),
+    'js/clean-blog.min.js': _asset_hash('js/clean-blog.min.js'),
+    'js/news.js': _asset_hash('js/news.js'),
+    'js/stats.js': _asset_hash('js/stats.js'),
+}
 
 _SPOTIFY_EMBED_RE = re.compile(
     r'(?:<p>\s*)?(<iframe\b[^>]*\bsrc=["\'](https://open\.spotify\.com/embed/([^"\'?#]+)[^"\']*)["\'][^>]*>.*?</iframe>)(?:\s*</p>)?',

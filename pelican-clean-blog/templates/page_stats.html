@@ -109,21 +109,50 @@
         <section class="barca-info-section barca-stats-section" id="overview">
             <h2 class="barca-info-heading">シーズン概況・チーム傾向</h2>
 
+            {% set win_rate_val = ov_all.win_rate or 0 %}
+            {% set cs_rate_val = ov_all.clean_sheet_rate or 0 %}
+            {% set kpi_circ = 113.1 %}
+            {% set win_offset = (kpi_circ * (1 - win_rate_val / 100.0))|round(2) %}
+            {% set cs_offset = (kpi_circ * (1 - cs_rate_val / 100.0))|round(2) %}
+            {% set total_goals_both = (ov_all.goals_for or 0) + (ov_all.goals_against or 0) %}
+            {% set gf_share = ((ov_all.goals_for or 0) * 100.0 / total_goals_both)|round(1) if total_goals_both > 0 else 50 %}
             <div class="barca-stats-kpi-grid">
-                <div class="barca-stats-kpi barca-stats-kpi--blue">
-                    <span class="barca-stats-kpi__label">公式戦トータル戦績</span>
-                    <strong class="barca-stats-kpi__value">{{ ov_all.wins }}<small>勝</small> {{ ov_all.draws }}<small>分</small> {{ ov_all.losses }}<small>敗</small></strong>
-                    <span class="barca-stats-kpi__sub">全{{ ov_all.played }}試合 / 勝率 {{ '%.1f'|format(ov_all.win_rate or 0) }}%</span>
+                <div class="barca-stats-kpi barca-stats-kpi--blue barca-stats-kpi--ring">
+                    <div class="barca-stats-kpi__body">
+                        <span class="barca-stats-kpi__label">公式戦トータル戦績</span>
+                        <strong class="barca-stats-kpi__value">{{ ov_all.wins }}<small>勝</small> {{ ov_all.draws }}<small>分</small> {{ ov_all.losses }}<small>敗</small></strong>
+                        <span class="barca-stats-kpi__sub">全{{ ov_all.played }}試合</span>
+                    </div>
+                    <div class="barca-kpi-ring" aria-label="勝率 {{ '%.1f'|format(win_rate_val) }}%">
+                        <svg viewBox="0 0 44 44" width="54" height="54" aria-hidden="true">
+                            <circle class="barca-ring-track" cx="22" cy="22" r="18" fill="none" stroke-width="5"></circle>
+                            <circle class="barca-ring-fill barca-ring-fill--blue" cx="22" cy="22" r="18" fill="none" stroke-width="5" stroke-dasharray="{{ kpi_circ }}" stroke-dashoffset="{{ win_offset }}" transform="rotate(-90 22 22)"></circle>
+                        </svg>
+                        <span class="barca-kpi-ring__text">{{ '%.0f'|format(win_rate_val) }}<small>%</small></span>
+                    </div>
                 </div>
                 <div class="barca-stats-kpi barca-stats-kpi--garnet">
                     <span class="barca-stats-kpi__label">総得点 / 総失点</span>
                     <strong class="barca-stats-kpi__value">{{ ov_all.goals_for }}<small>得</small> {{ ov_all.goals_against }}<small>失</small></strong>
+                    <div class="barca-goal-balance" aria-label="得点 {{ ov_all.goals_for }} 対 失点 {{ ov_all.goals_against }}">
+                        <span class="barca-goal-balance__for" style="width: {{ gf_share }}%;"></span>
+                        <span class="barca-goal-balance__against" style="width: {{ (100 - gf_share)|round(1) }}%;"></span>
+                    </div>
                     <span class="barca-stats-kpi__sub">得失点 {{ '%+d'|format(ov_all.goal_diff or 0) }} / 平均 {{ '%.2f'|format(ov_all.goals_per_game or 0) }}得点</span>
                 </div>
-                <div class="barca-stats-kpi barca-stats-kpi--ink">
-                    <span class="barca-stats-kpi__label">クリーンシート</span>
-                    <strong class="barca-stats-kpi__value">{{ ov_all.clean_sheets }}<small>試合</small></strong>
-                    <span class="barca-stats-kpi__sub">完封率 {{ '%.1f'|format(ov_all.clean_sheet_rate or 0) }}% / 平均 {{ '%.2f'|format(ov_all.conceded_per_game or 0) }}失点</span>
+                <div class="barca-stats-kpi barca-stats-kpi--ink barca-stats-kpi--ring">
+                    <div class="barca-stats-kpi__body">
+                        <span class="barca-stats-kpi__label">クリーンシート</span>
+                        <strong class="barca-stats-kpi__value">{{ ov_all.clean_sheets }}<small>試合</small></strong>
+                        <span class="barca-stats-kpi__sub">平均 {{ '%.2f'|format(ov_all.conceded_per_game or 0) }}失点</span>
+                    </div>
+                    <div class="barca-kpi-ring" aria-label="完封率 {{ '%.1f'|format(cs_rate_val) }}%">
+                        <svg viewBox="0 0 44 44" width="54" height="54" aria-hidden="true">
+                            <circle class="barca-ring-track" cx="22" cy="22" r="18" fill="none" stroke-width="5"></circle>
+                            <circle class="barca-ring-fill barca-ring-fill--ink" cx="22" cy="22" r="18" fill="none" stroke-width="5" stroke-dasharray="{{ kpi_circ }}" stroke-dashoffset="{{ cs_offset }}" transform="rotate(-90 22 22)"></circle>
+                        </svg>
+                        <span class="barca-kpi-ring__text">{{ '%.0f'|format(cs_rate_val) }}<small>%</small></span>
+                    </div>
                 </div>
                 <div class="barca-stats-kpi barca-stats-kpi--gold">
                     <span class="barca-stats-kpi__label">現在の勢い</span>
@@ -233,24 +262,29 @@
                         {% if b.goals_for > ns_t.max_v %}{% set ns_t.max_v = b.goals_for %}{% endif %}
                         {% if b.goals_against > ns_t.max_v %}{% set ns_t.max_v = b.goals_against %}{% endif %}
                     {% endfor %}
-                    <div class="barca-timing-chart">
-                        {% for b in timing %}
-                            {% set gf_pct = (b.goals_for * 100.0 / ns_t.max_v)|round(1) %}
-                            {% set ga_pct = (b.goals_against * 100.0 / ns_t.max_v)|round(1) %}
-                            <div class="barca-timing-row">
-                                <span class="barca-timing-row__label">{{ b.bucket }}</span>
-                                <div class="barca-timing-row__bars">
-                                    <div class="barca-timing-bar-line">
-                                        <div class="barca-timing-bar barca-timing-bar--for" style="width: {{ gf_pct }}%;"></div>
-                                        <span class="barca-timing-val barca-timing-val--for">{{ b.goals_for }}</span>
+                    <div class="barca-col-chart" role="img" aria-label="時間帯別 得失点チャート">
+                        <div class="barca-col-chart__plot">
+                            {% for b in timing %}
+                                {% if loop.index == 4 %}
+                                    <div class="barca-col-chart__ht" aria-hidden="true"><span>HT</span></div>
+                                {% endif %}
+                                {% set gf_pct = (b.goals_for * 100.0 / ns_t.max_v)|round(1) %}
+                                {% set ga_pct = (b.goals_against * 100.0 / ns_t.max_v)|round(1) %}
+                                <div class="barca-col-group">
+                                    <div class="barca-col-pair">
+                                        <div class="barca-col-bar-slot">
+                                            <span class="barca-col-val barca-col-val--for">{{ b.goals_for }}</span>
+                                            <div class="barca-col-bar barca-col-bar--for" style="height: {{ gf_pct }}%;"></div>
+                                        </div>
+                                        <div class="barca-col-bar-slot">
+                                            <span class="barca-col-val barca-col-val--against">{{ b.goals_against }}</span>
+                                            <div class="barca-col-bar barca-col-bar--against" style="height: {{ ga_pct }}%;"></div>
+                                        </div>
                                     </div>
-                                    <div class="barca-timing-bar-line">
-                                        <div class="barca-timing-bar barca-timing-bar--against" style="width: {{ ga_pct }}%;"></div>
-                                        <span class="barca-timing-val barca-timing-val--against">{{ b.goals_against }}</span>
-                                    </div>
+                                    <span class="barca-col-label">{{ b.bucket }}</span>
                                 </div>
-                            </div>
-                        {% endfor %}
+                            {% endfor %}
+                        </div>
                     </div>
                     <p class="barca-stats-panel__foot">※ 前半アディショナルタイムは 31-45+'、後半アディショナルタイムは 76-90+' に集計しています。</p>
                 </div>
@@ -475,7 +509,23 @@
             </div>
 
             {% set depth = sp.depth_chart if sp.depth_chart else [] %}
+            {% set ns_d = namespace(max_mins=1) %}
+            {% for p in players %}
+                {% if p.stats and p.stats.all and p.stats.all.minutes > ns_d.max_mins %}
+                    {% set ns_d.max_mins = p.stats.all.minutes %}
+                {% endif %}
+            {% endfor %}
             <div class="barca-pitch-board">
+                <svg class="barca-pitch-lines" viewBox="0 0 800 520" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+                    <rect x="16" y="14" width="768" height="492" fill="none" stroke="rgba(255,255,255,0.65)" stroke-width="2"></rect>
+                    <line x1="16" y1="260" x2="784" y2="260" stroke="rgba(255,255,255,0.65)" stroke-width="2"></line>
+                    <circle cx="400" cy="260" r="64" fill="none" stroke="rgba(255,255,255,0.65)" stroke-width="2"></circle>
+                    <circle cx="400" cy="260" r="3" fill="rgba(255,255,255,0.75)"></circle>
+                    <rect x="230" y="14" width="340" height="84" fill="none" stroke="rgba(255,255,255,0.65)" stroke-width="2"></rect>
+                    <rect x="315" y="14" width="170" height="32" fill="none" stroke="rgba(255,255,255,0.6)" stroke-width="1.5"></rect>
+                    <rect x="230" y="422" width="340" height="84" fill="none" stroke="rgba(255,255,255,0.65)" stroke-width="2"></rect>
+                    <rect x="315" y="474" width="170" height="32" fill="none" stroke="rgba(255,255,255,0.6)" stroke-width="1.5"></rect>
+                </svg>
                 {% for row_key, row_label in [('fw', 'FW'), ('am', '2列目'), ('dm', '中盤'), ('df', 'DF'), ('gk', 'GK')] %}
                     {% set row_slots = depth|selectattr('row', 'equalto', row_key)|list %}
                     {% if row_slots %}
@@ -491,6 +541,7 @@
                                             {% set p = player_by_id.get(pid) %}
                                             {% if p %}
                                                 {% set inj = inj_map.get(p.injury_match_key) or inj_map.get(p.name_ja) %}
+                                                {% set min_pct = ((p.stats.all.minutes * 100.0) / ns_d.max_mins)|round(1) if p.stats and p.stats.all else 0 %}
                                                 <li class="barca-depth-player{% if inj %} is-flagged is-flag-{{ inj.type }}{% endif %}">
                                                     <span class="barca-depth-order">{{ loop.index }}</span>
                                                     <span class="barca-depth-player__main">
@@ -502,6 +553,9 @@
                                                         {% if inj %}
                                                             <span class="barca-badge barca-badge--{{ inj.type }} barca-badge--xs">{{ inj.label }}</span>
                                                         {% endif %}
+                                                        <span class="barca-depth-minbar" aria-hidden="true">
+                                                            <span class="barca-depth-minbar__fill" style="width: {{ min_pct }}%;"></span>
+                                                        </span>
                                                     </span>
                                                     <span class="barca-depth-mins">{{ p.stats.all.minutes }}'</span>
                                                 </li>
@@ -524,6 +578,7 @@
             </div>
 
             {% if sq.contracts %}
+                {% set contract_total = sq.first_team_count if sq.first_team_count else 25 %}
                 <div class="barca-stats-panel barca-contracts-panel">
                     <div class="barca-stats-panel__head">
                         <h3 class="barca-stats-panel__title">契約満了タイムライン（トップチーム {{ sq.first_team_count }}名）</h3>
@@ -531,6 +586,7 @@
                     </div>
                     <div class="barca-contract-timeline">
                         {% for yr in sq.contracts %}
+                            {% set yr_share = (yr.count * 100.0 / contract_total)|round(1) %}
                             <div class="barca-contract-col barca-contract-col--{{ yr.urgency }}">
                                 <div class="barca-contract-col__head">
                                     <strong class="barca-contract-col__year">{{ yr.year }}</strong>
@@ -540,6 +596,9 @@
                                     {% elif yr.urgency == 'warning' %}
                                         <span class="barca-contract-tag barca-contract-tag--warning">更新注目</span>
                                     {% endif %}
+                                </div>
+                                <div class="barca-contract-ratio" aria-label="{{ yr.year }}年満了 {{ yr.count }}名（{{ '%.0f'|format(yr_share) }}%）">
+                                    <span class="barca-contract-ratio__fill barca-contract-ratio__fill--{{ yr.urgency }}" style="width: {{ yr_share }}%;"></span>
                                 </div>
                                 <ul class="barca-contract-list">
                                     {% for cp in yr.players %}
@@ -575,15 +634,15 @@
                     {% for ab in (sq.age_buckets if sq.age_buckets else []) %}
                         {% if ab.count > ns_a.max_c %}{% set ns_a.max_c = ab.count %}{% endif %}
                     {% endfor %}
-                    <div class="barca-age-buckets">
+                    <div class="barca-age-col-chart" role="img" aria-label="年齢構成グラフ">
                         {% for ab in (sq.age_buckets if sq.age_buckets else []) %}
                             {% set ab_pct = (ab.count * 100.0 / ns_a.max_c)|round(1) %}
-                            <div class="barca-age-row">
-                                <span class="barca-age-row__label">{{ ab.label }}</span>
-                                <div class="barca-bar-track barca-bar-track--lg">
-                                    <div class="barca-bar-fill barca-bar-fill--blue" style="width: {{ ab_pct }}%;"></div>
+                            <div class="barca-age-col">
+                                <div class="barca-age-col__slot">
+                                    <span class="barca-age-col__count">{{ ab.count }}<small>名</small></span>
+                                    <div class="barca-age-col__bar barca-age-col__bar--idx{{ loop.index }}" style="height: {{ ab_pct }}%;"></div>
                                 </div>
-                                <strong class="barca-age-row__count">{{ ab.count }}名</strong>
+                                <span class="barca-age-col__label">{{ ab.label }}</span>
                             </div>
                         {% endfor %}
                     </div>
@@ -591,40 +650,31 @@
 
                 <div class="barca-stats-panel">
                     {% set lm = sq.la_masia if sq.la_masia else {} %}
+                    {% set lm_circ = 201.06 %}
+                    {% set lm_items = [
+                        ('人数比', lm.squad_pct or 0, (lm.squad_count|string) ~ ' / ' ~ (lm.squad_total|string) ~ '名', 'garnet'),
+                        ('出場時間', lm.minutes_share_pct or 0, (lm.minutes|string) ~ "' / " ~ (lm.total_minutes|string) ~ "'", 'blue'),
+                        ('得点シェア', lm.goals_share_pct or 0, (lm.goals|string) ~ ' / ' ~ (lm.total_goals|string) ~ 'G', 'gold')
+                    ] %}
                     <div class="barca-stats-panel__head">
                         <h3 class="barca-stats-panel__title">ラ・マシア／カンテラ出身比率</h3>
+                        <span class="barca-stats-panel__note">得点はOG除く</span>
                     </div>
-                    <div class="barca-lm-metrics">
-                        <div class="barca-lm-row">
-                            <div class="barca-venue-split__meta">
-                                <span class="barca-venue-split__label">人数比</span>
-                                <span class="barca-venue-split__nums">{{ lm.squad_count }} / {{ lm.squad_total }}名</span>
-                                <strong class="barca-venue-split__pct">{{ '%.1f'|format(lm.squad_pct or 0) }}%</strong>
+                    <div class="barca-donut-grid">
+                        {% for label, pct, detail, tone in lm_items %}
+                            {% set offset = (lm_circ * (1 - pct / 100.0))|round(2) %}
+                            <div class="barca-donut-card">
+                                <div class="barca-donut-wrap">
+                                    <svg viewBox="0 0 80 80" width="96" height="96" aria-hidden="true">
+                                        <circle class="barca-ring-track" cx="40" cy="40" r="32" fill="none" stroke-width="9"></circle>
+                                        <circle class="barca-ring-fill barca-ring-fill--{{ tone }}" cx="40" cy="40" r="32" fill="none" stroke-width="9" stroke-dasharray="{{ lm_circ }}" stroke-dashoffset="{{ offset }}" transform="rotate(-90 40 40)"></circle>
+                                    </svg>
+                                    <span class="barca-donut-pct">{{ '%.1f'|format(pct) }}<small>%</small></span>
+                                </div>
+                                <strong class="barca-donut-label">{{ label }}</strong>
+                                <span class="barca-donut-detail">{{ detail }}</span>
                             </div>
-                            <div class="barca-bar-track barca-bar-track--lg">
-                                <div class="barca-bar-fill barca-bar-fill--garnet" style="width: {{ lm.squad_pct or 0 }}%;"></div>
-                            </div>
-                        </div>
-                        <div class="barca-lm-row">
-                            <div class="barca-venue-split__meta">
-                                <span class="barca-venue-split__label">出場時間</span>
-                                <span class="barca-venue-split__nums">{{ lm.minutes }}' / {{ lm.total_minutes }}'</span>
-                                <strong class="barca-venue-split__pct">{{ '%.1f'|format(lm.minutes_share_pct or 0) }}%</strong>
-                            </div>
-                            <div class="barca-bar-track barca-bar-track--lg">
-                                <div class="barca-bar-fill barca-bar-fill--blue" style="width: {{ lm.minutes_share_pct or 0 }}%;"></div>
-                            </div>
-                        </div>
-                        <div class="barca-lm-row">
-                            <div class="barca-venue-split__meta">
-                                <span class="barca-venue-split__label">得点シェア</span>
-                                <span class="barca-venue-split__nums">{{ lm.goals }} / {{ lm.total_goals }}G（OG除く）</span>
-                                <strong class="barca-venue-split__pct">{{ '%.1f'|format(lm.goals_share_pct or 0) }}%</strong>
-                            </div>
-                            <div class="barca-bar-track barca-bar-track--lg">
-                                <div class="barca-bar-fill barca-bar-fill--gold" style="width: {{ lm.goals_share_pct or 0 }}%;"></div>
-                            </div>
-                        </div>
+                        {% endfor %}
                     </div>
 
                     {% if sp.stadium %}
@@ -648,7 +698,8 @@
         </div>
 
         <script type="application/json" id="barca-stats-data">{{ {'players': players, 'max_minutes_by_comp': st.max_minutes_by_comp if st.max_minutes_by_comp else {}}|tojson }}</script>
-        <script src="{{ SITEURL }}/{{ THEME_STATIC_DIR }}/js/stats.js" defer></script>
+        {% set stats_js_ver = ASSET_VERSIONS.get('js/stats.js') if ASSET_VERSIONS else '' %}
+        <script src="{{ SITEURL }}/{{ THEME_STATIC_DIR }}/js/stats.js{% if stats_js_ver %}?v={{ stats_js_ver }}{% endif %}" defer></script>
         {% endif %}
 
         {% include 'sharing.html' %}

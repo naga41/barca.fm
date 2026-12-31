@@ -3802,3 +3802,482 @@ article iframe {
     font-size: 12px;
   }
 }
+
+/* =========================================================
+   Graphical Infographics Upgrade (/stats/)
+   ========================================================= */
+
+/* KPI SVG Ring Gauges & Goal Balance Bar */
+.barca-stats-kpi--ring {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.barca-stats-kpi__body {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.barca-kpi-ring {
+  position: relative;
+  width: 54px;
+  height: 54px;
+  flex-shrink: 0;
+}
+
+.barca-kpi-ring svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.barca-ring-track {
+  stroke: #e6e3da;
+}
+
+.barca-ring-fill {
+  stroke-linecap: round;
+}
+
+.barca-ring-fill--blue { stroke: var(--barca-blue); }
+.barca-ring-fill--garnet { stroke: var(--barca-garnet); }
+.barca-ring-fill--gold { stroke: #d4a000; }
+.barca-ring-fill--ink { stroke: var(--barca-ink); }
+
+.barca-kpi-ring__text {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--barca-ink);
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.barca-kpi-ring__text small {
+  font-size: 9px;
+  font-weight: 700;
+}
+
+.barca-goal-balance {
+  display: flex;
+  width: 100%;
+  height: 7px;
+  margin: 4px 0 2px;
+  border-radius: 2px;
+  overflow: hidden;
+  background-color: #e6e3da;
+}
+
+.barca-goal-balance__for {
+  background-color: var(--barca-blue);
+  height: 100%;
+}
+
+.barca-goal-balance__against {
+  background-color: var(--barca-garnet);
+  height: 100%;
+}
+
+/* Goal Timing Vertical Column Chart */
+.barca-col-chart {
+  padding-top: 4px;
+}
+
+.barca-col-chart__plot {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 10px;
+}
+
+.barca-col-chart__ht {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  width: 2px;
+  height: 158px;
+  margin-bottom: 24px;
+  background: repeating-linear-gradient(
+    to bottom,
+    #cbd5e1 0,
+    #cbd5e1 4px,
+    transparent 4px,
+    transparent 8px
+  );
+  flex-shrink: 0;
+}
+
+.barca-col-chart__ht span {
+  position: absolute;
+  top: -12px;
+  padding: 0 4px;
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: var(--barca-ink-muted);
+  background-color: #ffffff;
+}
+
+.barca-col-group {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.barca-col-pair {
+  position: relative;
+  width: 100%;
+  height: 150px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 4px;
+  padding-top: 18px;
+  border-bottom: 2px solid var(--barca-ink);
+  background-image: linear-gradient(to top, rgba(226, 232, 240, 0.7) 1px, transparent 1px);
+  background-size: 100% 33.33%;
+}
+
+.barca-col-bar-slot {
+  flex: 0 1 18px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 2px;
+}
+
+.barca-col-bar {
+  width: 100%;
+  min-height: 2px;
+  border-radius: 2px 2px 0 0;
+}
+
+.barca-col-bar--for {
+  background: linear-gradient(180deg, #0b63ba 0%, var(--barca-blue) 100%);
+}
+
+.barca-col-bar--against {
+  background: linear-gradient(180deg, #c81e5d 0%, var(--barca-garnet) 100%);
+}
+
+.barca-col-val {
+  font-size: 10.5px;
+  font-weight: 800;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+
+.barca-col-val--for { color: var(--barca-blue); }
+.barca-col-val--against { color: var(--barca-garnet); }
+
+.barca-col-label {
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--barca-ink-muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* Pitch Lines & Minutes Bars in 4-2-3-1 Depth Chart */
+.barca-pitch-board {
+  position: relative;
+  overflow: hidden;
+  background: repeating-linear-gradient(
+    to bottom,
+    #dbeadd 0px,
+    #dbeadd 52px,
+    #d0e3d3 52px,
+    #d0e3d3 104px
+  );
+  border: 1px solid #b8cfb9;
+  border-top: 3px solid var(--barca-blue);
+}
+
+.barca-pitch-lines {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.barca-pitch-row {
+  position: relative;
+  z-index: 1;
+}
+
+.barca-depth-card {
+  background-color: rgba(255, 255, 255, 0.96);
+  box-shadow: 0 2px 6px rgba(24, 34, 50, 0.08);
+}
+
+.barca-depth-minbar {
+  display: block;
+  width: 100%;
+  height: 3px;
+  margin-top: 2px;
+  background-color: #e6e3da;
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.barca-depth-minbar__fill {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, var(--barca-blue) 0%, #3b82f6 100%);
+  border-radius: 2px;
+}
+
+.barca-depth-player.is-flagged .barca-depth-minbar__fill {
+  background: var(--barca-garnet);
+}
+
+/* Contract Timeline Ratio Mini-Bar */
+.barca-contract-ratio {
+  width: 100%;
+  height: 5px;
+  margin: -2px 0 10px;
+  background-color: rgba(24, 34, 50, 0.09);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.barca-contract-ratio__fill {
+  display: block;
+  height: 100%;
+  border-radius: 2px;
+}
+
+.barca-contract-ratio__fill--critical { background-color: var(--barca-garnet); }
+.barca-contract-ratio__fill--warning { background-color: #d4a000; }
+.barca-contract-ratio__fill--normal { background-color: var(--barca-blue); }
+
+/* Age Distribution Vertical Column Chart */
+.barca-age-col-chart {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  align-items: end;
+  padding-top: 10px;
+}
+
+.barca-age-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.barca-age-col__slot {
+  width: 100%;
+  height: 132px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px;
+  border-bottom: 2px solid var(--barca-ink);
+  background-image: linear-gradient(to top, rgba(226, 232, 240, 0.65) 1px, transparent 1px);
+  background-size: 100% 33.33%;
+}
+
+.barca-age-col__count {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--barca-ink);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+}
+
+.barca-age-col__count small {
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--barca-ink-muted);
+}
+
+.barca-age-col__bar {
+  width: 68%;
+  max-width: 44px;
+  min-height: 6px;
+  border-radius: 2px 2px 0 0;
+}
+
+.barca-age-col__bar--idx1 { background-color: #2563eb; }
+.barca-age-col__bar--idx2 { background-color: var(--barca-blue); }
+.barca-age-col__bar--idx3 { background-color: var(--barca-garnet); }
+.barca-age-col__bar--idx4 { background-color: #475569; }
+
+.barca-age-col__label {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--barca-ink);
+  white-space: nowrap;
+}
+
+/* La Masia 3-Up SVG Donut Charts */
+.barca-donut-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin: 6px 0 4px;
+}
+
+.barca-donut-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 10px 6px;
+  background-color: var(--barca-paper);
+  border: 1px solid var(--barca-rule);
+  border-radius: 2px;
+}
+
+.barca-donut-wrap {
+  position: relative;
+  width: 88px;
+  height: 88px;
+  margin-bottom: 6px;
+}
+
+.barca-donut-wrap svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.barca-donut-pct {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--barca-ink);
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.barca-donut-pct small {
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.barca-donut-label {
+  font-size: 12.5px;
+  font-weight: 800;
+  color: var(--barca-ink);
+  line-height: 1.3;
+}
+
+.barca-donut-detail {
+  margin-top: 2px;
+  font-size: 10.5px;
+  color: var(--barca-ink-muted);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.3;
+}
+
+@media only screen and (max-width: 767px) {
+  .barca-stats-kpi--ring {
+    flex-direction: column-reverse;
+    align-items: flex-start;
+    gap: 6px;
+  }
+
+  .barca-kpi-ring {
+    width: 44px;
+    height: 44px;
+  }
+
+  .barca-kpi-ring__text {
+    font-size: 11px;
+  }
+
+  .barca-col-chart__plot {
+    gap: 4px;
+  }
+
+  .barca-col-pair {
+    height: 132px;
+    gap: 2px;
+  }
+
+  .barca-col-chart__ht {
+    height: 138px;
+    margin-bottom: 22px;
+  }
+
+  .barca-col-bar-slot {
+    flex: 0 1 13px;
+  }
+
+  .barca-col-val {
+    font-size: 9.5px;
+  }
+
+  .barca-col-label {
+    font-size: 9.5px;
+  }
+
+  .barca-pitch-lines {
+    opacity: 0.45;
+  }
+
+  .barca-age-col-chart {
+    gap: 6px;
+  }
+
+  .barca-age-col__slot {
+    height: 116px;
+  }
+
+  .barca-age-col__label {
+    font-size: 10.5px;
+  }
+
+  .barca-donut-grid {
+    gap: 6px;
+  }
+
+  .barca-donut-card {
+    padding: 8px 4px;
+  }
+
+  .barca-donut-wrap {
+    width: 72px;
+    height: 72px;
+  }
+
+  .barca-donut-pct {
+    font-size: 13.5px;
+  }
+
+  .barca-donut-label {
+    font-size: 11px;
+  }
+
+  .barca-donut-detail {
+    font-size: 9.5px;
+  }
+}
+

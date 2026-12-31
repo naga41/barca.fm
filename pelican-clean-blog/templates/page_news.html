@@ -157,5 +157,6 @@
         {% include "partials/latest_podcast_banner.html" %}
     </div>
 
-    <script src="{{ SITEURL }}/{{ THEME_STATIC_DIR }}/js/news.js" defer></script>
+    {% set news_js_ver = ASSET_VERSIONS.get('js/news.js') if ASSET_VERSIONS else '' %}
+    <script src="{{ SITEURL }}/{{ THEME_STATIC_DIR }}/js/news.js{% if news_js_ver %}?v={{ news_js_ver }}{% endif %}" defer></script>
 {% endblock content %}

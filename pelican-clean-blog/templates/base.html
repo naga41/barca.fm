@@ -63,7 +63,8 @@
 
         {% if CSS_OVERRIDE %}
             <!-- CSS specified by the user -->
-            <link href="{{ SITEURL }}/{{ CSS_OVERRIDE }}" rel="stylesheet">
+            {% set css_ver = ASSET_VERSIONS.get('css/custom.css') if ASSET_VERSIONS else '' %}
+            <link href="{{ SITEURL }}/{{ CSS_OVERRIDE }}{% if css_ver %}?v={{ css_ver }}{% endif %}" rel="stylesheet">
         {% endif %}
 
         <!-- Custom Fonts -->
@@ -240,7 +241,8 @@
 
     {% if not DISABLE_CUSTOM_THEME_JAVASCRIPT %}
         <!-- Custom Theme JavaScript (vanilla JS) -->
-        <script src="{{ SITEURL }}/{{ THEME_STATIC_DIR }}/js/clean-blog.min.js" defer></script>
+        {% set cb_js_ver = ASSET_VERSIONS.get('js/clean-blog.min.js') if ASSET_VERSIONS else '' %}
+        <script src="{{ SITEURL }}/{{ THEME_STATIC_DIR }}/js/clean-blog.min.js{% if cb_js_ver %}?v={{ cb_js_ver }}{% endif %}" defer></script>
     {% endif %}
 
     {% include 'analytics.html' %}
