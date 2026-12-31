@@ -25,6 +25,8 @@ DATA_DIR = REPO_ROOT / "content" / "data"
 SQUAD_PROFILE_PATH = DATA_DIR / "squad_profile.json"
 MATCH_CACHE_PATH = DATA_DIR / "stats_matches_cache.json"
 OUTPUT_PATH = DATA_DIR / "stats.json"
+STATS_ARCHIVE_DIR = DATA_DIR / "stats"
+STATS_INDEX_PATH = STATS_ARCHIVE_DIR / "index.json"
 
 BARCA_TEAM_ID = "83"
 ESPN_BASE = "https://site.api.espn.com/apis"
@@ -182,7 +184,57 @@ TEAM_NAME_JA: dict[str, str] = {
     "Hoffenheim": "ホッフェンハイム",
     "LASK": "LASK",
     "AEK Athens": "AEKアテネ",
+    "Barbastro": "バルバストロ",
+    "UD Barbastro": "バルバストロ",
+    "Guadalajara": "グアダラハラ",
+    "CD Guadalajara": "グアダラハラ",
+    "Albacete": "アルバセテ",
+    "Burgos": "ブルゴス",
+    "Celta Fortuna": "セルタ・フォルトゥナ",
+    "Elche CF": "エルチェ",
+    "RCD Espanyol": "エスパニョール",
+    "FC Andorra": "アンドラ",
+    "Córdoba": "コルドバ",
+    "Tenerife": "テネリフェ",
+    "Málaga CF": "マラガ",
+    "Real Sporting": "スポルティング・ヒホン",
 }
+
+HISTORICAL_PLAYERS: dict[str, dict[str, Any]] = {
+    "125824": {"name_ja": "ロベルト・レヴァンドフスキ", "la_masia": False, "la_masia_label": ""},
+    "265869": {"name_ja": "フェラン・トーレス", "la_masia": False, "la_masia_label": ""},
+    "165562": {"name_ja": "イニゴ・マルティネス", "la_masia": False, "la_masia_label": ""},
+    "270821": {"name_ja": "ロナルド・アラウホ", "la_masia": False, "la_masia_label": ""},
+    "140740": {"name_ja": "マルク＝アンドレ・テア・シュテーゲン", "la_masia": False, "la_masia_label": ""},
+    "282680": {"name_ja": "イニャキ・ペーニャ", "la_masia": True, "la_masia_label": "ラ・マシア"},
+    "345489": {"name_ja": "マルク・カサド", "la_masia": True, "la_masia_label": "ラ・マシア"},
+    "230945": {"name_ja": "マーカス・ラッシュフォード", "la_masia": False, "la_masia_label": ""},
+    "292957": {"name_ja": "アンス・ファティ", "la_masia": True, "la_masia_label": "ラ・マシア"},
+    "363039": {"name_ja": "エクトル・フォルト", "la_masia": True, "la_masia_label": "ラ・マシア"},
+    "206110": {"name_ja": "パブロ・トーレ", "la_masia": False, "la_masia_label": ""},
+    "303808": {"name_ja": "パウ・ビクトル", "la_masia": False, "la_masia_label": ""},
+    "388284": {"name_ja": "セルジ・ドミンゲス", "la_masia": True, "la_masia_label": "ラ・マシア"},
+    "388285": {"name_ja": "トニ・フェルナンデス", "la_masia": True, "la_masia_label": "ラ・マシア"},
+    "388286": {"name_ja": "ギジェ・フェルナンデス", "la_masia": True, "la_masia_label": "ラ・マシア"},
+    "363041": {"name_ja": "ダニ・ロドリゲス", "la_masia": True, "la_masia_label": "ラ・マシア"},
+    "376421": {"name_ja": "アンドレス・クエンカ", "la_masia": True, "la_masia_label": "ラ・マシア"},
+    "403588": {"name_ja": "ホフレ・トレンツ", "la_masia": True, "la_masia_label": "ラ・マシア"},
+    "403590": {"name_ja": "トミー・マルケス", "la_masia": True, "la_masia_label": "ラ・マシア"},
+    "300377": {"name_ja": "アルバロ・コルテス", "la_masia": True, "la_masia_label": "ラ・マシア"},
+    "388287": {"name_ja": "アレクシス・オルメド", "la_masia": True, "la_masia_label": "ラ・マシア"},
+    "368359": {"name_ja": "ディエゴ・コチェン", "la_masia": True, "la_masia_label": "ラ・マシア"},
+    "358303": {"name_ja": "アンデル・アストララガ", "la_masia": True, "la_masia_label": "ラ・マシア"},
+    "377529": {"name_ja": "アロン・ヤアコビシュヴィリ", "la_masia": True, "la_masia_label": "ラ・マシア"},
+    "372032": {"name_ja": "ノア・ダルビッシュ", "la_masia": False, "la_masia_label": ""},
+    "371565": {"name_ja": "フアン・エルナンデス", "la_masia": True, "la_masia_label": "ラ・マシア"},
+    "403309": {"name_ja": "ランドリー・ファレ", "la_masia": True, "la_masia_label": "ラ・マシア"},
+    "403578": {"name_ja": "ドロ・フェルナンデス", "la_masia": True, "la_masia_label": "ラ・マシア"},
+}
+
+
+def season_label_from_year(year: int) -> str:
+    return f"{year}-{str(year + 1)[-2:]}"
+
 
 CLOCK_RE = re.compile(r"(\d+)(?:\s*\+\s*(\d+))?'?")
 
@@ -680,9 +732,15 @@ def build_stats(
     ucl_standings: dict[str, Any],
     roster_raw: dict[str, Any],
     matches: list[dict[str, Any]],
+    season_year: int | None = None,
+    is_completed: bool = False,
+    frozen: bool = False,
+    ref_date: date | None = None,
 ) -> dict[str, Any]:
     now_jst = datetime.now(JST)
-    today_jst = now_jst.date()
+    effective_year = season_year if season_year is not None else int(str(squad_profile.get("season", "2026-27"))[:4])
+    season_str = season_label_from_year(effective_year)
+    today_jst = ref_date if ref_date is not None else (date(effective_year + 1, 5, 31) if is_completed else now_jst.date())
 
     matches_sorted = sorted(matches, key=lambda m: (m["date"], m.get("datetime", ""), m["event_id"]))
 
@@ -785,9 +843,15 @@ def build_stats(
             entry["points"] = ucl_standings.get("barca_points")
             entry["rank"] = ucl_standings.get("barca_rank")
         elif ck == "copa":
-            entry["stage"] = "ベスト16進出" if p >= 1 else "開幕前"
+            if is_completed:
+                entry["stage"] = ""
+            else:
+                entry["stage"] = "ベスト16進出" if p >= 1 else "開幕前"
         elif ck == "supercopa":
-            entry["stage"] = "準決勝予定" if p == 0 else ""
+            if is_completed:
+                entry["stage"] = ""
+            else:
+                entry["stage"] = "準決勝予定" if p == 0 else ""
         by_comp[ck] = entry
 
     # Recent 15 matches (chronological oldest -> newest so latest is on the right)
@@ -885,13 +949,16 @@ def build_stats(
         if not pos_group:
             abbr = str((espn_ath.get("position") or {}).get("abbreviation") or "")
             pos_group = pos_group_map.get(abbr, "MF")
+        hist = HISTORICAL_PLAYERS.get(pid) or {}
         name_en = (
             (profile or {}).get("name_en")
             or espn_ath.get("displayName")
             or seen_match_names.get(pid)
             or pid
         )
-        name_ja = (profile or {}).get("name_ja") or name_en
+        name_ja = (profile or {}).get("name_ja") or hist.get("name_ja") or name_en
+        la_masia = bool((profile or {}).get("la_masia")) if profile else bool(hist.get("la_masia", False))
+        la_masia_label = (profile or {}).get("la_masia_label") if profile else (hist.get("la_masia_label") or "")
         p_stats = agg_stats.get(pid) or {k: finalize_stat_block(empty_stat_block()) for k in ["all"] + COMP_ORDER}
         return {
             "espn_id": pid,
@@ -903,68 +970,80 @@ def build_stats(
             "age": age,
             "dob": dob,
             "nationality_ja": (profile or {}).get("nationality_ja") or str(espn_ath.get("citizenship") or ""),
-            "la_masia": bool((profile or {}).get("la_masia", False)),
-            "la_masia_label": (profile or {}).get("la_masia_label") or "",
-            "contract_until": (profile or {}).get("contract_until"),
-            "captain_rank": (profile or {}).get("captain_rank"),
+            "la_masia": la_masia,
+            "la_masia_label": la_masia_label,
+            "contract_until": None if is_completed else (profile or {}).get("contract_until"),
+            "captain_rank": None if is_completed else (profile or {}).get("captain_rank"),
             "is_reserve": is_reserve,
             "injury_match_key": (profile or {}).get("injury_match_key") or name_ja,
             "stats": p_stats,
         }
 
-    for p in squad_profile.get("players") or []:
-        pid = str(p["espn_id"])
-        players_out.append(build_player_record(pid, p, is_reserve=False))
-        included_ids.add(pid)
+    is_current_profile_season = (not is_completed) and (season_str == squad_profile.get("season"))
+    if is_current_profile_season:
+        for p in squad_profile.get("players") or []:
+            pid = str(p["espn_id"])
+            players_out.append(build_player_record(pid, p, is_reserve=False))
+            included_ids.add(pid)
 
-    for pid in sorted(agg_stats.keys()):
-        if pid in included_ids:
-            continue
-        if agg_stats[pid]["all"]["apps"] <= 0:
-            continue
-        prof = reserve_profiles.get(pid)
-        players_out.append(build_player_record(pid, prof, is_reserve=True))
-        included_ids.add(pid)
+        for pid in sorted(agg_stats.keys()):
+            if pid in included_ids:
+                continue
+            if agg_stats[pid]["all"]["apps"] <= 0:
+                continue
+            prof = reserve_profiles.get(pid)
+            players_out.append(build_player_record(pid, prof, is_reserve=True))
+            included_ids.add(pid)
+    else:
+        for pid in sorted(agg_stats.keys()):
+            if agg_stats[pid]["all"]["apps"] <= 0:
+                continue
+            prof = first_team_profiles.get(pid) or reserve_profiles.get(pid)
+            # In historical seasons, treat players with >=5 apps or known first-team/historical profiles as non-reserve
+            is_res = (prof is None and pid not in HISTORICAL_PLAYERS and agg_stats[pid]["all"]["apps"] < 5)
+            players_out.append(build_player_record(pid, prof, is_reserve=is_res))
+            included_ids.add(pid)
 
-    # Discipline watch (yellow card suspension risk)
+    # Discipline watch (yellow card suspension risk; empty for completed seasons)
     laliga_risk = []
     ucl_risk = []
-    for p in players_out:
-        ll_yc = p["stats"]["laliga"]["yellow_cards"]
-        if ll_yc > 0:
-            mod = ll_yc % 5
-            if mod in (3, 4):
-                laliga_risk.append(
+    if not is_completed:
+        for p in players_out:
+            ll_yc = p["stats"]["laliga"]["yellow_cards"]
+            if ll_yc > 0:
+                mod = ll_yc % 5
+                if mod in (3, 4):
+                    laliga_risk.append(
+                        {
+                            "espn_id": p["espn_id"],
+                            "name_ja": p["name_ja"],
+                            "number": p["number"],
+                            "position_group": p["position_group"],
+                            "yellow_cards": ll_yc,
+                            "cycle_count": mod,
+                            "level": "danger" if mod == 4 else "watch",
+                            "label": "あと1枚で出場停止" if mod == 4 else "あと2枚で出場停止",
+                        }
+                    )
+            ucl_yc = p["stats"]["ucl"]["yellow_cards"]
+            if ucl_yc == 2:
+                ucl_risk.append(
                     {
                         "espn_id": p["espn_id"],
                         "name_ja": p["name_ja"],
                         "number": p["number"],
                         "position_group": p["position_group"],
-                        "yellow_cards": ll_yc,
-                        "cycle_count": mod,
-                        "level": "danger" if mod == 4 else "watch",
-                        "label": "あと1枚で出場停止" if mod == 4 else "あと2枚で出場停止",
+                        "yellow_cards": ucl_yc,
+                        "cycle_count": ucl_yc,
+                        "level": "danger",
+                        "label": "あと1枚で出場停止",
                     }
                 )
-        ucl_yc = p["stats"]["ucl"]["yellow_cards"]
-        if ucl_yc == 2:
-            ucl_risk.append(
-                {
-                    "espn_id": p["espn_id"],
-                    "name_ja": p["name_ja"],
-                    "number": p["number"],
-                    "position_group": p["position_group"],
-                    "yellow_cards": ucl_yc,
-                    "cycle_count": ucl_yc,
-                    "level": "danger",
-                    "label": "あと1枚で出場停止",
-                }
-            )
 
-    laliga_risk.sort(key=lambda r: (-r["cycle_count"], -r["yellow_cards"], r["number"] or 99))
-    ucl_risk.sort(key=lambda r: (-r["yellow_cards"], r["number"] or 99))
+        laliga_risk.sort(key=lambda r: (-r["cycle_count"], -r["yellow_cards"], r["number"] or 99))
+        ucl_risk.sort(key=lambda r: (-r["yellow_cards"], r["number"] or 99))
 
-    # Squad analytics (first team 25 players for squad count/age/contracts; all official apps for shares)
+    # Squad analytics (first team for squad count/age/contracts; all official apps for shares)
     first_team_out = [p for p in players_out if not p["is_reserve"]]
     ages = [p["age"] for p in first_team_out if p["age"] is not None]
     avg_age = round(sum(ages) / len(ages), 1) if ages else 0.0
@@ -1014,44 +1093,49 @@ def build_stats(
         "goals_share_pct": round(lm_goals * 100.0 / total_player_goals, 1) if total_player_goals else 0.0,
     }
 
-    # Contract expiry timeline (first-team 25)
-    contracts_map: dict[int, list[dict[str, Any]]] = {}
-    for p in first_team_out:
-        yr = p.get("contract_until")
-        if not yr:
-            continue
-        contracts_map.setdefault(int(yr), []).append(
-            {
-                "espn_id": p["espn_id"],
-                "name_ja": p["name_ja"],
-                "number": p["number"],
-                "position_group": p["position_group"],
-                "age": p["age"],
-                "la_masia": p["la_masia"],
-            }
-        )
+    # Contract expiry timeline (current season only)
     contracts_out = []
-    for yr in sorted(contracts_map.keys()):
-        members = sorted(contracts_map[yr], key=lambda x: x["number"] or 99)
-        if yr <= 2027:
-            urgency = "critical"
-        elif yr == 2028:
-            urgency = "warning"
-        else:
-            urgency = "normal"
-        contracts_out.append(
-            {
-                "year": yr,
-                "urgency": urgency,
-                "count": len(members),
-                "players": members,
-            }
-        )
+    if is_current_profile_season:
+        contracts_map: dict[int, list[dict[str, Any]]] = {}
+        for p in first_team_out:
+            yr = p.get("contract_until")
+            if not yr:
+                continue
+            contracts_map.setdefault(int(yr), []).append(
+                {
+                    "espn_id": p["espn_id"],
+                    "name_ja": p["name_ja"],
+                    "number": p["number"],
+                    "position_group": p["position_group"],
+                    "age": p["age"],
+                    "la_masia": p["la_masia"],
+                }
+            )
+        for yr in sorted(contracts_map.keys()):
+            members = sorted(contracts_map[yr], key=lambda x: x["number"] or 99)
+            if yr <= effective_year + 1:
+                urgency = "critical"
+            elif yr == effective_year + 2:
+                urgency = "warning"
+            else:
+                urgency = "normal"
+            contracts_out.append(
+                {
+                    "year": yr,
+                    "urgency": urgency,
+                    "count": len(members),
+                    "players": members,
+                }
+            )
 
     return {
         "updated_at": now_jst.isoformat(timespec="seconds"),
         "updated_at_label": now_jst.strftime("%Y-%m-%d %H:%M JST"),
-        "season": squad_profile.get("season", "2026-27"),
+        "season": season_str,
+        "season_year": effective_year,
+        "status": "completed" if is_completed else "in_progress",
+        "frozen": bool(frozen),
+        "manager": squad_profile.get("manager", "ハンジ・フリック"),
         "source": "ESPN Public Soccer API",
         "max_minutes_by_comp": max_minutes_by_comp,
         "overview": {
@@ -1114,39 +1198,118 @@ def save_json_file(path: Path, data: dict[str, Any]) -> None:
     tmp_path.replace(path)
 
 
-def main() -> int:
-    parser = argparse.ArgumentParser(description="Fetch FC Barcelona stats from ESPN API.")
-    parser.add_argument(
-        "--refresh-cache",
-        action="store_true",
-        help="Re-fetch summaries for all completed official matches.",
-    )
-    args = parser.parse_args()
+def payload_without_timestamps(data: dict[str, Any]) -> dict[str, Any]:
+    return {k: v for k, v in data.items() if k not in ("updated_at", "updated_at_label")}
 
-    if not SQUAD_PROFILE_PATH.exists():
-        print(f"[error] Missing {SQUAD_PROFILE_PATH}", file=sys.stderr)
-        return 1
 
-    squad_profile = load_json_file(SQUAD_PROFILE_PATH)
-    match_cache = {} if args.refresh_cache else load_json_file(MATCH_CACHE_PATH)
+def summarize_season_for_index(data: dict[str, Any]) -> dict[str, Any]:
+    ov = (data.get("overview") or {}).get("all") or {}
+    ll = (data.get("standings") or {}).get("laliga") or {}
+    ucl = (data.get("standings") or {}).get("ucl") or {}
+    sq = data.get("squad_analytics") or {}
+    lm = sq.get("la_masia") or {}
+    players = data.get("players") or []
 
-    try:
-        print("Fetching La Liga standings...")
-        laliga_raw = fetch_json(ENDPOINTS["laliga_standings"])
-        laliga_standings = parse_standings(laliga_raw, "laliga")
+    top_scorer = None
+    if players:
+        ts = max(players, key=lambda p: (((p.get("stats") or {}).get("all") or {}).get("goals", 0), ((p.get("stats") or {}).get("all") or {}).get("assists", 0)))
+        ts_all = (ts.get("stats") or {}).get("all") or {}
+        if ts_all.get("goals", 0) > 0:
+            top_scorer = {"name_ja": ts.get("name_ja", ""), "goals": ts_all.get("goals", 0), "assists": ts_all.get("assists", 0)}
 
-        print("Fetching UEFA Champions League standings...")
-        ucl_raw = fetch_json(ENDPOINTS["ucl_standings"])
-        ucl_standings = parse_standings(ucl_raw, "ucl")
+    top_assister = None
+    if players:
+        ta = max(players, key=lambda p: (((p.get("stats") or {}).get("all") or {}).get("assists", 0), ((p.get("stats") or {}).get("all") or {}).get("goals", 0)))
+        ta_all = (ta.get("stats") or {}).get("all") or {}
+        if ta_all.get("assists", 0) > 0:
+            top_assister = {"name_ja": ta.get("name_ja", ""), "assists": ta_all.get("assists", 0)}
 
-        print("Fetching FC Barcelona schedule...")
-        schedule_raw = fetch_json(ENDPOINTS["schedule"])
+    return {
+        "season": data.get("season", ""),
+        "season_year": data.get("season_year"),
+        "status": data.get("status", "in_progress"),
+        "frozen": bool(data.get("frozen", False)),
+        "manager": data.get("manager", "ハンジ・フリック"),
+        "played": ov.get("played", 0),
+        "wins": ov.get("wins", 0),
+        "draws": ov.get("draws", 0),
+        "losses": ov.get("losses", 0),
+        "win_rate": ov.get("win_rate", 0.0),
+        "goals_for": ov.get("goals_for", 0),
+        "goals_against": ov.get("goals_against", 0),
+        "goal_diff": ov.get("goal_diff", 0),
+        "goals_per_game": ov.get("goals_per_game", 0.0),
+        "conceded_per_game": ov.get("conceded_per_game", 0.0),
+        "clean_sheets": ov.get("clean_sheets", 0),
+        "clean_sheet_rate": ov.get("clean_sheet_rate", 0.0),
+        "laliga_rank": ll.get("barca_rank"),
+        "laliga_points": ll.get("barca_points"),
+        "laliga_played": next((r.get("played") for r in (ll.get("rows") or []) if r.get("is_barca")), None),
+        "ucl_rank": ucl.get("barca_rank"),
+        "ucl_points": ucl.get("barca_points"),
+        "top_scorer": top_scorer,
+        "top_assister": top_assister,
+        "la_masia_minutes_pct": lm.get("minutes_share_pct", 0.0),
+        "la_masia_goals_pct": lm.get("goals_share_pct", 0.0),
+        "avg_age": sq.get("avg_age", 0.0),
+        "weighted_avg_age": sq.get("weighted_avg_age", 0.0),
+    }
 
-        print("Fetching FC Barcelona roster...")
-        roster_raw = fetch_json(ENDPOINTS["roster"])
-    except Exception as err:
-        print(f"[error] Failed to fetch required ESPN endpoints: {err}", file=sys.stderr)
-        return 1
+
+def build_and_save_index(current_season: str) -> None:
+    STATS_ARCHIVE_DIR.mkdir(parents=True, exist_ok=True)
+    seasons_list: list[dict[str, Any]] = []
+    for p in sorted(STATS_ARCHIVE_DIR.glob("*.json")):
+        if p.name == "index.json":
+            continue
+        if not re.match(r"^\d{4}-\d{2}\.json$", p.name):
+            continue
+        sdata = load_json_file(p)
+        if not sdata or not sdata.get("season"):
+            continue
+        seasons_list.append(summarize_season_for_index(sdata))
+
+    seasons_list.sort(key=lambda s: int(s.get("season_year") or 0), reverse=True)
+    now_jst = datetime.now(JST)
+    index_payload = {
+        "updated_at": now_jst.isoformat(timespec="seconds"),
+        "updated_at_label": now_jst.strftime("%Y-%m-%d %H:%M JST"),
+        "current_season": current_season,
+        "seasons": seasons_list,
+    }
+    existing = load_json_file(STATS_INDEX_PATH)
+    if existing and payload_without_timestamps(existing) == payload_without_timestamps(index_payload):
+        print("No stats index changes detected; keeping index.json untouched.")
+        return
+    save_json_file(STATS_INDEX_PATH, index_payload)
+    print(f"Wrote {STATS_INDEX_PATH} ({len(seasons_list)} seasons: {[s['season'] for s in seasons_list]})")
+
+
+def fetch_season_data(
+    squad_profile: dict[str, Any],
+    season_year: int | None,
+    is_completed: bool,
+    frozen: bool,
+    use_cache: bool,
+    refresh_cache: bool,
+) -> tuple[dict[str, Any], dict[str, Any], int]:
+    """Fetch standings, schedule, roster, and match summaries for one season."""
+    qs = f"?season={season_year}" if season_year is not None else ""
+    print(f"Fetching La Liga standings{qs}...")
+    laliga_raw = fetch_json(ENDPOINTS["laliga_standings"] + qs)
+    laliga_standings = parse_standings(laliga_raw, "laliga")
+
+    detected_year = season_year if season_year is not None else int((laliga_raw.get("season") or {}).get("year") or 2026)
+
+    print(f"Fetching UEFA Champions League standings{qs}...")
+    ucl_raw = fetch_json(ENDPOINTS["ucl_standings"] + qs)
+    ucl_standings = parse_standings(ucl_raw, "ucl")
+
+    print(f"Fetching FC Barcelona schedule{qs}...")
+    schedule_raw = fetch_json(ENDPOINTS["schedule"] + qs)
+
+    print(f"Fetching FC Barcelona roster{qs}...")
+    roster_raw = fetch_json(ENDPOINTS["roster"] + qs)
 
     events = schedule_raw.get("events") or []
     official_completed: list[dict[str, Any]] = []
@@ -1159,7 +1322,11 @@ def main() -> int:
         if completed:
             official_completed.append(ev)
 
-    print(f"Found {len(official_completed)} completed official matches.")
+    print(f"Season {season_label_from_year(detected_year)}: found {len(official_completed)} completed official matches.")
+
+    match_cache: dict[str, Any] = {}
+    if use_cache and not refresh_cache:
+        match_cache = load_json_file(MATCH_CACHE_PATH)
 
     parsed_matches: list[dict[str, Any]] = []
     new_cached = 0
@@ -1167,7 +1334,7 @@ def main() -> int:
         eid = str(ev.get("id") or "")
         if not eid:
             continue
-        if eid in match_cache and not args.refresh_cache:
+        if eid in match_cache and not refresh_cache:
             parsed_matches.append(match_cache[eid])
             continue
         league_slug = str((ev.get("league") or {}).get("slug") or "")
@@ -1179,18 +1346,16 @@ def main() -> int:
             match_cache[eid] = parsed
             parsed_matches.append(parsed)
             new_cached += 1
-            time.sleep(0.12)
+            time.sleep(0.10)
         except Exception as err:
             if eid in match_cache:
                 print(f"[warn] Using cached match {eid} after error: {err}", file=sys.stderr)
                 parsed_matches.append(match_cache[eid])
             else:
-                print(f"[error] Failed to fetch new match {eid}: {err}", file=sys.stderr)
-                return 1
+                raise RuntimeError(f"Failed to fetch new match {eid}: {err}") from err
 
     if not parsed_matches:
-        print("[error] No completed official matches parsed; refusing to overwrite stats.json", file=sys.stderr)
-        return 1
+        raise RuntimeError(f"No completed official matches parsed for {season_label_from_year(detected_year)}")
 
     stats_output = build_stats(
         squad_profile=squad_profile,
@@ -1198,13 +1363,152 @@ def main() -> int:
         ucl_standings=ucl_standings,
         roster_raw=roster_raw,
         matches=parsed_matches,
+        season_year=detected_year,
+        is_completed=is_completed,
+        frozen=frozen,
     )
+    return stats_output, match_cache, new_cached
 
-    if new_cached > 0 or args.refresh_cache or not MATCH_CACHE_PATH.exists():
-        # Sort cache keys chronologically for clean git diffs
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description="Fetch FC Barcelona stats from ESPN API.")
+    parser.add_argument(
+        "--refresh-cache",
+        action="store_true",
+        help="Re-fetch summaries for all completed official matches.",
+    )
+    parser.add_argument(
+        "--backfill",
+        type=int,
+        nargs="+",
+        metavar="YEAR",
+        help="Backfill historical season start years (e.g. --backfill 2024 2025) as frozen archive files.",
+    )
+    parser.add_argument(
+        "--season",
+        type=int,
+        metavar="YEAR",
+        help="Fetch a single specific season start year (e.g. --season 2024).",
+    )
+    parser.add_argument(
+        "--force-frozen",
+        action="store_true",
+        help="Allow overwriting a season archive file already marked frozen=true.",
+    )
+    args = parser.parse_args()
+
+    if not SQUAD_PROFILE_PATH.exists():
+        print(f"[error] Missing {SQUAD_PROFILE_PATH}", file=sys.stderr)
+        return 1
+
+    squad_profile = load_json_file(SQUAD_PROFILE_PATH)
+    STATS_ARCHIVE_DIR.mkdir(parents=True, exist_ok=True)
+
+    # Determine explicit backfill/single-season mode
+    target_years: list[int] = []
+    if args.backfill:
+        target_years.extend(args.backfill)
+    if args.season is not None:
+        if args.season not in target_years:
+            target_years.append(args.season)
+
+    if target_years:
+        # Detect real current season year first so we know which are historical/completed
+        try:
+            ll_cur = fetch_json(ENDPOINTS["laliga_standings"])
+            live_year = int((ll_cur.get("season") or {}).get("year") or 2026)
+        except Exception:
+            live_year = int(str(squad_profile.get("season", "2026-27"))[:4])
+
+        for yr in sorted(set(target_years)):
+            s_label = season_label_from_year(yr)
+            archive_path = STATS_ARCHIVE_DIR / f"{s_label}.json"
+            if archive_path.exists() and not args.force_frozen:
+                ex = load_json_file(archive_path)
+                if ex.get("frozen"):
+                    print(f"[skip] {archive_path} is already frozen (use --force-frozen to rebuild).")
+                    continue
+            is_hist = yr < live_year
+            try:
+                sdata, _cache, _new = fetch_season_data(
+                    squad_profile=squad_profile,
+                    season_year=yr,
+                    is_completed=is_hist,
+                    frozen=is_hist,
+                    use_cache=(not is_hist),
+                    refresh_cache=args.refresh_cache,
+                )
+            except Exception as err:
+                print(f"[error] Failed season {s_label}: {err}", file=sys.stderr)
+                return 1
+            save_json_file(archive_path, sdata)
+            ov = sdata["overview"]["all"]
+            print(
+                f"Wrote archive {archive_path}: {ov['played']} matches ({ov['wins']}W-{ov['draws']}D-{ov['losses']}L, "
+                f"{ov['goals_for']}-{ov['goals_against']}, frozen={is_hist})"
+            )
+
+        existing_index = load_json_file(STATS_INDEX_PATH)
+        cur_label = existing_index.get("current_season") or season_label_from_year(live_year)
+        build_and_save_index(cur_label)
+        return 0
+
+    # Normal daily update run for live/current season
+    try:
+        ll_cur = fetch_json(ENDPOINTS["laliga_standings"])
+        live_year = int((ll_cur.get("season") or {}).get("year") or 2026)
+    except Exception as err:
+        print(f"[error] Failed to detect current ESPN season: {err}", file=sys.stderr)
+        return 1
+
+    current_season_label = season_label_from_year(live_year)
+    current_archive_path = STATS_ARCHIVE_DIR / f"{current_season_label}.json"
+
+    # Rollover: if index.json points to an older season, freeze the previous season file and clear match cache
+    existing_index = load_json_file(STATS_INDEX_PATH)
+    prev_season_label = existing_index.get("current_season") if existing_index else None
+    rolled_over = False
+    if prev_season_label and prev_season_label != current_season_label:
+        prev_year = int(prev_season_label[:4])
+        if live_year > prev_year:
+            prev_path = STATS_ARCHIVE_DIR / f"{prev_season_label}.json"
+            if prev_path.exists():
+                prev_data = load_json_file(prev_path)
+                if prev_data and not prev_data.get("frozen"):
+                    prev_data["status"] = "completed"
+                    prev_data["frozen"] = True
+                    prev_data["discipline_watch"] = {"laliga_risk": [], "ucl_risk": []}
+                    save_json_file(prev_path, prev_data)
+                    print(f"[rollover] Froze completed season archive: {prev_path}")
+            rolled_over = True
+
+    if current_archive_path.exists() and not args.force_frozen:
+        existing_cur = load_json_file(current_archive_path)
+        if existing_cur.get("frozen"):
+            print(f"[skip] Current archive {current_archive_path} is frozen.")
+            build_and_save_index(current_season_label)
+            return 0
+
+    try:
+        stats_output, match_cache, new_cached = fetch_season_data(
+            squad_profile=squad_profile,
+            season_year=None,
+            is_completed=False,
+            frozen=False,
+            use_cache=(not rolled_over),
+            refresh_cache=(args.refresh_cache or rolled_over),
+        )
+    except Exception as err:
+        print(f"[error] Failed to fetch current season stats: {err}", file=sys.stderr)
+        return 1
+
+    # Filter cache to only include matches belonging to the current season year window (>= July 1)
+    if new_cached > 0 or args.refresh_cache or rolled_over or not MATCH_CACHE_PATH.exists():
+        cutoff = f"{live_year}-07-01"
+        filtered_cache = {k: v for k, v in match_cache.items() if v.get("date", "") >= cutoff}
         sorted_cache = dict(
             sorted(
-                match_cache.items(),
+                filtered_cache.items(),
                 key=lambda kv: (kv[1].get("date", ""), kv[0]),
             )
         )
@@ -1213,19 +1517,24 @@ def main() -> int:
 
     # Preserve existing updated_at if content payload (excluding timestamps) is unchanged
     existing = load_json_file(OUTPUT_PATH)
-    if existing:
-        existing_cmp = {k: v for k, v in existing.items() if k not in ("updated_at", "updated_at_label")}
-        new_cmp = {k: v for k, v in stats_output.items() if k not in ("updated_at", "updated_at_label")}
-        if existing_cmp == new_cmp:
-            print("No stats changes detected; keeping existing stats.json untouched.")
-            return 0
+    changed = True
+    if existing and payload_without_timestamps(existing) == payload_without_timestamps(stats_output):
+        print("No stats changes detected; keeping existing stats.json untouched.")
+        changed = False
+    else:
+        save_json_file(OUTPUT_PATH, stats_output)
+        ov = stats_output["overview"]["all"]
+        print(
+            f"Wrote {OUTPUT_PATH}: {ov['played']} matches ({ov['wins']}W-{ov['draws']}D-{ov['losses']}L, "
+            f"{ov['goals_for']}-{ov['goals_against']}, {ov['current_streak']['label']})"
+        )
 
-    save_json_file(OUTPUT_PATH, stats_output)
-    ov = stats_output["overview"]["all"]
-    print(
-        f"Wrote {OUTPUT_PATH}: {ov['played']} matches ({ov['wins']}W-{ov['draws']}D-{ov['losses']}L, "
-        f"{ov['goals_for']}-{ov['goals_against']}, {ov['current_streak']['label']})"
-    )
+    existing_arch = load_json_file(current_archive_path)
+    if changed or not existing_arch or payload_without_timestamps(existing_arch) != payload_without_timestamps(stats_output):
+        save_json_file(current_archive_path, stats_output)
+        print(f"Wrote archive {current_archive_path}")
+
+    build_and_save_index(current_season_label)
     return 0
 
 

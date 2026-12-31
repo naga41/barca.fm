@@ -48,10 +48,12 @@
 
 ## チームデータ・分析ページ（`/stats/`）
 
-*   `/stats/` ページは以下2つのデータソースから生成されます。
-    *   `content/data/stats.json`（自動更新）：ラ・リーガ＆CL順位表、公式戦戦績・直近フォーム・時間帯別得失点、選手別スタッツ・累積警告リーチ、年齢構成・ラ・マシア比率。試合別キャッシュは `content/data/stats_matches_cache.json`。
+*   `/stats/` ページは以下2系統のデータソースから生成されます。
+    *   `content/data/stats/`（シーズン別永続アーカイブ）：`index.json`（全シーズン一覧・横断サマリーKPI）と `YYYY-YY.json`（例: `2024-25.json`, `2025-26.json`, `2026-27.json`）。終了済みシーズンは `frozen: true` として凍結され、来季以降も上書きされず自動蓄積されます。現行シーズンは後方互換のため `content/data/stats.json` にも同時出力し、試合別キャッシュは `content/data/stats_matches_cache.json` で管理します。
     *   `content/data/squad_profile.json`（準静的・年数回メンテ）：トップチーム登録25名の日本語表記・契約満了年・ラ・マシア判定、4-2-3-1 デプスチャート、カンプ・ノウ動員メモ。
 *   収集・集計スクリプト: `scripts/fetch_stats.py`（Python 3.12 標準ライブラリのみ、ESPN Public Soccer API 利用）
+    *   通常実行: `python3 scripts/fetch_stats.py`（新シーズン開始時は前シーズンを自動凍結して切替）
+    *   過去シーズン取得: `python3 scripts/fetch_stats.py --backfill 2024 2025`（凍結済みの再生成には `--force-frozen` を併用）
 *   自動実行ワークフロー: `.github/workflows/update-stats.yml`（毎日1回・朝7時30分JST＋手動実行）
 *   デプスチャート上の負傷・出場停止バッジは `content/data/team_status.json` の `injuries` と自動連動します（照合キーは `squad_profile.json` の `injury_match_key`）。
 *   新加入選手・契約延長があった場合は `content/data/squad_profile.json` を更新し、`python3 scripts/fetch_stats.py` で再集計してください。

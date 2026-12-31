@@ -1,0 +1,118 @@
+{
+  "updated_at": "2026-12-31T11:00:38+09:00",
+  "updated_at_label": "2026-12-31 11:00 JST",
+  "current_season": "2026-27",
+  "seasons": [
+    {
+      "season": "2026-27",
+      "season_year": 2026,
+      "status": "in_progress",
+      "frozen": false,
+      "manager": "ハンジ・フリック",
+      "played": 25,
+      "wins": 23,
+      "draws": 0,
+      "losses": 2,
+      "win_rate": 92.0,
+      "goals_for": 94,
+      "goals_against": 26,
+      "goal_diff": 68,
+      "goals_per_game": 3.76,
+      "conceded_per_game": 1.04,
+      "clean_sheets": 8,
+      "clean_sheet_rate": 32.0,
+      "laliga_rank": 1,
+      "laliga_points": 51,
+      "laliga_played": 18,
+      "ucl_rank": 2,
+      "ucl_points": 15,
+      "top_scorer": {
+        "name_ja": "ラフィーニャ",
+        "goals": 29,
+        "assists": 5
+      },
+      "top_assister": {
+        "name_ja": "ラミン・ヤマル",
+        "assists": 15
+      },
+      "la_masia_minutes_pct": 40.2,
+      "la_masia_goals_pct": 36.3,
+      "avg_age": 25.4,
+      "weighted_avg_age": 24.9
+    },
+    {
+      "season": "2025-26",
+      "season_year": 2025,
+      "status": "completed",
+      "frozen": true,
+      "manager": "ハンジ・フリック",
+      "played": 57,
+      "wins": 44,
+      "draws": 3,
+      "losses": 10,
+      "win_rate": 77.2,
+      "goals_for": 144,
+      "goals_against": 63,
+      "goal_diff": 81,
+      "goals_per_game": 2.53,
+      "conceded_per_game": 1.11,
+      "clean_sheets": 19,
+      "clean_sheet_rate": 33.3,
+      "laliga_rank": 1,
+      "laliga_points": 94,
+      "laliga_played": 38,
+      "ucl_rank": 5,
+      "ucl_points": 16,
+      "top_scorer": {
+        "name_ja": "ラミン・ヤマル",
+        "goals": 22,
+        "assists": 16
+      },
+      "top_assister": {
+        "name_ja": "ラミン・ヤマル",
+        "assists": 16
+      },
+      "la_masia_minutes_pct": 43.2,
+      "la_masia_goals_pct": 36.8,
+      "avg_age": 24.5,
+      "weighted_avg_age": 25.1
+    },
+    {
+      "season": "2024-25",
+      "season_year": 2024,
+      "status": "completed",
+      "frozen": true,
+      "manager": "ハンジ・フリック",
+      "played": 60,
+      "wins": 44,
+      "draws": 7,
+      "losses": 9,
+      "win_rate": 73.3,
+      "goals_for": 174,
+      "goals_against": 72,
+      "goal_diff": 102,
+      "goals_per_game": 2.9,
+      "conceded_per_game": 1.2,
+      "clean_sheets": 21,
+      "clean_sheet_rate": 35.0,
+      "laliga_rank": 1,
+      "laliga_points": 88,
+      "laliga_played": 38,
+      "ucl_rank": 2,
+      "ucl_points": 19,
+      "top_scorer": {
+        "name_ja": "ロベルト・レヴァンドフスキ",
+        "goals": 39,
+        "assists": 3
+      },
+      "top_assister": {
+        "name_ja": "ラフィーニャ",
+        "assists": 18
+      },
+      "la_masia_minutes_pct": 43.3,
+      "la_masia_goals_pct": 29.5,
+      "avg_age": 23.9,
+      "weighted_avg_age": 25.2
+    }
+  ]
+}

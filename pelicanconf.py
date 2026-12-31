@@ -124,6 +124,13 @@ if os.path.exists(_SQUAD_PROFILE_PATH):
 else:
     SQUAD_PROFILE = {}
 
+_STATS_INDEX_PATH = os.path.join(_BASE_DIR, 'content', 'data', 'stats', 'index.json')
+if os.path.exists(_STATS_INDEX_PATH):
+    with open(_STATS_INDEX_PATH, encoding='utf-8') as _f:
+        STATS_INDEX = json.load(_f)
+else:
+    STATS_INDEX = {}
+
 
 def _asset_hash(rel_path):
     full_path = os.path.join(_BASE_DIR, 'pelican-clean-blog', 'static', rel_path)

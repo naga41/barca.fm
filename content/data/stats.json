@@ -1,7 +1,11 @@
 {
-  "updated_at": "2026-12-31T10:28:17+09:00",
-  "updated_at_label": "2026-12-31 10:28 JST",
+  "updated_at": "2026-12-31T10:58:54+09:00",
+  "updated_at_label": "2026-12-31 10:58 JST",
   "season": "2026-27",
+  "season_year": 2026,
+  "status": "in_progress",
+  "frozen": false,
+  "manager": "ハンジ・フリック",
   "source": "ESPN Public Soccer API",
   "max_minutes_by_comp": {
     "all": 2250,

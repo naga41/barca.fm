@@ -4281,3 +4281,307 @@ article iframe {
   }
 }
 
+/* =========================================================
+   Multi-Season Switcher & Trends Comparison (#history)
+   ========================================================= */
+.barca-stats-jump {
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 14px;
+}
+
+.barca-stats-jump__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.barca-season-select-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+}
+
+.barca-season-select-label {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--barca-ink-muted);
+  white-space: nowrap;
+}
+
+.barca-season-select {
+  min-height: 36px;
+  padding: 4px 10px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--barca-ink);
+  background-color: #ffffff;
+  border: 1px solid var(--barca-ink);
+  border-radius: 2px;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+}
+
+.barca-season-select:focus {
+  outline: 2px solid var(--barca-blue);
+  outline-offset: 1px;
+}
+
+.barca-season-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 14px;
+  margin: -16px 0 24px;
+  padding: 10px 14px;
+  background-color: #fefcf3;
+  border: 1px solid rgba(212, 160, 0, 0.55);
+  border-left: 4px solid #d4a000;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--barca-ink);
+}
+
+.barca-season-banner[hidden] {
+  display: none !important;
+}
+
+.barca-season-reset {
+  appearance: none;
+  padding: 5px 12px;
+  min-height: 34px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #ffffff;
+  background-color: var(--barca-blue);
+  border: 1px solid var(--barca-blue);
+  border-radius: 2px;
+  cursor: pointer;
+}
+
+.barca-season-reset:hover,
+.barca-season-reset:focus {
+  background-color: var(--barca-ink);
+  border-color: var(--barca-ink);
+}
+
+.barca-stats-head-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+}
+
+.barca-history-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.barca-history-card {
+  min-width: 0;
+  padding: 14px 14px 12px;
+  background-color: #ffffff;
+  border: 1px solid var(--barca-rule);
+  border-top: 3px solid var(--barca-ink);
+}
+
+.barca-history-card__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px;
+  margin-bottom: 10px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--barca-rule-subtle);
+}
+
+.barca-history-card__title {
+  margin: 0;
+  font-size: 13.5px;
+  font-weight: 800;
+  color: var(--barca-ink);
+}
+
+.barca-history-bars {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-around;
+  gap: 8px;
+}
+
+.barca-history-col {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  text-align: center;
+}
+
+.barca-history-col__slot,
+.barca-history-pair {
+  width: 100%;
+  height: 118px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  border-bottom: 2px solid var(--barca-ink);
+  background-image: linear-gradient(to top, rgba(226, 232, 240, 0.65) 1px, transparent 1px);
+  background-size: 100% 33.33%;
+}
+
+.barca-history-col__slot {
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 3px;
+}
+
+.barca-history-pair {
+  gap: 4px;
+}
+
+.barca-history-pair__slot {
+  flex: 0 1 18px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 2px;
+}
+
+.barca-history-col__bar {
+  width: 66%;
+  max-width: 38px;
+  min-height: 4px;
+  border-radius: 2px 2px 0 0;
+}
+
+.barca-history-col__bar--blue {
+  background: linear-gradient(180deg, #0b63ba 0%, var(--barca-blue) 100%);
+}
+
+.barca-history-col__bar--garnet {
+  background: linear-gradient(180deg, #c81e5d 0%, var(--barca-garnet) 100%);
+}
+
+.barca-history-col__val,
+.barca-history-pair__val {
+  font-size: 10.5px;
+  font-weight: 800;
+  color: var(--barca-ink);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+  white-space: nowrap;
+}
+
+.barca-history-col__label {
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--barca-ink);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.barca-history-col.is-current .barca-history-col__label {
+  color: var(--barca-blue);
+}
+
+.barca-history-col__sub {
+  font-size: 10px;
+  color: var(--barca-ink-muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.barca-history-table-wrap {
+  margin-top: 4px;
+}
+
+.barca-history-status {
+  display: inline-block;
+  margin-left: 5px;
+  padding: 0 5px;
+  font-size: 10px;
+  font-weight: 700;
+  border-radius: 2px;
+  background-color: var(--barca-paper);
+  border: 1px solid var(--barca-rule);
+  color: var(--barca-ink-muted);
+  vertical-align: middle;
+}
+
+.barca-history-status--live {
+  background-color: #eef4fb;
+  border-color: rgba(0, 77, 152, 0.35);
+  color: var(--barca-blue);
+}
+
+.barca-history-jump-btn {
+  appearance: none;
+  padding: 3px 10px;
+  min-height: 28px;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--barca-blue);
+  background-color: #ffffff;
+  border: 1px solid rgba(0, 77, 152, 0.4);
+  border-radius: 2px;
+  cursor: pointer;
+}
+
+.barca-history-jump-btn:hover,
+.barca-history-jump-btn:focus {
+  background-color: var(--barca-blue);
+  color: #ffffff;
+}
+
+@media only screen and (max-width: 991px) {
+  .barca-history-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media only screen and (max-width: 767px) {
+  .barca-season-select-wrap {
+    width: 100%;
+    margin-left: 0;
+    justify-content: space-between;
+    padding-top: 8px;
+    border-top: 1px solid var(--barca-rule);
+  }
+
+  .barca-season-select {
+    flex: 1 1 auto;
+    max-width: 220px;
+    min-height: 38px;
+  }
+
+  .barca-history-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+
+  .barca-history-card {
+    padding: 12px;
+  }
+
+  .barca-history-col__slot,
+  .barca-history-pair {
+    height: 106px;
+  }
+
+  .barca-season-banner {
+    margin-top: -12px;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
