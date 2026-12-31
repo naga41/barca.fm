@@ -1,0 +1,2134 @@
+<!DOCTYPE html>
+<html lang="ja-jp">
+
+<head>
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+
+        <title>チームデータ・分析 - barca.fm</title>
+    <meta name="description" content="FCバルセロナ 2026-27シーズンのラ・リーガ＆CL順位表、全公式戦チーム成績・時間帯別得失点、選手別ゴール・アシスト・出場時間・累積警告リーチ、4-2-3-1ポジション別デプスチャート（負傷・出場停止連動）、契約満了タイムライン・ラ・マシア比率まとめ。">
+    <link rel="canonical" href="https://barca.fm/stats/">
+        <link rel="sitemap" type="application/xml" title="Sitemap" href="https://barca.fm/sitemap.xml">
+
+            <link href="https://barca.fm/feeds/all.atom.xml" type="application/atom+xml" rel="alternate" title="barca.fm Full Atom Feed" />
+        <!-- Bootstrap Core CSS -->
+        <link href="https://barca.fm/theme/css/bootstrap.min.css" rel="stylesheet">
+
+        <!-- Custom CSS -->
+        <link href="https://barca.fm/theme/css/clean-blog.min.css" rel="stylesheet">
+
+        <!-- Code highlight color scheme -->
+            <link href="https://barca.fm/theme/css/code_blocks/darkly.css" rel="stylesheet">
+
+            <!-- CSS specified by the user -->
+            <link href="https://barca.fm/theme/css/custom.css" rel="stylesheet">
+
+        <!-- Custom Fonts -->
+        <link href='https://fonts.googleapis.com/css?family=Lora:400,700,400italic,700italic' rel='stylesheet' type='text/css'>
+        <link href='https://fonts.googleapis.com/css?family=Open+Sans:300italic,400italic,600italic,700italic,800italic,400,300,600,700,800' rel='stylesheet' type='text/css'>
+
+    <meta property="og:site_name" content="barca.fm">
+    <meta property="og:locale" content="ja_JP">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://barca.fm/stats/">
+    <meta property="og:title" content="チームデータ・分析 - barca.fm">
+    <meta property="og:description" content="FCバルセロナ 2026-27シーズンのラ・リーガ＆CL順位表、全公式戦チーム成績・時間帯別得失点、選手別ゴール・アシスト・出場時間・累積警告リーチ、4-2-3-1ポジション別デプスチャート（負傷・出場停止連動）、契約満了タイムライン・ラ・マシア比率まとめ。">
+        <meta property="og:image" content="https://barca.fm/images/ogp.jpg">
+        <meta property="og:image:width" content="1200">
+        <meta property="og:image:height" content="630">
+        <meta property="og:image:type" content="image/jpeg">
+        <meta property="og:image:alt" content="barca.fm - FCバルセロナ ポッドキャスト＆最新情報">
+        <meta name="twitter:card" content="summary_large_image">
+        <meta name="twitter:site" content="@barca_fm_14">
+        <meta name="twitter:title" content="チームデータ・分析 - barca.fm">
+        <meta name="twitter:description" content="FCバルセロナ 2026-27シーズンのラ・リーガ＆CL順位表、全公式戦チーム成績・時間帯別得失点、選手別ゴール・アシスト・出場時間・累積警告リーチ、4-2-3-1ポジション別デプスチャート（負傷・出場停止連動）、契約満了タイムライン・ラ・マシア比率まとめ。">
+            <meta name="twitter:image" content="https://barca.fm/images/ogp.jpg">
+            <meta name="twitter:image:alt" content="barca.fm - FCバルセロナ ポッドキャスト＆最新情報">
+    <link rel="icon" href="/images/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="https://barca.fm/images/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="https://barca.fm/images/icon-192.png">
+    <link rel="manifest" href="https://barca.fm/manifest.webmanifest">
+    <meta name="theme-color" content="#182232">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="barca.fm">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "dateModified": "2026-12-31T10:28:17+09:00", "description": "FC\u30d0\u30eb\u30bb\u30ed\u30ca 2026-27\u30b7\u30fc\u30ba\u30f3\u306e\u30e9\u30fb\u30ea\u30fc\u30ac\uff06CL\u9806\u4f4d\u8868\u3001\u5168\u516c\u5f0f\u6226\u30c1\u30fc\u30e0\u6210\u7e3e\u30fb\u6642\u9593\u5e2f\u5225\u5f97\u5931\u70b9\u3001\u9078\u624b\u5225\u30b4\u30fc\u30eb\u30fb\u30a2\u30b7\u30b9\u30c8\u30fb\u51fa\u5834\u6642\u9593\u30fb\u7d2f\u7a4d\u8b66\u544a\u30ea\u30fc\u30c1\u30014-2-3-1\u30dd\u30b8\u30b7\u30e7\u30f3\u5225\u30c7\u30d7\u30b9\u30c1\u30e3\u30fc\u30c8\uff08\u8ca0\u50b7\u30fb\u51fa\u5834\u505c\u6b62\u9023\u52d5\uff09\u3001\u5951\u7d04\u6e80\u4e86\u30bf\u30a4\u30e0\u30e9\u30a4\u30f3\u30fb\u30e9\u30fb\u30de\u30b7\u30a2\u6bd4\u7387\u307e\u3068\u3081\u3002", "inLanguage": "ja", "isPartOf": {"@id": "https://barca.fm/#website", "@type": "WebSite", "name": "barca.fm", "url": "https://barca.fm/"}, "name": "\u30c1\u30fc\u30e0\u30c7\u30fc\u30bf\u30fb\u5206\u6790 - barca.fm", "url": "https://barca.fm/stats/"}, {"@type": "Dataset", "dateModified": "2026-12-31T10:28:17+09:00", "description": "FC\u30d0\u30eb\u30bb\u30ed\u30ca 2026-27\u30b7\u30fc\u30ba\u30f3\u306e\u30e9\u30fb\u30ea\u30fc\u30ac\uff06CL\u9806\u4f4d\u8868\u3001\u5168\u516c\u5f0f\u6226\u30c1\u30fc\u30e0\u6210\u7e3e\u30fb\u6642\u9593\u5e2f\u5225\u5f97\u5931\u70b9\u3001\u9078\u624b\u5225\u30b4\u30fc\u30eb\u30fb\u30a2\u30b7\u30b9\u30c8\u30fb\u51fa\u5834\u6642\u9593\u30fb\u7d2f\u7a4d\u8b66\u544a\u30ea\u30fc\u30c1\u30014-2-3-1\u30dd\u30b8\u30b7\u30e7\u30f3\u5225\u30c7\u30d7\u30b9\u30c1\u30e3\u30fc\u30c8\uff08\u8ca0\u50b7\u30fb\u51fa\u5834\u505c\u6b62\u9023\u52d5\uff09\u3001\u5951\u7d04\u6e80\u4e86\u30bf\u30a4\u30e0\u30e9\u30a4\u30f3\u30fb\u30e9\u30fb\u30de\u30b7\u30a2\u6bd4\u7387\u307e\u3068\u3081\u3002", "distribution": [{"@type": "DataDownload", "contentUrl": "https://barca.fm/data/stats.json", "encodingFormat": "application/json"}, {"@type": "DataDownload", "contentUrl": "https://barca.fm/data/squad_profile.json", "encodingFormat": "application/json"}], "inLanguage": "ja", "isAccessibleForFree": true, "name": "FC\u30d0\u30eb\u30bb\u30ed\u30ca 2026-27 \u30b7\u30fc\u30ba\u30f3\u30c7\u30fc\u30bf\u30fb\u30b9\u30ab\u30c3\u30c9\u5206\u6790", "url": "https://barca.fm/stats/"}]}</script>
+</head>
+
+<body class="page-stats">
+
+    <!-- Navigation -->
+    <nav class="navbar navbar-default navbar-custom navbar-fixed-top">
+        <div class="container-fluid">
+            <!-- Brand and toggle get grouped for better mobile display -->
+            <div class="navbar-header page-scroll">
+                <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#bs-example-navbar-collapse-1" aria-controls="bs-example-navbar-collapse-1" aria-expanded="false">
+                    <span class="sr-only">Toggle navigation</span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                </button>
+                <a class="navbar-brand" href="https://barca.fm/">barca.fm</a>
+            </div>
+
+            <!-- Collect the nav links, forms, and other content for toggling -->
+            <div class="collapse navbar-collapse" id="bs-example-navbar-collapse-1">
+                <ul class="nav navbar-nav navbar-right">
+                        <li><a href="https://barca.fm/">Podcast</a></li>
+                        <li><a href="https://barca.fm/news/">ニュース</a></li>
+                        <li><a href="https://barca.fm/schedule/">日程・結果</a></li>
+                        <li class="active"><a href="https://barca.fm/stats/">データ</a></li>
+                        <li><a href="https://barca.fm/injuries/">負傷者</a></li>
+                        <li><a href="https://barca.fm/transfers/">移籍噂</a></li>
+
+                </ul>
+            </div>
+            <!-- /.navbar-collapse -->
+        </div>
+        <!-- /.container -->
+    </nav>
+
+    <!-- Page Header -->
+        <header class="intro-header" style="background-image: url('https://barca.fm/images/camp_nou_main.jpg')">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-8 col-lg-offset-2 col-md-10 col-md-offset-1">
+                    <div class="page-heading">
+                        <h1>チームデータ・分析</h1>
+                            <hr class="small">
+                            <span class="subheading">2026-27シーズン 戦績・順位表・選手スタッツ・スカッド分析</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <nav class="barca-mobile-nav" aria-label="セクション移動">
+        <ul class="barca-mobile-nav__list">
+                <li class="barca-mobile-nav__item">
+                    <a href="https://barca.fm/" class="barca-mobile-nav__link">Podcast</a>
+                </li>
+                <li class="barca-mobile-nav__item">
+                    <a href="https://barca.fm/news/" class="barca-mobile-nav__link">ニュース</a>
+                </li>
+                <li class="barca-mobile-nav__item">
+                    <a href="https://barca.fm/schedule/" class="barca-mobile-nav__link">日程・結果</a>
+                </li>
+                <li class="barca-mobile-nav__item is-active">
+                    <a href="https://barca.fm/stats/" class="barca-mobile-nav__link" aria-current="page">データ</a>
+                </li>
+                <li class="barca-mobile-nav__item">
+                    <a href="https://barca.fm/injuries/" class="barca-mobile-nav__link">負傷者</a>
+                </li>
+                <li class="barca-mobile-nav__item">
+                    <a href="https://barca.fm/transfers/" class="barca-mobile-nav__link">移籍噂</a>
+                </li>
+        </ul>
+    </nav>
+
+
+    <!-- Main Content -->
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-10 col-lg-offset-1 col-md-12">
+
+
+
+    <div class="barca-info-page barca-stats-page">
+        <div class="barca-meta-bar">
+            <span class="barca-briefing__crest" aria-hidden="true"></span>
+                <span class="barca-meta-pill">2026-27 シーズン</span>
+                <span class="barca-summary-pill">公式戦 25試合 23勝0分2敗</span>
+            <span class="barca-meta-pill">毎日自動更新</span>
+                <span class="barca-updated-at">更新 2026-12-31 10:28 JST</span>
+        </div>
+
+        <div class="barca-page-intro">
+            <p>FCバルセロナの2026-27シーズン公式戦データ（順位表・チーム傾向・選手別スタッツ）は毎日自動で集計・更新しています。後半では、負傷者情報と連動したポジション別デプスチャートや契約満了タイムライン、ラ・マシア比率などスカッド構成も一覧できます。</p>
+        </div>
+
+        <nav class="barca-stats-jump" aria-label="ページ内セクション移動">
+            <a href="#overview" class="barca-stats-jump__link">戦績・傾向</a>
+            <a href="#standings" class="barca-stats-jump__link">順位表</a>
+            <a href="#players" class="barca-stats-jump__link">選手スタッツ</a>
+            <a href="#depth" class="barca-stats-jump__link">デプスチャート</a>
+            <a href="#squad" class="barca-stats-jump__link">契約・スカッド</a>
+        </nav>
+
+        <!-- Section 1: Season Overview & Team Trends -->
+        <section class="barca-info-section barca-stats-section" id="overview">
+            <h2 class="barca-info-heading">シーズン概況・チーム傾向</h2>
+
+            <div class="barca-stats-kpi-grid">
+                <div class="barca-stats-kpi barca-stats-kpi--blue">
+                    <span class="barca-stats-kpi__label">公式戦トータル戦績</span>
+                    <strong class="barca-stats-kpi__value">23<small>勝</small> 0<small>分</small> 2<small>敗</small></strong>
+                    <span class="barca-stats-kpi__sub">全25試合 / 勝率 92.0%</span>
+                </div>
+                <div class="barca-stats-kpi barca-stats-kpi--garnet">
+                    <span class="barca-stats-kpi__label">総得点 / 総失点</span>
+                    <strong class="barca-stats-kpi__value">94<small>得</small> 26<small>失</small></strong>
+                    <span class="barca-stats-kpi__sub">得失点 +68 / 平均 3.76得点</span>
+                </div>
+                <div class="barca-stats-kpi barca-stats-kpi--ink">
+                    <span class="barca-stats-kpi__label">クリーンシート</span>
+                    <strong class="barca-stats-kpi__value">8<small>試合</small></strong>
+                    <span class="barca-stats-kpi__sub">完封率 32.0% / 平均 1.04失点</span>
+                </div>
+                <div class="barca-stats-kpi barca-stats-kpi--gold">
+                    <span class="barca-stats-kpi__label">現在の勢い</span>
+                    <strong class="barca-stats-kpi__value">12連勝中</strong>
+                        <span class="barca-stats-kpi__sub">最多差勝利 6-0 vs マラガ (A)</span>
+                </div>
+            </div>
+
+                <div class="barca-stats-panel">
+                    <div class="barca-stats-panel__head">
+                        <h3 class="barca-stats-panel__title">直近15試合フォーム</h3>
+                        <span class="barca-stats-panel__note">左（古）→ 右（最新）</span>
+                    </div>
+                    <div class="barca-form-strip" role="list" aria-label="直近の試合結果フォーム">
+                            <div class="barca-form-chip barca-form-chip--win" role="listitem" title="2026-10-17 ラ・リーガ vs ベティス (A) 5-2">
+                                <span class="barca-form-chip__res">W</span>
+                                <span class="barca-form-chip__score">5-2</span>
+                                <span class="barca-form-chip__opp">ベティス</span>
+                            </div>
+                            <div class="barca-form-chip barca-form-chip--loss" role="listitem" title="2026-10-20 UEFA CL vs PSG (A) 2-4">
+                                <span class="barca-form-chip__res">L</span>
+                                <span class="barca-form-chip__score">2-4</span>
+                                <span class="barca-form-chip__opp">PSG</span>
+                            </div>
+                            <div class="barca-form-chip barca-form-chip--loss" role="listitem" title="2026-10-25 ラ・リーガ vs レアル・マドリー (H) 1-2">
+                                <span class="barca-form-chip__res">L</span>
+                                <span class="barca-form-chip__score">1-2</span>
+                                <span class="barca-form-chip__opp">レアル・マドリー</span>
+                            </div>
+                            <div class="barca-form-chip barca-form-chip--win" role="listitem" title="2026-10-31 ラ・リーガ vs アラベス (H) 6-1">
+                                <span class="barca-form-chip__res">W</span>
+                                <span class="barca-form-chip__score">6-1</span>
+                                <span class="barca-form-chip__opp">アラベス</span>
+                            </div>
+                            <div class="barca-form-chip barca-form-chip--win" role="listitem" title="2026-11-03 UEFA CL vs アストン・ヴィラ (H) 3-0">
+                                <span class="barca-form-chip__res">W</span>
+                                <span class="barca-form-chip__score">3-0</span>
+                                <span class="barca-form-chip__opp">アストン・ヴィラ</span>
+                            </div>
+                            <div class="barca-form-chip barca-form-chip--win" role="listitem" title="2026-11-08 ラ・リーガ vs アトレティコ・マドリー (A) 2-1">
+                                <span class="barca-form-chip__res">W</span>
+                                <span class="barca-form-chip__score">2-1</span>
+                                <span class="barca-form-chip__opp">アトレティコ・マドリー</span>
+                            </div>
+                            <div class="barca-form-chip barca-form-chip--win" role="listitem" title="2026-11-22 ラ・リーガ vs ビジャレアル (H) 3-2">
+                                <span class="barca-form-chip__res">W</span>
+                                <span class="barca-form-chip__score">3-2</span>
+                                <span class="barca-form-chip__opp">ビジャレアル</span>
+                            </div>
+                            <div class="barca-form-chip barca-form-chip--win" role="listitem" title="2026-11-25 UEFA CL vs サバフ (A) 4-1">
+                                <span class="barca-form-chip__res">W</span>
+                                <span class="barca-form-chip__score">4-1</span>
+                                <span class="barca-form-chip__opp">サバフ</span>
+                            </div>
+                            <div class="barca-form-chip barca-form-chip--win" role="listitem" title="2026-11-29 ラ・リーガ vs デポルティーボ (A) 5-1">
+                                <span class="barca-form-chip__res">W</span>
+                                <span class="barca-form-chip__score">5-1</span>
+                                <span class="barca-form-chip__opp">デポルティーボ</span>
+                            </div>
+                            <div class="barca-form-chip barca-form-chip--win" role="listitem" title="2026-12-02 ラ・リーガ vs アトレティコ・マドリー (H) 2-1">
+                                <span class="barca-form-chip__res">W</span>
+                                <span class="barca-form-chip__score">2-1</span>
+                                <span class="barca-form-chip__opp">アトレティコ・マドリー</span>
+                            </div>
+                            <div class="barca-form-chip barca-form-chip--win" role="listitem" title="2026-12-05 ラ・リーガ vs セルタ (H) 4-1">
+                                <span class="barca-form-chip__res">W</span>
+                                <span class="barca-form-chip__score">4-1</span>
+                                <span class="barca-form-chip__opp">セルタ</span>
+                            </div>
+                            <div class="barca-form-chip barca-form-chip--win" role="listitem" title="2026-12-08 UEFA CL vs マンチェスター・シティ (H) 2-1">
+                                <span class="barca-form-chip__res">W</span>
+                                <span class="barca-form-chip__score">2-1</span>
+                                <span class="barca-form-chip__opp">マンチェスター・シティ</span>
+                            </div>
+                            <div class="barca-form-chip barca-form-chip--win" role="listitem" title="2026-12-12 ラ・リーガ vs マラガ (A) 6-0">
+                                <span class="barca-form-chip__res">W</span>
+                                <span class="barca-form-chip__score">6-0</span>
+                                <span class="barca-form-chip__opp">マラガ</span>
+                            </div>
+                            <div class="barca-form-chip barca-form-chip--win" role="listitem" title="2026-12-15 コパ・デル・レイ vs レアル・サラゴサ (A) 3-0">
+                                <span class="barca-form-chip__res">W</span>
+                                <span class="barca-form-chip__score">3-0</span>
+                                <span class="barca-form-chip__opp">レアル・サラゴサ</span>
+                            </div>
+                            <div class="barca-form-chip barca-form-chip--win" role="listitem" title="2026-12-19 ラ・リーガ vs レアル・ソシエダ (H) 3-0">
+                                <span class="barca-form-chip__res">W</span>
+                                <span class="barca-form-chip__score">3-0</span>
+                                <span class="barca-form-chip__opp">レアル・ソシエダ</span>
+                            </div>
+                    </div>
+                </div>
+
+            <div class="barca-stats-two-col">
+                <div class="barca-stats-panel">
+                    <div class="barca-stats-panel__head">
+                        <h3 class="barca-stats-panel__title">大会別成績・ホーム／アウェイ</h3>
+                    </div>
+                    <div class="barca-table-wrap">
+                        <table class="barca-table barca-table--compact">
+                            <thead>
+                                <tr>
+                                    <th>大会</th>
+                                    <th class="barca-num">試</th>
+                                    <th class="barca-num">勝-分-敗</th>
+                                    <th class="barca-num">得-失</th>
+                                    <th class="barca-num">状況</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                        <tr>
+                                            <td class="barca-col-nowrap"><strong>ラ・リーガ</strong></td>
+                                            <td class="barca-num">18</td>
+                                            <td class="barca-num">17-0-1</td>
+                                            <td class="barca-num">71-18</td>
+                                            <td class="barca-num barca-col-nowrap">
+                                                    <span class="barca-rank-mini">1位 / 51pt</span>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td class="barca-col-nowrap"><strong>UEFA CL</strong></td>
+                                            <td class="barca-num">6</td>
+                                            <td class="barca-num">5-0-1</td>
+                                            <td class="barca-num">20-8</td>
+                                            <td class="barca-num barca-col-nowrap">
+                                                    <span class="barca-rank-mini">2位 / 15pt</span>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td class="barca-col-nowrap"><strong>コパ・デル・レイ</strong></td>
+                                            <td class="barca-num">1</td>
+                                            <td class="barca-num">1-0-0</td>
+                                            <td class="barca-num">3-0</td>
+                                            <td class="barca-num barca-col-nowrap">
+                                                    <span class="barca-sub-text">ベスト16進出</span>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td class="barca-col-nowrap"><strong>スーペルコパ</strong></td>
+                                            <td class="barca-num">0</td>
+                                            <td class="barca-num">0-0-0</td>
+                                            <td class="barca-num">0-0</td>
+                                            <td class="barca-num barca-col-nowrap">
+                                                    <span class="barca-sub-text">準決勝予定</span>
+                                            </td>
+                                        </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="barca-venue-split">
+                        <div class="barca-venue-split__row">
+                            <div class="barca-venue-split__meta">
+                                <span class="barca-venue-split__label">HOME</span>
+                                <span class="barca-venue-split__nums">12勝0分1敗（46得 / 13失）</span>
+                                <strong class="barca-venue-split__pct">92.3%</strong>
+                            </div>
+                            <div class="barca-bar-track">
+                                <div class="barca-bar-fill barca-bar-fill--blue" style="width: 92.3%;"></div>
+                            </div>
+                        </div>
+                        <div class="barca-venue-split__row">
+                            <div class="barca-venue-split__meta">
+                                <span class="barca-venue-split__label">AWAY</span>
+                                <span class="barca-venue-split__nums">11勝0分1敗（48得 / 13失）</span>
+                                <strong class="barca-venue-split__pct">91.7%</strong>
+                            </div>
+                            <div class="barca-bar-track">
+                                <div class="barca-bar-fill barca-bar-fill--garnet" style="width: 91.7%;"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="barca-stats-panel">
+                    <div class="barca-stats-panel__head">
+                        <h3 class="barca-stats-panel__title">時間帯別 得失点（公式戦）</h3>
+                        <span class="barca-stats-legend">
+                            <span class="barca-legend-item"><i class="barca-legend-dot barca-legend-dot--blue"></i>得点</span>
+                            <span class="barca-legend-item"><i class="barca-legend-dot barca-legend-dot--garnet"></i>失点</span>
+                        </span>
+                    </div>
+                    <div class="barca-timing-chart">
+                            <div class="barca-timing-row">
+                                <span class="barca-timing-row__label">1-15'</span>
+                                <div class="barca-timing-row__bars">
+                                    <div class="barca-timing-bar-line">
+                                        <div class="barca-timing-bar barca-timing-bar--for" style="width: 75.0%;"></div>
+                                        <span class="barca-timing-val barca-timing-val--for">15</span>
+                                    </div>
+                                    <div class="barca-timing-bar-line">
+                                        <div class="barca-timing-bar barca-timing-bar--against" style="width: 25.0%;"></div>
+                                        <span class="barca-timing-val barca-timing-val--against">5</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="barca-timing-row">
+                                <span class="barca-timing-row__label">16-30'</span>
+                                <div class="barca-timing-row__bars">
+                                    <div class="barca-timing-bar-line">
+                                        <div class="barca-timing-bar barca-timing-bar--for" style="width: 55.0%;"></div>
+                                        <span class="barca-timing-val barca-timing-val--for">11</span>
+                                    </div>
+                                    <div class="barca-timing-bar-line">
+                                        <div class="barca-timing-bar barca-timing-bar--against" style="width: 20.0%;"></div>
+                                        <span class="barca-timing-val barca-timing-val--against">4</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="barca-timing-row">
+                                <span class="barca-timing-row__label">31-45+'</span>
+                                <div class="barca-timing-row__bars">
+                                    <div class="barca-timing-bar-line">
+                                        <div class="barca-timing-bar barca-timing-bar--for" style="width: 75.0%;"></div>
+                                        <span class="barca-timing-val barca-timing-val--for">15</span>
+                                    </div>
+                                    <div class="barca-timing-bar-line">
+                                        <div class="barca-timing-bar barca-timing-bar--against" style="width: 10.0%;"></div>
+                                        <span class="barca-timing-val barca-timing-val--against">2</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="barca-timing-row">
+                                <span class="barca-timing-row__label">46-60'</span>
+                                <div class="barca-timing-row__bars">
+                                    <div class="barca-timing-bar-line">
+                                        <div class="barca-timing-bar barca-timing-bar--for" style="width: 90.0%;"></div>
+                                        <span class="barca-timing-val barca-timing-val--for">18</span>
+                                    </div>
+                                    <div class="barca-timing-bar-line">
+                                        <div class="barca-timing-bar barca-timing-bar--against" style="width: 10.0%;"></div>
+                                        <span class="barca-timing-val barca-timing-val--against">2</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="barca-timing-row">
+                                <span class="barca-timing-row__label">61-75'</span>
+                                <div class="barca-timing-row__bars">
+                                    <div class="barca-timing-bar-line">
+                                        <div class="barca-timing-bar barca-timing-bar--for" style="width: 75.0%;"></div>
+                                        <span class="barca-timing-val barca-timing-val--for">15</span>
+                                    </div>
+                                    <div class="barca-timing-bar-line">
+                                        <div class="barca-timing-bar barca-timing-bar--against" style="width: 20.0%;"></div>
+                                        <span class="barca-timing-val barca-timing-val--against">4</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="barca-timing-row">
+                                <span class="barca-timing-row__label">76-90+'</span>
+                                <div class="barca-timing-row__bars">
+                                    <div class="barca-timing-bar-line">
+                                        <div class="barca-timing-bar barca-timing-bar--for" style="width: 100.0%;"></div>
+                                        <span class="barca-timing-val barca-timing-val--for">20</span>
+                                    </div>
+                                    <div class="barca-timing-bar-line">
+                                        <div class="barca-timing-bar barca-timing-bar--against" style="width: 45.0%;"></div>
+                                        <span class="barca-timing-val barca-timing-val--against">9</span>
+                                    </div>
+                                </div>
+                            </div>
+                    </div>
+                    <p class="barca-stats-panel__foot">※ 前半アディショナルタイムは 31-45+'、後半アディショナルタイムは 76-90+' に集計しています。</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: Standings -->
+        <section class="barca-info-section barca-stats-section" id="standings">
+            <div class="barca-stats-head-row">
+                <h2 class="barca-info-heading">順位表</h2>
+                <div class="barca-stats-tabs" role="tablist" aria-label="順位表の大会切替">
+                    <button type="button" class="barca-stats-tab is-active" role="tab" aria-selected="true" data-standings-tab="laliga">ラ・リーガ（全20）</button>
+                    <button type="button" class="barca-stats-tab" role="tab" aria-selected="false" data-standings-tab="ucl">UEFA CL（全36）</button>
+                </div>
+            </div>
+
+            <div class="barca-standings-pane" data-standings-panel="laliga">
+                    <p class="barca-standings-summary">
+                        <strong>FCバルセロナ 1位（勝ち点 51）</strong>
+                        <span class="barca-standings-gap">2位と+8pt差</span>
+                    </p>
+                <div class="barca-table-wrap">
+                    <table class="barca-table barca-table--standings">
+                        <thead>
+                            <tr>
+                                <th class="barca-col-rank">#</th>
+                                <th>チーム</th>
+                                <th class="barca-num">試</th>
+                                <th class="barca-num">勝-分-敗</th>
+                                <th class="barca-num barca-hide-xs">得点/失点</th>
+                                <th class="barca-num">得失</th>
+                                <th class="barca-num">勝点</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                                <tr class="barca-zone--cl is-barca">
+                                    <td class="barca-col-rank">1</td>
+                                    <td class="barca-col-team">FCバルセロナ</td>
+                                    <td class="barca-num">18</td>
+                                    <td class="barca-num barca-col-nowrap">17-0-1</td>
+                                    <td class="barca-num barca-hide-xs">71/18</td>
+                                    <td class="barca-num">+53</td>
+                                    <td class="barca-num barca-col-pts">51</td>
+                                </tr>
+                                <tr class="barca-zone--cl">
+                                    <td class="barca-col-rank">2</td>
+                                    <td class="barca-col-team">レアル・マドリー</td>
+                                    <td class="barca-num">18</td>
+                                    <td class="barca-num barca-col-nowrap">14-1-3</td>
+                                    <td class="barca-num barca-hide-xs">47/14</td>
+                                    <td class="barca-num">+33</td>
+                                    <td class="barca-num barca-col-pts">43</td>
+                                </tr>
+                                <tr class="barca-zone--cl">
+                                    <td class="barca-col-rank">3</td>
+                                    <td class="barca-col-team">アトレティコ・マドリー</td>
+                                    <td class="barca-num">18</td>
+                                    <td class="barca-num barca-col-nowrap">12-2-4</td>
+                                    <td class="barca-num barca-hide-xs">39/22</td>
+                                    <td class="barca-num">+17</td>
+                                    <td class="barca-num barca-col-pts">38</td>
+                                </tr>
+                                <tr class="barca-zone--cl">
+                                    <td class="barca-col-rank">4</td>
+                                    <td class="barca-col-team">ベティス</td>
+                                    <td class="barca-num">17</td>
+                                    <td class="barca-num barca-col-nowrap">9-4-4</td>
+                                    <td class="barca-num barca-hide-xs">29/25</td>
+                                    <td class="barca-num">+4</td>
+                                    <td class="barca-num barca-col-pts">31</td>
+                                </tr>
+                                <tr class="barca-zone--cl">
+                                    <td class="barca-col-rank">5</td>
+                                    <td class="barca-col-team">セビージャ</td>
+                                    <td class="barca-num">17</td>
+                                    <td class="barca-num barca-col-nowrap">8-5-4</td>
+                                    <td class="barca-num barca-hide-xs">32/23</td>
+                                    <td class="barca-num">+9</td>
+                                    <td class="barca-num barca-col-pts">29</td>
+                                </tr>
+                                <tr class="barca-zone--el">
+                                    <td class="barca-col-rank">6</td>
+                                    <td class="barca-col-team">アスレティック・ビルバオ</td>
+                                    <td class="barca-num">17</td>
+                                    <td class="barca-num barca-col-nowrap">7-6-4</td>
+                                    <td class="barca-num barca-hide-xs">28/18</td>
+                                    <td class="barca-num">+10</td>
+                                    <td class="barca-num barca-col-pts">27</td>
+                                </tr>
+                                <tr class="barca-zone--conf">
+                                    <td class="barca-col-rank">7</td>
+                                    <td class="barca-col-team">ビジャレアル</td>
+                                    <td class="barca-num">17</td>
+                                    <td class="barca-num barca-col-nowrap">8-3-6</td>
+                                    <td class="barca-num barca-hide-xs">29/21</td>
+                                    <td class="barca-num">+8</td>
+                                    <td class="barca-num barca-col-pts">27</td>
+                                </tr>
+                                <tr class="barca-zone--none">
+                                    <td class="barca-col-rank">8</td>
+                                    <td class="barca-col-team">レアル・ソシエダ</td>
+                                    <td class="barca-num">18</td>
+                                    <td class="barca-num barca-col-nowrap">8-1-9</td>
+                                    <td class="barca-num barca-hide-xs">28/37</td>
+                                    <td class="barca-num">-9</td>
+                                    <td class="barca-num barca-col-pts">25</td>
+                                </tr>
+                                <tr class="barca-zone--none">
+                                    <td class="barca-col-rank">9</td>
+                                    <td class="barca-col-team">アラベス</td>
+                                    <td class="barca-num">17</td>
+                                    <td class="barca-num barca-col-nowrap">6-6-5</td>
+                                    <td class="barca-num barca-hide-xs">27/24</td>
+                                    <td class="barca-num">+3</td>
+                                    <td class="barca-num barca-col-pts">24</td>
+                                </tr>
+                                <tr class="barca-zone--el">
+                                    <td class="barca-col-rank">10</td>
+                                    <td class="barca-col-team">エスパニョール</td>
+                                    <td class="barca-num">17</td>
+                                    <td class="barca-num barca-col-nowrap">5-6-6</td>
+                                    <td class="barca-num barca-hide-xs">19/17</td>
+                                    <td class="barca-num">+2</td>
+                                    <td class="barca-num barca-col-pts">21</td>
+                                </tr>
+                                <tr class="barca-zone--none">
+                                    <td class="barca-col-rank">11</td>
+                                    <td class="barca-col-team">ラージョ</td>
+                                    <td class="barca-num">17</td>
+                                    <td class="barca-num barca-col-nowrap">6-3-8</td>
+                                    <td class="barca-num barca-hide-xs">21/32</td>
+                                    <td class="barca-num">-11</td>
+                                    <td class="barca-num barca-col-pts">21</td>
+                                </tr>
+                                <tr class="barca-zone--none">
+                                    <td class="barca-col-rank">12</td>
+                                    <td class="barca-col-team">ラシン・サンタンデール</td>
+                                    <td class="barca-num">17</td>
+                                    <td class="barca-num barca-col-nowrap">6-3-8</td>
+                                    <td class="barca-num barca-hide-xs">25/40</td>
+                                    <td class="barca-num">-15</td>
+                                    <td class="barca-num barca-col-pts">21</td>
+                                </tr>
+                                <tr class="barca-zone--none">
+                                    <td class="barca-col-rank">13</td>
+                                    <td class="barca-col-team">デポルティーボ</td>
+                                    <td class="barca-num">17</td>
+                                    <td class="barca-num barca-col-nowrap">4-7-6</td>
+                                    <td class="barca-num barca-hide-xs">20/27</td>
+                                    <td class="barca-num">-7</td>
+                                    <td class="barca-num barca-col-pts">19</td>
+                                </tr>
+                                <tr class="barca-zone--none">
+                                    <td class="barca-col-rank">14</td>
+                                    <td class="barca-col-team">オサスナ</td>
+                                    <td class="barca-num">17</td>
+                                    <td class="barca-num barca-col-nowrap">5-4-8</td>
+                                    <td class="barca-num barca-hide-xs">17/32</td>
+                                    <td class="barca-num">-15</td>
+                                    <td class="barca-num barca-col-pts">19</td>
+                                </tr>
+                                <tr class="barca-zone--none">
+                                    <td class="barca-col-rank">15</td>
+                                    <td class="barca-col-team">バレンシア</td>
+                                    <td class="barca-num">17</td>
+                                    <td class="barca-num barca-col-nowrap">4-5-8</td>
+                                    <td class="barca-num barca-hide-xs">15/25</td>
+                                    <td class="barca-num">-10</td>
+                                    <td class="barca-num barca-col-pts">17</td>
+                                </tr>
+                                <tr class="barca-zone--none">
+                                    <td class="barca-col-rank">16</td>
+                                    <td class="barca-col-team">ヘタフェ</td>
+                                    <td class="barca-num">17</td>
+                                    <td class="barca-num barca-col-nowrap">4-4-9</td>
+                                    <td class="barca-num barca-hide-xs">9/26</td>
+                                    <td class="barca-num">-17</td>
+                                    <td class="barca-num barca-col-pts">16</td>
+                                </tr>
+                                <tr class="barca-zone--none">
+                                    <td class="barca-col-rank">17</td>
+                                    <td class="barca-col-team">セルタ</td>
+                                    <td class="barca-num">17</td>
+                                    <td class="barca-num barca-col-nowrap">2-8-7</td>
+                                    <td class="barca-num barca-hide-xs">14/21</td>
+                                    <td class="barca-num">-7</td>
+                                    <td class="barca-num barca-col-pts">14</td>
+                                </tr>
+                                <tr class="barca-zone--rel">
+                                    <td class="barca-col-rank">18</td>
+                                    <td class="barca-col-team">レバンテ</td>
+                                    <td class="barca-num">17</td>
+                                    <td class="barca-num barca-col-nowrap">2-7-8</td>
+                                    <td class="barca-num barca-hide-xs">22/31</td>
+                                    <td class="barca-num">-9</td>
+                                    <td class="barca-num barca-col-pts">13</td>
+                                </tr>
+                                <tr class="barca-zone--rel">
+                                    <td class="barca-col-rank">19</td>
+                                    <td class="barca-col-team">エルチェ</td>
+                                    <td class="barca-num">17</td>
+                                    <td class="barca-num barca-col-nowrap">2-6-9</td>
+                                    <td class="barca-num barca-hide-xs">17/28</td>
+                                    <td class="barca-num">-11</td>
+                                    <td class="barca-num barca-col-pts">12</td>
+                                </tr>
+                                <tr class="barca-zone--rel">
+                                    <td class="barca-col-rank">20</td>
+                                    <td class="barca-col-team">マラガ</td>
+                                    <td class="barca-num">17</td>
+                                    <td class="barca-num barca-col-nowrap">0-5-12</td>
+                                    <td class="barca-num barca-hide-xs">15/43</td>
+                                    <td class="barca-num">-28</td>
+                                    <td class="barca-num barca-col-pts">5</td>
+                                </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="barca-zone-legend">
+                    <span class="barca-zone-legend__item"><i class="barca-zone-swatch barca-zone-swatch--cl"></i>CL出場圏 (1〜4位)</span>
+                    <span class="barca-zone-legend__item"><i class="barca-zone-swatch barca-zone-swatch--el"></i>EL圏 (5位)</span>
+                    <span class="barca-zone-legend__item"><i class="barca-zone-swatch barca-zone-swatch--conf"></i>ECL圏 (6位)</span>
+                    <span class="barca-zone-legend__item"><i class="barca-zone-swatch barca-zone-swatch--rel"></i>降格圏 (18〜20位)</span>
+                </div>
+            </div>
+
+            <div class="barca-standings-pane" data-standings-panel="ucl" hidden>
+                    <p class="barca-standings-summary">
+                        <strong>FCバルセロナ 2位（勝ち点 15）</strong>
+                        <span class="barca-standings-gap">8位ラインと+4pt</span>
+                            <span class="barca-sub-text">（8位ライン: 11pt / 24位ライン: 7pt）</span>
+                    </p>
+                <div class="barca-table-wrap">
+                    <table class="barca-table barca-table--standings" id="barca-ucl-table">
+                        <thead>
+                            <tr>
+                                <th class="barca-col-rank">#</th>
+                                <th>チーム</th>
+                                <th class="barca-num">試</th>
+                                <th class="barca-num">勝-分-敗</th>
+                                <th class="barca-num barca-hide-xs">得点/失点</th>
+                                <th class="barca-num">得失</th>
+                                <th class="barca-num">勝点</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                                <tr class="barca-zone--r16">
+                                    <td class="barca-col-rank">1</td>
+                                    <td class="barca-col-team">レアル・マドリー</td>
+                                    <td class="barca-num">6</td>
+                                    <td class="barca-num barca-col-nowrap">6-0-0</td>
+                                    <td class="barca-num barca-hide-xs">22/10</td>
+                                    <td class="barca-num">+12</td>
+                                    <td class="barca-num barca-col-pts">18</td>
+                                </tr>
+                                <tr class="barca-zone--r16 is-barca">
+                                    <td class="barca-col-rank">2</td>
+                                    <td class="barca-col-team">FCバルセロナ</td>
+                                    <td class="barca-num">6</td>
+                                    <td class="barca-num barca-col-nowrap">5-0-1</td>
+                                    <td class="barca-num barca-hide-xs">20/8</td>
+                                    <td class="barca-num">+12</td>
+                                    <td class="barca-num barca-col-pts">15</td>
+                                </tr>
+                                <tr class="barca-zone--r16">
+                                    <td class="barca-col-rank">3</td>
+                                    <td class="barca-col-team">PSG</td>
+                                    <td class="barca-num">6</td>
+                                    <td class="barca-num barca-col-nowrap">4-2-0</td>
+                                    <td class="barca-num barca-hide-xs">23/8</td>
+                                    <td class="barca-num">+15</td>
+                                    <td class="barca-num barca-col-pts">14</td>
+                                </tr>
+                                <tr class="barca-zone--r16">
+                                    <td class="barca-col-rank">4</td>
+                                    <td class="barca-col-team">コモ</td>
+                                    <td class="barca-num">6</td>
+                                    <td class="barca-num barca-col-nowrap">4-1-1</td>
+                                    <td class="barca-num barca-hide-xs">20/6</td>
+                                    <td class="barca-num">+14</td>
+                                    <td class="barca-num barca-col-pts">13</td>
+                                </tr>
+                                <tr class="barca-zone--r16">
+                                    <td class="barca-col-rank">5</td>
+                                    <td class="barca-col-team">ベティス</td>
+                                    <td class="barca-num">6</td>
+                                    <td class="barca-num barca-col-nowrap">4-1-1</td>
+                                    <td class="barca-num barca-hide-xs">10/6</td>
+                                    <td class="barca-num">+4</td>
+                                    <td class="barca-num barca-col-pts">13</td>
+                                </tr>
+                                <tr class="barca-zone--r16">
+                                    <td class="barca-col-rank">6</td>
+                                    <td class="barca-col-team">ドルトムント</td>
+                                    <td class="barca-num">6</td>
+                                    <td class="barca-num barca-col-nowrap">4-1-1</td>
+                                    <td class="barca-num barca-hide-xs">10/7</td>
+                                    <td class="barca-num">+3</td>
+                                    <td class="barca-num barca-col-pts">13</td>
+                                </tr>
+                                <tr class="barca-zone--r16">
+                                    <td class="barca-col-rank">7</td>
+                                    <td class="barca-col-team">リヴァプール</td>
+                                    <td class="barca-num">6</td>
+                                    <td class="barca-num barca-col-nowrap">4-0-2</td>
+                                    <td class="barca-num barca-hide-xs">18/12</td>
+                                    <td class="barca-num">+6</td>
+                                    <td class="barca-num barca-col-pts">12</td>
+                                </tr>
+                                <tr class="barca-zone--r16">
+                                    <td class="barca-col-rank">8</td>
+                                    <td class="barca-col-team">スポルティングCP</td>
+                                    <td class="barca-num">6</td>
+                                    <td class="barca-num barca-col-nowrap">3-2-1</td>
+                                    <td class="barca-num barca-hide-xs">10/6</td>
+                                    <td class="barca-num">+4</td>
+                                    <td class="barca-num barca-col-pts">11</td>
+                                </tr>
+                                <tr class="barca-zone--po_seeded">
+                                    <td class="barca-col-rank">9</td>
+                                    <td class="barca-col-team">アーセナル</td>
+                                    <td class="barca-num">6</td>
+                                    <td class="barca-num barca-col-nowrap">3-2-1</td>
+                                    <td class="barca-num barca-hide-xs">11/8</td>
+                                    <td class="barca-num">+3</td>
+                                    <td class="barca-num barca-col-pts">11</td>
+                                </tr>
+                                <tr class="barca-zone--po_seeded">
+                                    <td class="barca-col-rank">10</td>
+                                    <td class="barca-col-team">アストン・ヴィラ</td>
+                                    <td class="barca-num">6</td>
+                                    <td class="barca-num barca-col-nowrap">3-1-2</td>
+                                    <td class="barca-num barca-hide-xs">13/8</td>
+                                    <td class="barca-num">+5</td>
+                                    <td class="barca-num barca-col-pts">10</td>
+                                </tr>
+                                <tr class="barca-zone--po_seeded">
+                                    <td class="barca-col-rank">11</td>
+                                    <td class="barca-col-team">マンチェスター・シティ</td>
+                                    <td class="barca-num">6</td>
+                                    <td class="barca-num barca-col-nowrap">3-1-2</td>
+                                    <td class="barca-num barca-hide-xs">15/11</td>
+                                    <td class="barca-num">+4</td>
+                                    <td class="barca-num barca-col-pts">10</td>
+                                </tr>
+                                <tr class="barca-zone--po_seeded">
+                                    <td class="barca-col-rank">12</td>
+                                    <td class="barca-col-team">ガラタサライ</td>
+                                    <td class="barca-num">6</td>
+                                    <td class="barca-num barca-col-nowrap">3-1-2</td>
+                                    <td class="barca-num barca-hide-xs">12/12</td>
+                                    <td class="barca-num">+0</td>
+                                    <td class="barca-num barca-col-pts">10</td>
+                                </tr>
+                                <tr class="barca-zone--po_seeded barca-ucl-extra is-collapsed">
+                                    <td class="barca-col-rank">13</td>
+                                    <td class="barca-col-team">インテル</td>
+                                    <td class="barca-num">6</td>
+                                    <td class="barca-num barca-col-nowrap">3-0-3</td>
+                                    <td class="barca-num barca-hide-xs">11/8</td>
+                                    <td class="barca-num">+3</td>
+                                    <td class="barca-num barca-col-pts">9</td>
+                                </tr>
+                                <tr class="barca-zone--po_seeded barca-ucl-extra is-collapsed">
+                                    <td class="barca-col-rank">14</td>
+                                    <td class="barca-col-team">ポルト</td>
+                                    <td class="barca-num">6</td>
+                                    <td class="barca-num barca-col-nowrap">3-0-3</td>
+                                    <td class="barca-num barca-hide-xs">9/8</td>
+                                    <td class="barca-num">+1</td>
+                                    <td class="barca-num barca-col-pts">9</td>
+                                </tr>
+                                <tr class="barca-zone--po_seeded barca-ucl-extra is-collapsed">
+                                    <td class="barca-col-rank">15</td>
+                                    <td class="barca-col-team">クラブ・ブルッヘ</td>
+                                    <td class="barca-num">6</td>
+                                    <td class="barca-num barca-col-nowrap">3-0-3</td>
+                                    <td class="barca-num barca-hide-xs">12/12</td>
+                                    <td class="barca-num">+0</td>
+                                    <td class="barca-num barca-col-pts">9</td>
+                                </tr>
+                                <tr class="barca-zone--po_seeded barca-ucl-extra is-collapsed">
+                                    <td class="barca-col-rank">16</td>
+                                    <td class="barca-col-team">ビジャレアル</td>
+                                    <td class="barca-num">6</td>
+                                    <td class="barca-num barca-col-nowrap">3-0-3</td>
+                                    <td class="barca-num barca-hide-xs">13/16</td>
+                                    <td class="barca-num">-3</td>
+                                    <td class="barca-num barca-col-pts">9</td>
+                                </tr>
+                                <tr class="barca-zone--po_unseeded barca-ucl-extra is-collapsed">
+                                    <td class="barca-col-rank">17</td>
+                                    <td class="barca-col-team">Fenerbahce</td>
+                                    <td class="barca-num">6</td>
+                                    <td class="barca-num barca-col-nowrap">2-3-1</td>
+                                    <td class="barca-num barca-hide-xs">9/13</td>
+                                    <td class="barca-num">-4</td>
+                                    <td class="barca-num barca-col-pts">9</td>
+                                </tr>
+                                <tr class="barca-zone--po_unseeded barca-ucl-extra is-collapsed">
+                                    <td class="barca-col-rank">18</td>
+                                    <td class="barca-col-team">バイエルン</td>
+                                    <td class="barca-num">6</td>
+                                    <td class="barca-num barca-col-nowrap">2-2-2</td>
+                                    <td class="barca-num barca-hide-xs">16/12</td>
+                                    <td class="barca-num">+4</td>
+                                    <td class="barca-num barca-col-pts">8</td>
+                                </tr>
+                                <tr class="barca-zone--po_unseeded barca-ucl-extra is-collapsed">
+                                    <td class="barca-col-rank">19</td>
+                                    <td class="barca-col-team">アトレティコ・マドリー</td>
+                                    <td class="barca-num">6</td>
+                                    <td class="barca-num barca-col-nowrap">2-2-2</td>
+                                    <td class="barca-num barca-hide-xs">7/6</td>
+                                    <td class="barca-num">+1</td>
+                                    <td class="barca-num barca-col-pts">8</td>
+                                </tr>
+                                <tr class="barca-zone--po_unseeded barca-ucl-extra is-collapsed">
+                                    <td class="barca-col-rank">20</td>
+                                    <td class="barca-col-team">マンチェスター・ユナイテッド</td>
+                                    <td class="barca-num">6</td>
+                                    <td class="barca-num barca-col-nowrap">2-2-2</td>
+                                    <td class="barca-num barca-hide-xs">11/11</td>
+                                    <td class="barca-num">+0</td>
+                                    <td class="barca-num barca-col-pts">8</td>
+                                </tr>
+                                <tr class="barca-zone--po_unseeded barca-ucl-extra is-collapsed">
+                                    <td class="barca-col-rank">21</td>
+                                    <td class="barca-col-team">シャフタール</td>
+                                    <td class="barca-num">6</td>
+                                    <td class="barca-num barca-col-nowrap">2-1-3</td>
+                                    <td class="barca-num barca-hide-xs">7/5</td>
+                                    <td class="barca-num">+2</td>
+                                    <td class="barca-num barca-col-pts">7</td>
+                                </tr>
+                                <tr class="barca-zone--po_unseeded barca-ucl-extra is-collapsed">
+                                    <td class="barca-col-rank">22</td>
+                                    <td class="barca-col-team">LASK Linz</td>
+                                    <td class="barca-num">6</td>
+                                    <td class="barca-num barca-col-nowrap">2-1-3</td>
+                                    <td class="barca-num barca-hide-xs">12/12</td>
+                                    <td class="barca-num">+0</td>
+                                    <td class="barca-num barca-col-pts">7</td>
+                                </tr>
+                                <tr class="barca-zone--po_unseeded barca-ucl-extra is-collapsed">
+                                    <td class="barca-col-rank">23</td>
+                                    <td class="barca-col-team">シュトゥットガルト</td>
+                                    <td class="barca-num">6</td>
+                                    <td class="barca-num barca-col-nowrap">2-1-3</td>
+                                    <td class="barca-num barca-hide-xs">7/7</td>
+                                    <td class="barca-num">+0</td>
+                                    <td class="barca-num barca-col-pts">7</td>
+                                </tr>
+                                <tr class="barca-zone--po_unseeded">
+                                    <td class="barca-col-rank">24</td>
+                                    <td class="barca-col-team">ヴィキング</td>
+                                    <td class="barca-num">6</td>
+                                    <td class="barca-num barca-col-nowrap">2-1-3</td>
+                                    <td class="barca-num barca-hide-xs">12/14</td>
+                                    <td class="barca-num">-2</td>
+                                    <td class="barca-num barca-col-pts">7</td>
+                                </tr>
+                                <tr class="barca-zone--elim">
+                                    <td class="barca-col-rank">25</td>
+                                    <td class="barca-col-team">ナポリ</td>
+                                    <td class="barca-num">6</td>
+                                    <td class="barca-num barca-col-nowrap">2-1-3</td>
+                                    <td class="barca-num barca-hide-xs">10/14</td>
+                                    <td class="barca-num">-4</td>
+                                    <td class="barca-num barca-col-pts">7</td>
+                                </tr>
+                                <tr class="barca-zone--elim barca-ucl-extra is-collapsed">
+                                    <td class="barca-col-rank">26</td>
+                                    <td class="barca-col-team">ライプツィヒ</td>
+                                    <td class="barca-num">6</td>
+                                    <td class="barca-num barca-col-nowrap">2-1-3</td>
+                                    <td class="barca-num barca-hide-xs">9/13</td>
+                                    <td class="barca-num">-4</td>
+                                    <td class="barca-num barca-col-pts">7</td>
+                                </tr>
+                                <tr class="barca-zone--elim barca-ucl-extra is-collapsed">
+                                    <td class="barca-col-rank">27</td>
+                                    <td class="barca-col-team">リール</td>
+                                    <td class="barca-num">6</td>
+                                    <td class="barca-num barca-col-nowrap">2-1-3</td>
+                                    <td class="barca-num barca-hide-xs">7/11</td>
+                                    <td class="barca-num">-4</td>
+                                    <td class="barca-num barca-col-pts">7</td>
+                                </tr>
+                                <tr class="barca-zone--elim barca-ucl-extra is-collapsed">
+                                    <td class="barca-col-rank">28</td>
+                                    <td class="barca-col-team">ボデ/グリムト</td>
+                                    <td class="barca-num">6</td>
+                                    <td class="barca-num barca-col-nowrap">2-1-3</td>
+                                    <td class="barca-num barca-hide-xs">5/13</td>
+                                    <td class="barca-num">-8</td>
+                                    <td class="barca-num barca-col-pts">7</td>
+                                </tr>
+                                <tr class="barca-zone--elim barca-ucl-extra is-collapsed">
+                                    <td class="barca-col-rank">29</td>
+                                    <td class="barca-col-team">ローマ</td>
+                                    <td class="barca-num">6</td>
+                                    <td class="barca-num barca-col-nowrap">1-3-2</td>
+                                    <td class="barca-num barca-hide-xs">12/10</td>
+                                    <td class="barca-num">+2</td>
+                                    <td class="barca-num barca-col-pts">6</td>
+                                </tr>
+                                <tr class="barca-zone--elim barca-ucl-extra is-collapsed">
+                                    <td class="barca-col-rank">30</td>
+                                    <td class="barca-col-team">ランス</td>
+                                    <td class="barca-num">6</td>
+                                    <td class="barca-num barca-col-nowrap">2-0-4</td>
+                                    <td class="barca-num barca-hide-xs">9/19</td>
+                                    <td class="barca-num">-10</td>
+                                    <td class="barca-num barca-col-pts">6</td>
+                                </tr>
+                                <tr class="barca-zone--elim barca-ucl-extra is-collapsed">
+                                    <td class="barca-col-rank">31</td>
+                                    <td class="barca-col-team">PSV</td>
+                                    <td class="barca-num">6</td>
+                                    <td class="barca-num barca-col-nowrap">1-2-3</td>
+                                    <td class="barca-num barca-hide-xs">5/10</td>
+                                    <td class="barca-num">-5</td>
+                                    <td class="barca-num barca-col-pts">5</td>
+                                </tr>
+                                <tr class="barca-zone--elim barca-ucl-extra is-collapsed">
+                                    <td class="barca-col-rank">32</td>
+                                    <td class="barca-col-team">スラヴィア・プラハ</td>
+                                    <td class="barca-num">6</td>
+                                    <td class="barca-num barca-col-nowrap">1-1-4</td>
+                                    <td class="barca-num barca-hide-xs">10/13</td>
+                                    <td class="barca-num">-3</td>
+                                    <td class="barca-num barca-col-pts">4</td>
+                                </tr>
+                                <tr class="barca-zone--elim barca-ucl-extra is-collapsed">
+                                    <td class="barca-col-rank">33</td>
+                                    <td class="barca-col-team">AEKアテネ</td>
+                                    <td class="barca-num">6</td>
+                                    <td class="barca-num barca-col-nowrap">1-1-4</td>
+                                    <td class="barca-num barca-hide-xs">8/15</td>
+                                    <td class="barca-num">-7</td>
+                                    <td class="barca-num barca-col-pts">4</td>
+                                </tr>
+                                <tr class="barca-zone--elim barca-ucl-extra is-collapsed">
+                                    <td class="barca-col-rank">34</td>
+                                    <td class="barca-col-team">フェイエノールト</td>
+                                    <td class="barca-num">6</td>
+                                    <td class="barca-num barca-col-nowrap">1-0-5</td>
+                                    <td class="barca-num barca-hide-xs">6/15</td>
+                                    <td class="barca-num">-9</td>
+                                    <td class="barca-num barca-col-pts">3</td>
+                                </tr>
+                                <tr class="barca-zone--elim barca-ucl-extra is-collapsed">
+                                    <td class="barca-col-rank">35</td>
+                                    <td class="barca-col-team">サバフ</td>
+                                    <td class="barca-num">6</td>
+                                    <td class="barca-num barca-col-nowrap">1-0-5</td>
+                                    <td class="barca-num barca-hide-xs">7/18</td>
+                                    <td class="barca-num">-11</td>
+                                    <td class="barca-num barca-col-pts">3</td>
+                                </tr>
+                                <tr class="barca-zone--elim barca-ucl-extra is-collapsed">
+                                    <td class="barca-col-rank">36</td>
+                                    <td class="barca-col-team">Slovan Bratislava</td>
+                                    <td class="barca-num">6</td>
+                                    <td class="barca-num barca-col-nowrap">0-0-6</td>
+                                    <td class="barca-num barca-hide-xs">1/22</td>
+                                    <td class="barca-num">-21</td>
+                                    <td class="barca-num barca-col-pts">0</td>
+                                </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="barca-ucl-toggle-wrap">
+                    <button type="button" class="barca-btn-subtle" id="barca-ucl-expand" aria-expanded="false">全36チームを表示</button>
+                </div>
+                <div class="barca-zone-legend">
+                    <span class="barca-zone-legend__item"><i class="barca-zone-swatch barca-zone-swatch--r16"></i>ラウンド16直行 (1〜8位)</span>
+                    <span class="barca-zone-legend__item"><i class="barca-zone-swatch barca-zone-swatch--po_seeded"></i>POシード (9〜16位)</span>
+                    <span class="barca-zone-legend__item"><i class="barca-zone-swatch barca-zone-swatch--po_unseeded"></i>PO非シード (17〜24位)</span>
+                    <span class="barca-zone-legend__item"><i class="barca-zone-swatch barca-zone-swatch--elim"></i>敗退圏 (25〜36位)</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: Player Leaderboard & Discipline Watch -->
+        <section class="barca-info-section barca-stats-section" id="players">
+            <h2 class="barca-info-heading">選手スタッツ・累積警告リーチ</h2>
+
+                <div class="barca-callout barca-discipline-box" aria-label="累積警告・出場停止リーチ">
+                    <h3 class="barca-callout__title">累積警告・出場停止リーチ注意</h3>
+                    <div class="barca-discipline-groups">
+                            <div class="barca-discipline-group">
+                                <span class="barca-discipline-comp">ラ・リーガ（5枚で出場停止）</span>
+                                <div class="barca-discipline-chips">
+                                        <span class="barca-discipline-chip barca-discipline-chip--danger">
+                                            <strong>#7 フェルミン・ロペス</strong>
+                                            <span class="barca-yc-count">黄4</span>
+                                            <span class="barca-discipline-note">あと1枚で出場停止</span>
+                                        </span>
+                                        <span class="barca-discipline-chip barca-discipline-chip--danger">
+                                            <strong>#10 ラミン・ヤマル</strong>
+                                            <span class="barca-yc-count">黄4</span>
+                                            <span class="barca-discipline-note">あと1枚で出場停止</span>
+                                        </span>
+                                        <span class="barca-discipline-chip barca-discipline-chip--watch">
+                                            <strong>#2 ジョアン・カンセロ</strong>
+                                            <span class="barca-yc-count">黄3</span>
+                                            <span class="barca-discipline-note">あと2枚で出場停止</span>
+                                        </span>
+                                </div>
+                            </div>
+                    </div>
+                </div>
+
+            <div class="barca-player-controls">
+                <div class="barca-filter-group" role="group" aria-label="大会で絞り込む">
+                    <button type="button" class="barca-news-filter is-active" data-player-comp="all" aria-pressed="true">公式戦すべて</button>
+                    <button type="button" class="barca-news-filter" data-player-comp="laliga" aria-pressed="false">ラ・リーガ</button>
+                    <button type="button" class="barca-news-filter" data-player-comp="ucl" aria-pressed="false">UEFA CL</button>
+                    <button type="button" class="barca-news-filter" data-player-comp="copa" aria-pressed="false">コパ</button>
+                </div>
+                <div class="barca-stats-tabs" role="tablist" aria-label="選手スタッツ指標切替">
+                    <button type="button" class="barca-stats-tab is-active" role="tab" aria-selected="true" data-player-metric="ga">得点・G+A</button>
+                    <button type="button" class="barca-stats-tab" role="tab" aria-selected="false" data-player-metric="minutes">出場時間</button>
+                    <button type="button" class="barca-stats-tab" role="tab" aria-selected="false" data-player-metric="cards">カード・警告</button>
+                    <button type="button" class="barca-stats-tab" role="tab" aria-selected="false" data-player-metric="table">全選手一覧</button>
+                </div>
+            </div>
+
+            <div id="barca-player-board" class="barca-player-board">
+                <div class="barca-leader-list">
+                            <div class="barca-leader-row">
+                                <span class="barca-leader-rank">1</span>
+                                <div class="barca-leader-info">
+                                    <div class="barca-leader-name-line">
+                                        <span class="barca-shirt-num">#11</span>
+                                        <span class="barca-leader-name">ラフィーニャ</span>
+                                        <span class="barca-pos-mini">FW</span>
+                                    </div>
+                                    <div class="barca-leader-bar-wrap">
+                                        <div class="barca-leader-bar barca-leader-bar--goals" style="width: 85.3%;"></div>
+                                        <div class="barca-leader-bar barca-leader-bar--assists" style="width: 14.7%;"></div>
+                                    </div>
+                                </div>
+                                <div class="barca-leader-metrics">
+                                    <strong class="barca-leader-main">34 <small>G+A</small></strong>
+                                    <span class="barca-leader-sub">29G / 5A（22試）</span>
+                                </div>
+                            </div>
+                            <div class="barca-leader-row">
+                                <span class="barca-leader-rank">2</span>
+                                <div class="barca-leader-info">
+                                    <div class="barca-leader-name-line">
+                                        <span class="barca-shirt-num">#10</span>
+                                        <span class="barca-leader-name">ラミン・ヤマル</span>
+<span class="barca-lm-tag">LM</span>                                        <span class="barca-pos-mini">FW</span>
+                                    </div>
+                                    <div class="barca-leader-bar-wrap">
+                                        <div class="barca-leader-bar barca-leader-bar--goals" style="width: 44.1%;"></div>
+                                        <div class="barca-leader-bar barca-leader-bar--assists" style="width: 44.1%;"></div>
+                                    </div>
+                                </div>
+                                <div class="barca-leader-metrics">
+                                    <strong class="barca-leader-main">30 <small>G+A</small></strong>
+                                    <span class="barca-leader-sub">15G / 15A（19試）</span>
+                                </div>
+                            </div>
+                            <div class="barca-leader-row">
+                                <span class="barca-leader-rank">3</span>
+                                <div class="barca-leader-info">
+                                    <div class="barca-leader-name-line">
+                                        <span class="barca-shirt-num">#7</span>
+                                        <span class="barca-leader-name">フェルミン・ロペス</span>
+<span class="barca-lm-tag">LM</span>                                        <span class="barca-pos-mini">MF</span>
+                                    </div>
+                                    <div class="barca-leader-bar-wrap">
+                                        <div class="barca-leader-bar barca-leader-bar--goals" style="width: 35.3%;"></div>
+                                        <div class="barca-leader-bar barca-leader-bar--assists" style="width: 23.5%;"></div>
+                                    </div>
+                                </div>
+                                <div class="barca-leader-metrics">
+                                    <strong class="barca-leader-main">20 <small>G+A</small></strong>
+                                    <span class="barca-leader-sub">12G / 8A（22試）</span>
+                                </div>
+                            </div>
+                            <div class="barca-leader-row">
+                                <span class="barca-leader-rank">4</span>
+                                <div class="barca-leader-info">
+                                    <div class="barca-leader-name-line">
+                                        <span class="barca-shirt-num">#14</span>
+                                        <span class="barca-leader-name">カリム・アデイェミ</span>
+                                        <span class="barca-pos-mini">FW</span>
+                                    </div>
+                                    <div class="barca-leader-bar-wrap">
+                                        <div class="barca-leader-bar barca-leader-bar--goals" style="width: 20.6%;"></div>
+                                        <div class="barca-leader-bar barca-leader-bar--assists" style="width: 11.8%;"></div>
+                                    </div>
+                                </div>
+                                <div class="barca-leader-metrics">
+                                    <strong class="barca-leader-main">11 <small>G+A</small></strong>
+                                    <span class="barca-leader-sub">7G / 4A（24試）</span>
+                                </div>
+                            </div>
+                            <div class="barca-leader-row">
+                                <span class="barca-leader-rank">5</span>
+                                <div class="barca-leader-info">
+                                    <div class="barca-leader-name-line">
+                                        <span class="barca-shirt-num">#17</span>
+                                        <span class="barca-leader-name">アンソニー・ゴードン</span>
+                                        <span class="barca-pos-mini">FW</span>
+                                    </div>
+                                    <div class="barca-leader-bar-wrap">
+                                        <div class="barca-leader-bar barca-leader-bar--goals" style="width: 17.6%;"></div>
+                                        <div class="barca-leader-bar barca-leader-bar--assists" style="width: 14.7%;"></div>
+                                    </div>
+                                </div>
+                                <div class="barca-leader-metrics">
+                                    <strong class="barca-leader-main">11 <small>G+A</small></strong>
+                                    <span class="barca-leader-sub">6G / 5A（24試）</span>
+                                </div>
+                            </div>
+                            <div class="barca-leader-row">
+                                <span class="barca-leader-rank">6</span>
+                                <div class="barca-leader-info">
+                                    <div class="barca-leader-name-line">
+                                        <span class="barca-shirt-num">#2</span>
+                                        <span class="barca-leader-name">ジョアン・カンセロ</span>
+                                        <span class="barca-pos-mini">DF</span>
+                                    </div>
+                                    <div class="barca-leader-bar-wrap">
+                                        <div class="barca-leader-bar barca-leader-bar--goals" style="width: 8.8%;"></div>
+                                        <div class="barca-leader-bar barca-leader-bar--assists" style="width: 23.5%;"></div>
+                                    </div>
+                                </div>
+                                <div class="barca-leader-metrics">
+                                    <strong class="barca-leader-main">11 <small>G+A</small></strong>
+                                    <span class="barca-leader-sub">3G / 8A（21試）</span>
+                                </div>
+                            </div>
+                            <div class="barca-leader-row">
+                                <span class="barca-leader-rank">7</span>
+                                <div class="barca-leader-info">
+                                    <div class="barca-leader-name-line">
+                                        <span class="barca-shirt-num">#9</span>
+                                        <span class="barca-leader-name">ガブリエウ・ジェズス</span>
+                                        <span class="barca-pos-mini">FW</span>
+                                    </div>
+                                    <div class="barca-leader-bar-wrap">
+                                        <div class="barca-leader-bar barca-leader-bar--goals" style="width: 26.5%;"></div>
+                                        <div class="barca-leader-bar barca-leader-bar--assists" style="width: 2.9%;"></div>
+                                    </div>
+                                </div>
+                                <div class="barca-leader-metrics">
+                                    <strong class="barca-leader-main">10 <small>G+A</small></strong>
+                                    <span class="barca-leader-sub">9G / 1A（17試）</span>
+                                </div>
+                            </div>
+                            <div class="barca-leader-row">
+                                <span class="barca-leader-rank">8</span>
+                                <div class="barca-leader-info">
+                                    <div class="barca-leader-name-line">
+                                        <span class="barca-shirt-num">#20</span>
+                                        <span class="barca-leader-name">ダニ・オルモ</span>
+<span class="barca-lm-tag">LM</span>                                        <span class="barca-pos-mini">MF</span>
+                                    </div>
+                                    <div class="barca-leader-bar-wrap">
+                                        <div class="barca-leader-bar barca-leader-bar--goals" style="width: 5.9%;"></div>
+                                        <div class="barca-leader-bar barca-leader-bar--assists" style="width: 17.6%;"></div>
+                                    </div>
+                                </div>
+                                <div class="barca-leader-metrics">
+                                    <strong class="barca-leader-main">8 <small>G+A</small></strong>
+                                    <span class="barca-leader-sub">2G / 6A（21試）</span>
+                                </div>
+                            </div>
+                            <div class="barca-leader-row">
+                                <span class="barca-leader-rank">9</span>
+                                <div class="barca-leader-info">
+                                    <div class="barca-leader-name-line">
+                                        <span class="barca-shirt-num">#8</span>
+                                        <span class="barca-leader-name">ペドリ</span>
+                                        <span class="barca-pos-mini">MF</span>
+                                    </div>
+                                    <div class="barca-leader-bar-wrap">
+                                        <div class="barca-leader-bar barca-leader-bar--goals" style="width: 2.9%;"></div>
+                                        <div class="barca-leader-bar barca-leader-bar--assists" style="width: 14.7%;"></div>
+                                    </div>
+                                </div>
+                                <div class="barca-leader-metrics">
+                                    <strong class="barca-leader-main">6 <small>G+A</small></strong>
+                                    <span class="barca-leader-sub">1G / 5A（22試）</span>
+                                </div>
+                            </div>
+                            <div class="barca-leader-row">
+                                <span class="barca-leader-rank">10</span>
+                                <div class="barca-leader-info">
+                                    <div class="barca-leader-name-line">
+                                        <span class="barca-shirt-num">#12</span>
+                                        <span class="barca-leader-name">シャビ・エスパルト</span>
+<span class="barca-lm-tag">LM</span>                                        <span class="barca-pos-mini">DF</span>
+                                    </div>
+                                    <div class="barca-leader-bar-wrap">
+                                        <div class="barca-leader-bar barca-leader-bar--goals" style="width: 5.9%;"></div>
+                                        <div class="barca-leader-bar barca-leader-bar--assists" style="width: 5.9%;"></div>
+                                    </div>
+                                </div>
+                                <div class="barca-leader-metrics">
+                                    <strong class="barca-leader-main">4 <small>G+A</small></strong>
+                                    <span class="barca-leader-sub">2G / 2A（10試）</span>
+                                </div>
+                            </div>
+                            <div class="barca-leader-row">
+                                <span class="barca-leader-rank">11</span>
+                                <div class="barca-leader-info">
+                                    <div class="barca-leader-name-line">
+                                        <span class="barca-shirt-num">#16</span>
+                                        <span class="barca-leader-name">ロドリ</span>
+                                        <span class="barca-pos-mini">MF</span>
+                                    </div>
+                                    <div class="barca-leader-bar-wrap">
+                                        <div class="barca-leader-bar barca-leader-bar--goals" style="width: 2.9%;"></div>
+                                        <div class="barca-leader-bar barca-leader-bar--assists" style="width: 5.9%;"></div>
+                                    </div>
+                                </div>
+                                <div class="barca-leader-metrics">
+                                    <strong class="barca-leader-main">3 <small>G+A</small></strong>
+                                    <span class="barca-leader-sub">1G / 2A（20試）</span>
+                                </div>
+                            </div>
+                            <div class="barca-leader-row">
+                                <span class="barca-leader-rank">12</span>
+                                <div class="barca-leader-info">
+                                    <div class="barca-leader-name-line">
+                                        <span class="barca-shirt-num">#18</span>
+                                        <span class="barca-leader-name">ジェラール・マルティン</span>
+                                        <span class="barca-pos-mini">DF</span>
+                                    </div>
+                                    <div class="barca-leader-bar-wrap">
+                                        <div class="barca-leader-bar barca-leader-bar--goals" style="width: 2.9%;"></div>
+                                        <div class="barca-leader-bar barca-leader-bar--assists" style="width: 2.9%;"></div>
+                                    </div>
+                                </div>
+                                <div class="barca-leader-metrics">
+                                    <strong class="barca-leader-main">2 <small>G+A</small></strong>
+                                    <span class="barca-leader-sub">1G / 1A（23試）</span>
+                                </div>
+                            </div>
+                </div>
+            </div>
+            <p class="barca-stats-foot-note">※ 出場時間は試合詳細の交代・退場イベントから算出（アディショナルタイム除く最大90分／延長120分換算）。<span class="barca-lm-tag">LM</span> はラ・マシア／カンテラ出身。</p>
+        </section>
+
+        <!-- Section 4: 4-2-3-1 Depth Chart linked with Injuries/Suspensions -->
+        <section class="barca-info-section barca-stats-section" id="depth">
+            <div class="barca-stats-head-row">
+                <h2 class="barca-info-heading">ポジション別デプスチャート（4-2-3-1）</h2>
+                <a href="https://barca.fm/injuries/" class="barca-inline-section-link">負傷者・出場停止の詳細 →</a>
+            </div>
+            <p class="barca-stats-section-desc">
+                <a href="https://barca.fm/injuries/">負傷者・出場停止データ</a>と自動連動しています。各スロットの番号は序列の目安、右端の数値は今季公式戦の出場時間です。
+            </p>
+            <div class="barca-depth-legend">
+                <span class="barca-depth-legend__item"><span class="barca-badge barca-badge--out">離脱中</span></span>
+                <span class="barca-depth-legend__item"><span class="barca-badge barca-badge--doubt">出場微妙</span></span>
+                <span class="barca-depth-legend__item"><span class="barca-badge barca-badge--recovering">復帰濃厚</span></span>
+                <span class="barca-depth-legend__item"><span class="barca-badge barca-badge--suspended">出場停止</span></span>
+                <span class="barca-depth-legend__item"><span class="barca-lm-tag">LM</span> カンテラ出身</span>
+            </div>
+
+            <div class="barca-pitch-board">
+                        <div class="barca-pitch-row barca-pitch-row--fw" data-row="FW">
+                                <div class="barca-depth-card">
+                                    <div class="barca-depth-card__head">
+                                        <span class="barca-depth-card__code">CF</span>
+                                        <span class="barca-depth-card__label">センターフォワード</span>
+                                    </div>
+                                    <ol class="barca-depth-list">
+                                                <li class="barca-depth-player">
+                                                    <span class="barca-depth-order">1</span>
+                                                    <span class="barca-depth-player__main">
+                                                        <span class="barca-depth-player__name">
+                                                            <span class="barca-shirt-num">#11</span>
+                                                            ラフィーニャ
+                                                        </span>
+                                                    </span>
+                                                    <span class="barca-depth-mins">1568'</span>
+                                                </li>
+                                                <li class="barca-depth-player">
+                                                    <span class="barca-depth-order">2</span>
+                                                    <span class="barca-depth-player__main">
+                                                        <span class="barca-depth-player__name">
+                                                            <span class="barca-shirt-num">#9</span>
+                                                            ガブリエウ・ジェズス
+                                                        </span>
+                                                    </span>
+                                                    <span class="barca-depth-mins">572'</span>
+                                                </li>
+                                                <li class="barca-depth-player">
+                                                    <span class="barca-depth-order">3</span>
+                                                    <span class="barca-depth-player__main">
+                                                        <span class="barca-depth-player__name">
+                                                            <span class="barca-shirt-num">#14</span>
+                                                            カリム・アデイェミ
+                                                        </span>
+                                                    </span>
+                                                    <span class="barca-depth-mins">1092'</span>
+                                                </li>
+                                    </ol>
+                                </div>
+                        </div>
+                        <div class="barca-pitch-row barca-pitch-row--am" data-row="2列目">
+                                <div class="barca-depth-card">
+                                    <div class="barca-depth-card__head">
+                                        <span class="barca-depth-card__code">LW</span>
+                                        <span class="barca-depth-card__label">左ウイング</span>
+                                    </div>
+                                    <ol class="barca-depth-list">
+                                                <li class="barca-depth-player">
+                                                    <span class="barca-depth-order">1</span>
+                                                    <span class="barca-depth-player__main">
+                                                        <span class="barca-depth-player__name">
+                                                            <span class="barca-shirt-num">#17</span>
+                                                            アンソニー・ゴードン
+                                                        </span>
+                                                    </span>
+                                                    <span class="barca-depth-mins">1552'</span>
+                                                </li>
+                                                <li class="barca-depth-player">
+                                                    <span class="barca-depth-order">2</span>
+                                                    <span class="barca-depth-player__main">
+                                                        <span class="barca-depth-player__name">
+                                                            <span class="barca-shirt-num">#14</span>
+                                                            カリム・アデイェミ
+                                                        </span>
+                                                    </span>
+                                                    <span class="barca-depth-mins">1092'</span>
+                                                </li>
+                                                <li class="barca-depth-player">
+                                                    <span class="barca-depth-order">3</span>
+                                                    <span class="barca-depth-player__main">
+                                                        <span class="barca-depth-player__name">
+                                                            <span class="barca-shirt-num">#11</span>
+                                                            ラフィーニャ
+                                                        </span>
+                                                    </span>
+                                                    <span class="barca-depth-mins">1568'</span>
+                                                </li>
+                                    </ol>
+                                </div>
+                                <div class="barca-depth-card">
+                                    <div class="barca-depth-card__head">
+                                        <span class="barca-depth-card__code">AM</span>
+                                        <span class="barca-depth-card__label">トップ下</span>
+                                    </div>
+                                    <ol class="barca-depth-list">
+                                                <li class="barca-depth-player">
+                                                    <span class="barca-depth-order">1</span>
+                                                    <span class="barca-depth-player__main">
+                                                        <span class="barca-depth-player__name">
+                                                            <span class="barca-shirt-num">#7</span>
+                                                            フェルミン・ロペス
+<span class="barca-lm-tag">LM</span>                                                        </span>
+                                                    </span>
+                                                    <span class="barca-depth-mins">1496'</span>
+                                                </li>
+                                                <li class="barca-depth-player">
+                                                    <span class="barca-depth-order">2</span>
+                                                    <span class="barca-depth-player__main">
+                                                        <span class="barca-depth-player__name">
+                                                            <span class="barca-shirt-num">#20</span>
+                                                            ダニ・オルモ
+<span class="barca-lm-tag">LM</span>                                                        </span>
+                                                    </span>
+                                                    <span class="barca-depth-mins">1034'</span>
+                                                </li>
+                                                <li class="barca-depth-player">
+                                                    <span class="barca-depth-order">3</span>
+                                                    <span class="barca-depth-player__main">
+                                                        <span class="barca-depth-player__name">
+                                                            <span class="barca-shirt-num">#6</span>
+                                                            ガビ
+<span class="barca-lm-tag">LM</span>                                                        </span>
+                                                    </span>
+                                                    <span class="barca-depth-mins">505'</span>
+                                                </li>
+                                    </ol>
+                                </div>
+                                <div class="barca-depth-card">
+                                    <div class="barca-depth-card__head">
+                                        <span class="barca-depth-card__code">RW</span>
+                                        <span class="barca-depth-card__label">右ウイング</span>
+                                    </div>
+                                    <ol class="barca-depth-list">
+                                                <li class="barca-depth-player is-flagged is-flag-recovering">
+                                                    <span class="barca-depth-order">1</span>
+                                                    <span class="barca-depth-player__main">
+                                                        <span class="barca-depth-player__name">
+                                                            <span class="barca-shirt-num">#10</span>
+                                                            ラミン・ヤマル
+<span class="barca-lm-tag">LM</span>                                                        </span>
+                                                            <span class="barca-badge barca-badge--recovering barca-badge--xs">復帰濃厚</span>
+                                                    </span>
+                                                    <span class="barca-depth-mins">1597'</span>
+                                                </li>
+                                                <li class="barca-depth-player is-flagged is-flag-out">
+                                                    <span class="barca-depth-order">2</span>
+                                                    <span class="barca-depth-player__main">
+                                                        <span class="barca-depth-player__name">
+                                                            <span class="barca-shirt-num">#19</span>
+                                                            ルーニー・バルドジ
+                                                        </span>
+                                                            <span class="barca-badge barca-badge--out barca-badge--xs">長期離脱</span>
+                                                    </span>
+                                                    <span class="barca-depth-mins">0'</span>
+                                                </li>
+                                                <li class="barca-depth-player">
+                                                    <span class="barca-depth-order">3</span>
+                                                    <span class="barca-depth-player__main">
+                                                        <span class="barca-depth-player__name">
+                                                            <span class="barca-shirt-num">#17</span>
+                                                            アンソニー・ゴードン
+                                                        </span>
+                                                    </span>
+                                                    <span class="barca-depth-mins">1552'</span>
+                                                </li>
+                                    </ol>
+                                </div>
+                        </div>
+                        <div class="barca-pitch-row barca-pitch-row--dm" data-row="中盤">
+                                <div class="barca-depth-card">
+                                    <div class="barca-depth-card__head">
+                                        <span class="barca-depth-card__code">LDM</span>
+                                        <span class="barca-depth-card__label">ボランチ（ピボーテ）</span>
+                                    </div>
+                                    <ol class="barca-depth-list">
+                                                <li class="barca-depth-player">
+                                                    <span class="barca-depth-order">1</span>
+                                                    <span class="barca-depth-player__main">
+                                                        <span class="barca-depth-player__name">
+                                                            <span class="barca-shirt-num">#16</span>
+                                                            ロドリ
+                                                        </span>
+                                                    </span>
+                                                    <span class="barca-depth-mins">1355'</span>
+                                                </li>
+                                                <li class="barca-depth-player">
+                                                    <span class="barca-depth-order">2</span>
+                                                    <span class="barca-depth-player__main">
+                                                        <span class="barca-depth-player__name">
+                                                            <span class="barca-shirt-num">#22</span>
+                                                            マルク・ベルナル
+<span class="barca-lm-tag">LM</span>                                                        </span>
+                                                    </span>
+                                                    <span class="barca-depth-mins">824'</span>
+                                                </li>
+                                                <li class="barca-depth-player is-flagged is-flag-out">
+                                                    <span class="barca-depth-order">3</span>
+                                                    <span class="barca-depth-player__main">
+                                                        <span class="barca-depth-player__name">
+                                                            <span class="barca-shirt-num">#21</span>
+                                                            フレンキー・デ・ヨング
+                                                        </span>
+                                                            <span class="barca-badge barca-badge--out barca-badge--xs">離脱中</span>
+                                                    </span>
+                                                    <span class="barca-depth-mins">382'</span>
+                                                </li>
+                                    </ol>
+                                </div>
+                                <div class="barca-depth-card">
+                                    <div class="barca-depth-card__head">
+                                        <span class="barca-depth-card__code">RDM</span>
+                                        <span class="barca-depth-card__label">インテリオール</span>
+                                    </div>
+                                    <ol class="barca-depth-list">
+                                                <li class="barca-depth-player">
+                                                    <span class="barca-depth-order">1</span>
+                                                    <span class="barca-depth-player__main">
+                                                        <span class="barca-depth-player__name">
+                                                            <span class="barca-shirt-num">#8</span>
+                                                            ペドリ
+                                                        </span>
+                                                    </span>
+                                                    <span class="barca-depth-mins">1478'</span>
+                                                </li>
+                                                <li class="barca-depth-player is-flagged is-flag-out">
+                                                    <span class="barca-depth-order">2</span>
+                                                    <span class="barca-depth-player__main">
+                                                        <span class="barca-depth-player__name">
+                                                            <span class="barca-shirt-num">#21</span>
+                                                            フレンキー・デ・ヨング
+                                                        </span>
+                                                            <span class="barca-badge barca-badge--out barca-badge--xs">離脱中</span>
+                                                    </span>
+                                                    <span class="barca-depth-mins">382'</span>
+                                                </li>
+                                                <li class="barca-depth-player">
+                                                    <span class="barca-depth-order">3</span>
+                                                    <span class="barca-depth-player__main">
+                                                        <span class="barca-depth-player__name">
+                                                            <span class="barca-shirt-num">#6</span>
+                                                            ガビ
+<span class="barca-lm-tag">LM</span>                                                        </span>
+                                                    </span>
+                                                    <span class="barca-depth-mins">505'</span>
+                                                </li>
+                                                <li class="barca-depth-player">
+                                                    <span class="barca-depth-order">4</span>
+                                                    <span class="barca-depth-player__main">
+                                                        <span class="barca-depth-player__name">
+                                                            <span class="barca-shirt-num">#4</span>
+                                                            ブライアン・ファリーニャス
+<span class="barca-lm-tag">LM</span>                                                        </span>
+                                                    </span>
+                                                    <span class="barca-depth-mins">313'</span>
+                                                </li>
+                                    </ol>
+                                </div>
+                        </div>
+                        <div class="barca-pitch-row barca-pitch-row--df" data-row="DF">
+                                <div class="barca-depth-card">
+                                    <div class="barca-depth-card__head">
+                                        <span class="barca-depth-card__code">LB</span>
+                                        <span class="barca-depth-card__label">左SB</span>
+                                    </div>
+                                    <ol class="barca-depth-list">
+                                                <li class="barca-depth-player is-flagged is-flag-suspended">
+                                                    <span class="barca-depth-order">1</span>
+                                                    <span class="barca-depth-player__main">
+                                                        <span class="barca-depth-player__name">
+                                                            <span class="barca-shirt-num">#2</span>
+                                                            ジョアン・カンセロ
+                                                        </span>
+                                                            <span class="barca-badge barca-badge--suspended barca-badge--xs">出場停止</span>
+                                                    </span>
+                                                    <span class="barca-depth-mins">1188'</span>
+                                                </li>
+                                                <li class="barca-depth-player">
+                                                    <span class="barca-depth-order">2</span>
+                                                    <span class="barca-depth-player__main">
+                                                        <span class="barca-depth-player__name">
+                                                            <span class="barca-shirt-num">#3</span>
+                                                            アレハンドロ・バルデ
+<span class="barca-lm-tag">LM</span>                                                        </span>
+                                                    </span>
+                                                    <span class="barca-depth-mins">309'</span>
+                                                </li>
+                                                <li class="barca-depth-player is-flagged is-flag-suspended">
+                                                    <span class="barca-depth-order">3</span>
+                                                    <span class="barca-depth-player__main">
+                                                        <span class="barca-depth-player__name">
+                                                            <span class="barca-shirt-num">#18</span>
+                                                            ジェラール・マルティン
+                                                        </span>
+                                                            <span class="barca-badge barca-badge--suspended barca-badge--xs">出場停止</span>
+                                                    </span>
+                                                    <span class="barca-depth-mins">1641'</span>
+                                                </li>
+                                    </ol>
+                                </div>
+                                <div class="barca-depth-card">
+                                    <div class="barca-depth-card__head">
+                                        <span class="barca-depth-card__code">LCB</span>
+                                        <span class="barca-depth-card__label">左CB</span>
+                                    </div>
+                                    <ol class="barca-depth-list">
+                                                <li class="barca-depth-player is-flagged is-flag-suspended">
+                                                    <span class="barca-depth-order">1</span>
+                                                    <span class="barca-depth-player__main">
+                                                        <span class="barca-depth-player__name">
+                                                            <span class="barca-shirt-num">#18</span>
+                                                            ジェラール・マルティン
+                                                        </span>
+                                                            <span class="barca-badge barca-badge--suspended barca-badge--xs">出場停止</span>
+                                                    </span>
+                                                    <span class="barca-depth-mins">1641'</span>
+                                                </li>
+                                                <li class="barca-depth-player is-flagged is-flag-doubt">
+                                                    <span class="barca-depth-order">2</span>
+                                                    <span class="barca-depth-player__main">
+                                                        <span class="barca-depth-player__name">
+                                                            <span class="barca-shirt-num">#15</span>
+                                                            アンドレアス・クリステンセン
+                                                        </span>
+                                                            <span class="barca-badge barca-badge--doubt barca-badge--xs">練習復帰予定</span>
+                                                    </span>
+                                                    <span class="barca-depth-mins">557'</span>
+                                                </li>
+                                                <li class="barca-depth-player">
+                                                    <span class="barca-depth-order">3</span>
+                                                    <span class="barca-depth-player__main">
+                                                        <span class="barca-depth-player__name">
+                                                            <span class="barca-shirt-num">#24</span>
+                                                            エリック・ガルシア
+<span class="barca-lm-tag">LM</span>                                                        </span>
+                                                    </span>
+                                                    <span class="barca-depth-mins">1340'</span>
+                                                </li>
+                                    </ol>
+                                </div>
+                                <div class="barca-depth-card">
+                                    <div class="barca-depth-card__head">
+                                        <span class="barca-depth-card__code">RCB</span>
+                                        <span class="barca-depth-card__label">右CB</span>
+                                    </div>
+                                    <ol class="barca-depth-list">
+                                                <li class="barca-depth-player">
+                                                    <span class="barca-depth-order">1</span>
+                                                    <span class="barca-depth-player__main">
+                                                        <span class="barca-depth-player__name">
+                                                            <span class="barca-shirt-num">#5</span>
+                                                            パウ・クバルシ
+<span class="barca-lm-tag">LM</span>                                                        </span>
+                                                    </span>
+                                                    <span class="barca-depth-mins">1682'</span>
+                                                </li>
+                                                <li class="barca-depth-player">
+                                                    <span class="barca-depth-order">2</span>
+                                                    <span class="barca-depth-player__main">
+                                                        <span class="barca-depth-player__name">
+                                                            <span class="barca-shirt-num">#24</span>
+                                                            エリック・ガルシア
+<span class="barca-lm-tag">LM</span>                                                        </span>
+                                                    </span>
+                                                    <span class="barca-depth-mins">1340'</span>
+                                                </li>
+                                                <li class="barca-depth-player is-flagged is-flag-doubt">
+                                                    <span class="barca-depth-order">3</span>
+                                                    <span class="barca-depth-player__main">
+                                                        <span class="barca-depth-player__name">
+                                                            <span class="barca-shirt-num">#15</span>
+                                                            アンドレアス・クリステンセン
+                                                        </span>
+                                                            <span class="barca-badge barca-badge--doubt barca-badge--xs">練習復帰予定</span>
+                                                    </span>
+                                                    <span class="barca-depth-mins">557'</span>
+                                                </li>
+                                    </ol>
+                                </div>
+                                <div class="barca-depth-card">
+                                    <div class="barca-depth-card__head">
+                                        <span class="barca-depth-card__code">RB</span>
+                                        <span class="barca-depth-card__label">右SB</span>
+                                    </div>
+                                    <ol class="barca-depth-list">
+                                                <li class="barca-depth-player">
+                                                    <span class="barca-depth-order">1</span>
+                                                    <span class="barca-depth-player__main">
+                                                        <span class="barca-depth-player__name">
+                                                            <span class="barca-shirt-num">#23</span>
+                                                            ジュール・クンデ
+                                                        </span>
+                                                    </span>
+                                                    <span class="barca-depth-mins">1115'</span>
+                                                </li>
+                                                <li class="barca-depth-player">
+                                                    <span class="barca-depth-order">2</span>
+                                                    <span class="barca-depth-player__main">
+                                                        <span class="barca-depth-player__name">
+                                                            <span class="barca-shirt-num">#12</span>
+                                                            シャビ・エスパルト
+<span class="barca-lm-tag">LM</span>                                                        </span>
+                                                    </span>
+                                                    <span class="barca-depth-mins">742'</span>
+                                                </li>
+                                                <li class="barca-depth-player is-flagged is-flag-suspended">
+                                                    <span class="barca-depth-order">3</span>
+                                                    <span class="barca-depth-player__main">
+                                                        <span class="barca-depth-player__name">
+                                                            <span class="barca-shirt-num">#2</span>
+                                                            ジョアン・カンセロ
+                                                        </span>
+                                                            <span class="barca-badge barca-badge--suspended barca-badge--xs">出場停止</span>
+                                                    </span>
+                                                    <span class="barca-depth-mins">1188'</span>
+                                                </li>
+                                    </ol>
+                                </div>
+                        </div>
+                        <div class="barca-pitch-row barca-pitch-row--gk" data-row="GK">
+                                <div class="barca-depth-card">
+                                    <div class="barca-depth-card__head">
+                                        <span class="barca-depth-card__code">GK</span>
+                                        <span class="barca-depth-card__label">ゴールキーパー</span>
+                                    </div>
+                                    <ol class="barca-depth-list">
+                                                <li class="barca-depth-player is-flagged is-flag-doubt">
+                                                    <span class="barca-depth-order">1</span>
+                                                    <span class="barca-depth-player__main">
+                                                        <span class="barca-depth-player__name">
+                                                            <span class="barca-shirt-num">#1</span>
+                                                            ジョアン・ガルシア
+                                                        </span>
+                                                            <span class="barca-badge barca-badge--doubt barca-badge--xs">出場微妙</span>
+                                                    </span>
+                                                    <span class="barca-depth-mins">2088'</span>
+                                                </li>
+                                                <li class="barca-depth-player">
+                                                    <span class="barca-depth-order">2</span>
+                                                    <span class="barca-depth-player__main">
+                                                        <span class="barca-depth-player__name">
+                                                            <span class="barca-shirt-num">#25</span>
+                                                            ドミニク・リヴァコヴィッチ
+                                                        </span>
+                                                    </span>
+                                                    <span class="barca-depth-mins">117'</span>
+                                                </li>
+                                                <li class="barca-depth-player">
+                                                    <span class="barca-depth-order">3</span>
+                                                    <span class="barca-depth-player__main">
+                                                        <span class="barca-depth-player__name">
+                                                            <span class="barca-shirt-num">#13</span>
+                                                            ヴォイチェフ・シュチェスニー
+                                                        </span>
+                                                    </span>
+                                                    <span class="barca-depth-mins">45'</span>
+                                                </li>
+                                    </ol>
+                                </div>
+                        </div>
+            </div>
+        </section>
+
+        <!-- Section 5: SD / Front Office Squad Analytics -->
+        <section class="barca-info-section barca-stats-section" id="squad">
+            <div class="barca-stats-head-row">
+                <h2 class="barca-info-heading">契約満了・スカッド分析</h2>
+                <a href="https://barca.fm/transfers/" class="barca-inline-section-link">移籍情報・噂を見る →</a>
+            </div>
+
+                <div class="barca-stats-panel barca-contracts-panel">
+                    <div class="barca-stats-panel__head">
+                        <h3 class="barca-stats-panel__title">契約満了タイムライン（トップチーム 25名）</h3>
+                        <span class="barca-stats-panel__note">最終更新: 2026-12-30</span>
+                    </div>
+                    <div class="barca-contract-timeline">
+                            <div class="barca-contract-col barca-contract-col--critical">
+                                <div class="barca-contract-col__head">
+                                    <strong class="barca-contract-col__year">2027</strong>
+                                    <span class="barca-contract-col__count">1名</span>
+                                        <span class="barca-contract-tag barca-contract-tag--critical">満了間近</span>
+                                </div>
+                                <ul class="barca-contract-list">
+                                        <li class="barca-contract-chip">
+                                            <span class="barca-shirt-num">#13</span>
+                                            <span class="barca-contract-chip__name">ヴォイチェフ・シュチェスニー</span>
+                                            <span class="barca-contract-chip__meta">GK / 36歳</span>
+                                        </li>
+                                </ul>
+                            </div>
+                            <div class="barca-contract-col barca-contract-col--warning">
+                                <div class="barca-contract-col__head">
+                                    <strong class="barca-contract-col__year">2028</strong>
+                                    <span class="barca-contract-col__count">4名</span>
+                                        <span class="barca-contract-tag barca-contract-tag--warning">更新注目</span>
+                                </div>
+                                <ul class="barca-contract-list">
+                                        <li class="barca-contract-chip">
+                                            <span class="barca-shirt-num">#3</span>
+                                            <span class="barca-contract-chip__name">アレハンドロ・バルデ</span>
+                                            <span class="barca-contract-chip__meta">DF / 23歳</span>
+                                        </li>
+                                        <li class="barca-contract-chip">
+                                            <span class="barca-shirt-num">#4</span>
+                                            <span class="barca-contract-chip__name">ブライアン・ファリーニャス</span>
+                                            <span class="barca-contract-chip__meta">MF / 20歳</span>
+                                        </li>
+                                        <li class="barca-contract-chip">
+                                            <span class="barca-shirt-num">#15</span>
+                                            <span class="barca-contract-chip__name">アンドレアス・クリステンセン</span>
+                                            <span class="barca-contract-chip__meta">DF / 30歳</span>
+                                        </li>
+                                        <li class="barca-contract-chip">
+                                            <span class="barca-shirt-num">#18</span>
+                                            <span class="barca-contract-chip__name">ジェラール・マルティン</span>
+                                            <span class="barca-contract-chip__meta">DF / 24歳</span>
+                                        </li>
+                                </ul>
+                            </div>
+                            <div class="barca-contract-col barca-contract-col--normal">
+                                <div class="barca-contract-col__head">
+                                    <strong class="barca-contract-col__year">2029</strong>
+                                    <span class="barca-contract-col__count">5名</span>
+                                </div>
+                                <ul class="barca-contract-list">
+                                        <li class="barca-contract-chip">
+                                            <span class="barca-shirt-num">#2</span>
+                                            <span class="barca-contract-chip__name">ジョアン・カンセロ</span>
+                                            <span class="barca-contract-chip__meta">DF / 32歳</span>
+                                        </li>
+                                        <li class="barca-contract-chip">
+                                            <span class="barca-shirt-num">#5</span>
+                                            <span class="barca-contract-chip__name">パウ・クバルシ</span>
+                                            <span class="barca-contract-chip__meta">DF / 19歳</span>
+                                        </li>
+                                        <li class="barca-contract-chip">
+                                            <span class="barca-shirt-num">#9</span>
+                                            <span class="barca-contract-chip__name">ガブリエウ・ジェズス</span>
+                                            <span class="barca-contract-chip__meta">FW / 29歳</span>
+                                        </li>
+                                        <li class="barca-contract-chip">
+                                            <span class="barca-shirt-num">#19</span>
+                                            <span class="barca-contract-chip__name">ルーニー・バルドジ</span>
+                                            <span class="barca-contract-chip__meta">FW / 21歳</span>
+                                        </li>
+                                        <li class="barca-contract-chip">
+                                            <span class="barca-shirt-num">#21</span>
+                                            <span class="barca-contract-chip__name">フレンキー・デ・ヨング</span>
+                                            <span class="barca-contract-chip__meta">MF / 29歳</span>
+                                        </li>
+                                </ul>
+                            </div>
+                            <div class="barca-contract-col barca-contract-col--normal">
+                                <div class="barca-contract-col__head">
+                                    <strong class="barca-contract-col__year">2030</strong>
+                                    <span class="barca-contract-col__count">8名</span>
+                                </div>
+                                <ul class="barca-contract-list">
+                                        <li class="barca-contract-chip">
+                                            <span class="barca-shirt-num">#6</span>
+                                            <span class="barca-contract-chip__name">ガビ</span>
+                                            <span class="barca-contract-chip__meta">MF / 22歳</span>
+                                        </li>
+                                        <li class="barca-contract-chip">
+                                            <span class="barca-shirt-num">#8</span>
+                                            <span class="barca-contract-chip__name">ペドリ</span>
+                                            <span class="barca-contract-chip__meta">MF / 24歳</span>
+                                        </li>
+                                        <li class="barca-contract-chip">
+                                            <span class="barca-shirt-num">#11</span>
+                                            <span class="barca-contract-chip__name">ラフィーニャ</span>
+                                            <span class="barca-contract-chip__meta">FW / 30歳</span>
+                                        </li>
+                                        <li class="barca-contract-chip">
+                                            <span class="barca-shirt-num">#12</span>
+                                            <span class="barca-contract-chip__name">シャビ・エスパルト</span>
+                                            <span class="barca-contract-chip__meta">DF / 19歳</span>
+                                        </li>
+                                        <li class="barca-contract-chip">
+                                            <span class="barca-shirt-num">#16</span>
+                                            <span class="barca-contract-chip__name">ロドリ</span>
+                                            <span class="barca-contract-chip__meta">MF / 30歳</span>
+                                        </li>
+                                        <li class="barca-contract-chip">
+                                            <span class="barca-shirt-num">#20</span>
+                                            <span class="barca-contract-chip__name">ダニ・オルモ</span>
+                                            <span class="barca-contract-chip__meta">MF / 28歳</span>
+                                        </li>
+                                        <li class="barca-contract-chip">
+                                            <span class="barca-shirt-num">#23</span>
+                                            <span class="barca-contract-chip__name">ジュール・クンデ</span>
+                                            <span class="barca-contract-chip__meta">DF / 28歳</span>
+                                        </li>
+                                        <li class="barca-contract-chip">
+                                            <span class="barca-shirt-num">#25</span>
+                                            <span class="barca-contract-chip__name">ドミニク・リヴァコヴィッチ</span>
+                                            <span class="barca-contract-chip__meta">GK / 31歳</span>
+                                        </li>
+                                </ul>
+                            </div>
+                            <div class="barca-contract-col barca-contract-col--normal">
+                                <div class="barca-contract-col__head">
+                                    <strong class="barca-contract-col__year">2031</strong>
+                                    <span class="barca-contract-col__count">7名</span>
+                                </div>
+                                <ul class="barca-contract-list">
+                                        <li class="barca-contract-chip">
+                                            <span class="barca-shirt-num">#1</span>
+                                            <span class="barca-contract-chip__name">ジョアン・ガルシア</span>
+                                            <span class="barca-contract-chip__meta">GK / 25歳</span>
+                                        </li>
+                                        <li class="barca-contract-chip">
+                                            <span class="barca-shirt-num">#7</span>
+                                            <span class="barca-contract-chip__name">フェルミン・ロペス</span>
+                                            <span class="barca-contract-chip__meta">MF / 23歳</span>
+                                        </li>
+                                        <li class="barca-contract-chip">
+                                            <span class="barca-shirt-num">#10</span>
+                                            <span class="barca-contract-chip__name">ラミン・ヤマル</span>
+                                            <span class="barca-contract-chip__meta">FW / 19歳</span>
+                                        </li>
+                                        <li class="barca-contract-chip">
+                                            <span class="barca-shirt-num">#14</span>
+                                            <span class="barca-contract-chip__name">カリム・アデイェミ</span>
+                                            <span class="barca-contract-chip__meta">FW / 24歳</span>
+                                        </li>
+                                        <li class="barca-contract-chip">
+                                            <span class="barca-shirt-num">#17</span>
+                                            <span class="barca-contract-chip__name">アンソニー・ゴードン</span>
+                                            <span class="barca-contract-chip__meta">FW / 25歳</span>
+                                        </li>
+                                        <li class="barca-contract-chip">
+                                            <span class="barca-shirt-num">#22</span>
+                                            <span class="barca-contract-chip__name">マルク・ベルナル</span>
+                                            <span class="barca-contract-chip__meta">MF / 19歳</span>
+                                        </li>
+                                        <li class="barca-contract-chip">
+                                            <span class="barca-shirt-num">#24</span>
+                                            <span class="barca-contract-chip__name">エリック・ガルシア</span>
+                                            <span class="barca-contract-chip__meta">DF / 25歳</span>
+                                        </li>
+                                </ul>
+                            </div>
+                    </div>
+                </div>
+
+            <div class="barca-stats-two-col">
+                <div class="barca-stats-panel">
+                    <div class="barca-stats-panel__head">
+                        <h3 class="barca-stats-panel__title">年齢構成（トップチーム 25名）</h3>
+                    </div>
+                    <div class="barca-age-kpis">
+                        <div class="barca-age-kpi">
+                            <span class="barca-age-kpi__label">スカッド平均年齢</span>
+                            <strong class="barca-age-kpi__val">25.4<small>歳</small></strong>
+                        </div>
+                        <div class="barca-age-kpi">
+                            <span class="barca-age-kpi__label">出場時間加重平均</span>
+                            <strong class="barca-age-kpi__val barca-age-kpi__val--blue">24.9<small>歳</small></strong>
+                        </div>
+                    </div>
+                    <div class="barca-age-buckets">
+                            <div class="barca-age-row">
+                                <span class="barca-age-row__label">〜21歳</span>
+                                <div class="barca-bar-track barca-bar-track--lg">
+                                    <div class="barca-bar-fill barca-bar-fill--blue" style="width: 66.7%;"></div>
+                                </div>
+                                <strong class="barca-age-row__count">6名</strong>
+                            </div>
+                            <div class="barca-age-row">
+                                <span class="barca-age-row__label">22〜25歳</span>
+                                <div class="barca-bar-track barca-bar-track--lg">
+                                    <div class="barca-bar-fill barca-bar-fill--blue" style="width: 100.0%;"></div>
+                                </div>
+                                <strong class="barca-age-row__count">9名</strong>
+                            </div>
+                            <div class="barca-age-row">
+                                <span class="barca-age-row__label">26〜29歳</span>
+                                <div class="barca-bar-track barca-bar-track--lg">
+                                    <div class="barca-bar-fill barca-bar-fill--blue" style="width: 44.4%;"></div>
+                                </div>
+                                <strong class="barca-age-row__count">4名</strong>
+                            </div>
+                            <div class="barca-age-row">
+                                <span class="barca-age-row__label">30歳〜</span>
+                                <div class="barca-bar-track barca-bar-track--lg">
+                                    <div class="barca-bar-fill barca-bar-fill--blue" style="width: 66.7%;"></div>
+                                </div>
+                                <strong class="barca-age-row__count">6名</strong>
+                            </div>
+                    </div>
+                </div>
+
+                <div class="barca-stats-panel">
+                    <div class="barca-stats-panel__head">
+                        <h3 class="barca-stats-panel__title">ラ・マシア／カンテラ出身比率</h3>
+                    </div>
+                    <div class="barca-lm-metrics">
+                        <div class="barca-lm-row">
+                            <div class="barca-venue-split__meta">
+                                <span class="barca-venue-split__label">人数比</span>
+                                <span class="barca-venue-split__nums">10 / 25名</span>
+                                <strong class="barca-venue-split__pct">40.0%</strong>
+                            </div>
+                            <div class="barca-bar-track barca-bar-track--lg">
+                                <div class="barca-bar-fill barca-bar-fill--garnet" style="width: 40.0%;"></div>
+                            </div>
+                        </div>
+                        <div class="barca-lm-row">
+                            <div class="barca-venue-split__meta">
+                                <span class="barca-venue-split__label">出場時間</span>
+                                <span class="barca-venue-split__nums">9921' / 24683'</span>
+                                <strong class="barca-venue-split__pct">40.2%</strong>
+                            </div>
+                            <div class="barca-bar-track barca-bar-track--lg">
+                                <div class="barca-bar-fill barca-bar-fill--blue" style="width: 40.2%;"></div>
+                            </div>
+                        </div>
+                        <div class="barca-lm-row">
+                            <div class="barca-venue-split__meta">
+                                <span class="barca-venue-split__label">得点シェア</span>
+                                <span class="barca-venue-split__nums">33 / 91G（OG除く）</span>
+                                <strong class="barca-venue-split__pct">36.3%</strong>
+                            </div>
+                            <div class="barca-bar-track barca-bar-track--lg">
+                                <div class="barca-bar-fill barca-bar-fill--gold" style="width: 36.3%;"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                        <div class="barca-stadium-note">
+                            <span class="barca-stadium-note__eyebrow">Spotify カンプ・ノウ</span>
+                            <p class="barca-stadium-note__text">
+                                改修後初のフルシーズン（段階開放中）。リーグ平均動員 <strong>56,849人</strong>／最多 <strong>62,055人</strong>（2026-10-25 vs レアル・マドリー）
+                            </p>
+                        </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="barca-data-attribution">
+            <span>出典: ESPN Public Soccer API（毎日自動更新）</span>
+            <span class="barca-data-attribution__links">
+                <a href="https://barca.fm/data/stats.json" class="barca-source-link">stats.json</a>
+                <a href="https://barca.fm/data/squad_profile.json" class="barca-source-link">squad_profile.json</a>
+            </span>
+        </div>
+
+        <script type="application/json" id="barca-stats-data">{"max_minutes_by_comp": {"all": 2250, "copa": 90, "laliga": 1620, "supercopa": 0, "ucl": 540}, "players": [{"age": 25, "captain_rank": null, "contract_until": 2031, "dob": "2001-05-04", "espn_id": "297362", "injury_match_key": "\u30b8\u30e7\u30a2\u30f3\u30fb\u30ac\u30eb\u30b7\u30a2", "is_reserve": false, "la_masia": false, "la_masia_label": "", "name_en": "Joan Garc\u00eda", "name_ja": "\u30b8\u30e7\u30a2\u30f3\u30fb\u30ac\u30eb\u30b7\u30a2", "nationality_ja": "\u30b9\u30da\u30a4\u30f3", "number": 1, "position_group": "GK", "role": "GK", "stats": {"all": {"apps": 24, "assists": 0, "ga": 0, "goals": 0, "goals_conceded": 24, "goals_per_90": 0.0, "minutes": 2088, "red_cards": 0, "saves": 62, "shots": 0, "shots_on_target": 0, "starts": 24, "sub_ins": 0, "yellow_cards": 0}, "copa": {"apps": 1, "assists": 0, "ga": 0, "goals": 0, "goals_conceded": 0, "goals_per_90": 0.0, "minutes": 90, "red_cards": 0, "saves": 3, "shots": 0, "shots_on_target": 0, "starts": 1, "sub_ins": 0, "yellow_cards": 0}, "laliga": {"apps": 17, "assists": 0, "ga": 0, "goals": 0, "goals_conceded": 16, "goals_per_90": 0.0, "minutes": 1458, "red_cards": 0, "saves": 38, "shots": 0, "shots_on_target": 0, "starts": 17, "sub_ins": 0, "yellow_cards": 0}, "supercopa": {"apps": 0, "assists": 0, "ga": 0, "goals": 0, "goals_conceded": 0, "goals_per_90": 0.0, "minutes": 0, "red_cards": 0, "saves": 0, "shots": 0, "shots_on_target": 0, "starts": 0, "sub_ins": 0, "yellow_cards": 0}, "ucl": {"apps": 6, "assists": 0, "ga": 0, "goals": 0, "goals_conceded": 8, "goals_per_90": 0.0, "minutes": 540, "red_cards": 0, "saves": 21, "shots": 0, "shots_on_target": 0, "starts": 6, "sub_ins": 0, "yellow_cards": 0}}}, {"age": 36, "captain_rank": null, "contract_until": 2027, "dob": "1990-04-18", "espn_id": "131634", "injury_match_key": "\u30f4\u30a9\u30a4\u30c1\u30a7\u30d5\u30fb\u30b7\u30e5\u30c1\u30a7\u30b9\u30cb\u30fc", "is_reserve": false, "la_masia": false, "la_masia_label": "", "name_en": "Wojciech Szczesny", "name_ja": "\u30f4\u30a9\u30a4\u30c1\u30a7\u30d5\u30fb\u30b7\u30e5\u30c1\u30a7\u30b9\u30cb\u30fc", "nationality_ja": "\u30dd\u30fc\u30e9\u30f3\u30c9", "number": 13, "position_group": "GK", "role": "GK", "stats": {"all": {"apps": 1, "assists": 0, "ga": 0, "goals": 0, "goals_conceded": 1, "goals_per_90": 0.0, "minutes": 45, "red_cards": 0, "saves": 0, "shots": 0, "shots_on_target": 0, "starts": 0, "sub_ins": 1, "yellow_cards": 0}, "copa": {"apps": 0, "assists": 0, "ga": 0, "goals": 0, "goals_conceded": 0, "goals_per_90": 0.0, "minutes": 0, "red_cards": 0, "saves": 0, "shots": 0, "shots_on_target": 0, "starts": 0, "sub_ins": 0, "yellow_cards": 0}, "laliga": {"apps": 1, "assists": 0, "ga": 0, "goals": 0, "goals_conceded": 1, "goals_per_90": 0.0, "minutes": 45, "red_cards": 0, "saves": 0, "shots": 0, "shots_on_target": 0, "starts": 0, "sub_ins": 1, "yellow_cards": 0}, "supercopa": {"apps": 0, "assists": 0, "ga": 0, "goals": 0, "goals_conceded": 0, "goals_per_90": 0.0, "minutes": 0, "red_cards": 0, "saves": 0, "shots": 0, "shots_on_target": 0, "starts": 0, "sub_ins": 0, "yellow_cards": 0}, "ucl": {"apps": 0, "assists": 0, "ga": 0, "goals": 0, "goals_conceded": 0, "goals_per_90": 0.0, "minutes": 0, "red_cards": 0, "saves": 0, "shots": 0, "shots_on_target": 0, "starts": 0, "sub_ins": 0, "yellow_cards": 0}}}, {"age": 31, "captain_rank": null, "contract_until": 2030, "dob": "1995-01-09", "espn_id": "187946", "injury_match_key": "\u30c9\u30df\u30cb\u30af\u30fb\u30ea\u30f4\u30a1\u30b3\u30f4\u30a3\u30c3\u30c1", "is_reserve": false, "la_masia": false, "la_masia_label": "", "name_en": "Dominik Livakovic", "name_ja": "\u30c9\u30df\u30cb\u30af\u30fb\u30ea\u30f4\u30a1\u30b3\u30f4\u30a3\u30c3\u30c1", "nationality_ja": "\u30af\u30ed\u30a2\u30c1\u30a2", "number": 25, "position_group": "GK", "role": "GK", "stats": {"all": {"apps": 2, "assists": 0, "ga": 0, "goals": 0, "goals_conceded": 1, "goals_per_90": 0.0, "minutes": 117, "red_cards": 0, "saves": 5, "shots": 0, "shots_on_target": 0, "starts": 1, "sub_ins": 1, "yellow_cards": 0}, "copa": {"apps": 0, "assists": 0, "ga": 0, "goals": 0, "goals_conceded": 0, "goals_per_90": 0.0, "minutes": 0, "red_cards": 0, "saves": 0, "shots": 0, "shots_on_target": 0, "starts": 0, "sub_ins": 0, "yellow_cards": 0}, "laliga": {"apps": 2, "assists": 0, "ga": 0, "goals": 0, "goals_conceded": 1, "goals_per_90": 0.0, "minutes": 117, "red_cards": 0, "saves": 5, "shots": 0, "shots_on_target": 0, "starts": 1, "sub_ins": 1, "yellow_cards": 0}, "supercopa": {"apps": 0, "assists": 0, "ga": 0, "goals": 0, "goals_conceded": 0, "goals_per_90": 0.0, "minutes": 0, "red_cards": 0, "saves": 0, "shots": 0, "shots_on_target": 0, "starts": 0, "sub_ins": 0, "yellow_cards": 0}, "ucl": {"apps": 0, "assists": 0, "ga": 0, "goals": 0, "goals_conceded": 0, "goals_per_90": 0.0, "minutes": 0, "red_cards": 0, "saves": 0, "shots": 0, "shots_on_target": 0, "starts": 0, "sub_ins": 0, "yellow_cards": 0}}}, {"age": 32, "captain_rank": null, "contract_until": 2029, "dob": "1994-05-27", "espn_id": "176399", "injury_match_key": "\u30b8\u30e7\u30a2\u30f3\u30fb\u30ab\u30f3\u30bb\u30ed", "is_reserve": false, "la_masia": false, "la_masia_label": "", "name_en": "Jo\u00e3o Cancelo", "name_ja": "\u30b8\u30e7\u30a2\u30f3\u30fb\u30ab\u30f3\u30bb\u30ed", "nationality_ja": "\u30dd\u30eb\u30c8\u30ac\u30eb", "number": 2, "position_group": "DF", "role": "RB / LB", "stats": {"all": {"apps": 21, "assists": 8, "ga": 11, "goals": 3, "goals_conceded": 18, "goals_per_90": 0.23, "minutes": 1188, "red_cards": 1, "saves": 0, "shots": 20, "shots_on_target": 7, "starts": 13, "sub_ins": 8, "yellow_cards": 4}, "copa": {"apps": 1, "assists": 3, "ga": 3, "goals": 0, "goals_conceded": 0, "goals_per_90": 0.0, "minutes": 66, "red_cards": 1, "saves": 0, "shots": 0, "shots_on_target": 0, "starts": 1, "sub_ins": 0, "yellow_cards": 0}, "laliga": {"apps": 15, "assists": 3, "ga": 5, "goals": 2, "goals_conceded": 12, "goals_per_90": 0.24, "minutes": 736, "red_cards": 0, "saves": 0, "shots": 13, "shots_on_target": 4, "starts": 8, "sub_ins": 7, "yellow_cards": 3}, "supercopa": {"apps": 0, "assists": 0, "ga": 0, "goals": 0, "goals_conceded": 0, "goals_per_90": 0.0, "minutes": 0, "red_cards": 0, "saves": 0, "shots": 0, "shots_on_target": 0, "starts": 0, "sub_ins": 0, "yellow_cards": 0}, "ucl": {"apps": 5, "assists": 2, "ga": 3, "goals": 1, "goals_conceded": 6, "goals_per_90": 0.23, "minutes": 386, "red_cards": 0, "saves": 0, "shots": 7, "shots_on_target": 3, "starts": 4, "sub_ins": 1, "yellow_cards": 1}}}, {"age": 23, "captain_rank": null, "contract_until": 2028, "dob": "2003-10-18", "espn_id": "323703", "injury_match_key": "\u30a2\u30ec\u30cf\u30f3\u30c9\u30ed\u30fb\u30d0\u30eb\u30c7", "is_reserve": false, "la_masia": true, "la_masia_label": "\u30e9\u30fb\u30de\u30b7\u30a2", "name_en": "Alejandro Balde", "name_ja": "\u30a2\u30ec\u30cf\u30f3\u30c9\u30ed\u30fb\u30d0\u30eb\u30c7", "nationality_ja": "\u30b9\u30da\u30a4\u30f3", "number": 3, "position_group": "DF", "role": "LB", "stats": {"all": {"apps": 9, "assists": 2, "ga": 2, "goals": 0, "goals_conceded": 6, "goals_per_90": 0.0, "minutes": 309, "red_cards": 0, "saves": 0, "shots": 2, "shots_on_target": 1, "starts": 2, "sub_ins": 7, "yellow_cards": 2}, "copa": {"apps": 1, "assists": 0, "ga": 0, "goals": 0, "goals_conceded": 0, "goals_per_90": 0.0, "minutes": 83, "red_cards": 0, "saves": 0, "shots": 0, "shots_on_target": 0, "starts": 1, "sub_ins": 0, "yellow_cards": 1}, "laliga": {"apps": 4, "assists": 1, "ga": 1, "goals": 0, "goals_conceded": 3, "goals_per_90": 0.0, "minutes": 132, "red_cards": 0, "saves": 0, "shots": 0, "shots_on_target": 0, "starts": 0, "sub_ins": 4, "yellow_cards": 1}, "supercopa": {"apps": 0, "assists": 0, "ga": 0, "goals": 0, "goals_conceded": 0, "goals_per_90": 0.0, "minutes": 0, "red_cards": 0, "saves": 0, "shots": 0, "shots_on_target": 0, "starts": 0, "sub_ins": 0, "yellow_cards": 0}, "ucl": {"apps": 4, "assists": 1, "ga": 1, "goals": 0, "goals_conceded": 3, "goals_per_90": 0.0, "minutes": 94, "red_cards": 0, "saves": 0, "shots": 2, "shots_on_target": 1, "starts": 1, "sub_ins": 3, "yellow_cards": 0}}}, {"age": 19, "captain_rank": null, "contract_until": 2029, "dob": "2007-01-22", "espn_id": "368992", "injury_match_key": "\u30d1\u30a6\u30fb\u30af\u30d0\u30eb\u30b7", "is_reserve": false, "la_masia": true, "la_masia_label": "\u30e9\u30fb\u30de\u30b7\u30a2", "name_en": "Pau Cubars\u00ed", "name_ja": "\u30d1\u30a6\u30fb\u30af\u30d0\u30eb\u30b7", "nationality_ja": "\u30b9\u30da\u30a4\u30f3", "number": 5, "position_group": "DF", "role": "CB", "stats": {"all": {"apps": 19, "assists": 2, "ga": 2, "goals": 0, "goals_conceded": 21, "goals_per_90": 0.0, "minutes": 1682, "red_cards": 0, "saves": 0, "shots": 5, "shots_on_target": 1, "starts": 19, "sub_ins": 0, "yellow_cards": 2}, "copa": {"apps": 0, "assists": 0, "ga": 0, "goals": 0, "goals_conceded": 0, "goals_per_90": 0.0, "minutes": 0, "red_cards": 0, "saves": 0, "shots": 0, "shots_on_target": 0, "starts": 0, "sub_ins": 0, "yellow_cards": 0}, "laliga": {"apps": 14, "assists": 2, "ga": 2, "goals": 0, "goals_conceded": 14, "goals_per_90": 0.0, "minutes": 1232, "red_cards": 0, "saves": 0, "shots": 5, "shots_on_target": 1, "starts": 14, "sub_ins": 0, "yellow_cards": 2}, "supercopa": {"apps": 0, "assists": 0, "ga": 0, "goals": 0, "goals_conceded": 0, "goals_per_90": 0.0, "minutes": 0, "red_cards": 0, "saves": 0, "shots": 0, "shots_on_target": 0, "starts": 0, "sub_ins": 0, "yellow_cards": 0}, "ucl": {"apps": 5, "assists": 0, "ga": 0, "goals": 0, "goals_conceded": 7, "goals_per_90": 0.0, "minutes": 450, "red_cards": 0, "saves": 0, "shots": 0, "shots_on_target": 0, "starts": 5, "sub_ins": 0, "yellow_cards": 0}}}, {"age": 19, "captain_rank": null, "contract_until": 2030, "dob": "2007-05-21", "espn_id": "403582", "injury_match_key": "\u30b7\u30e3\u30d3\u30fb\u30a8\u30b9\u30d1\u30eb\u30c8", "is_reserve": false, "la_masia": true, "la_masia_label": "\u30e9\u30fb\u30de\u30b7\u30a2", "name_en": "Xavi Espart", "name_ja": "\u30b7\u30e3\u30d3\u30fb\u30a8\u30b9\u30d1\u30eb\u30c8", "nationality_ja": "\u30b9\u30da\u30a4\u30f3", "number": 12, "position_group": "DF", "role": "RB / LB", "stats": {"all": {"apps": 10, "assists": 2, "ga": 4, "goals": 2, "goals_conceded": 7, "goals_per_90": 0.24, "minutes": 742, "red_cards": 0, "saves": 0, "shots": 10, "shots_on_target": 3, "starts": 9, "sub_ins": 1, "yellow_cards": 1}, "copa": {"apps": 0, "assists": 0, "ga": 0, "goals": 0, "goals_conceded": 0, "goals_per_90": 0.0, "minutes": 0, "red_cards": 0, "saves": 0, "shots": 0, "shots_on_target": 0, "starts": 0, "sub_ins": 0, "yellow_cards": 0}, "laliga": {"apps": 9, "assists": 2, "ga": 3, "goals": 1, "goals_conceded": 5, "goals_per_90": 0.13, "minutes": 668, "red_cards": 0, "saves": 0, "shots": 9, "shots_on_target": 2, "starts": 8, "sub_ins": 1, "yellow_cards": 1}, "supercopa": {"apps": 0, "assists": 0, "ga": 0, "goals": 0, "goals_conceded": 0, "goals_per_90": 0.0, "minutes": 0, "red_cards": 0, "saves": 0, "shots": 0, "shots_on_target": 0, "starts": 0, "sub_ins": 0, "yellow_cards": 0}, "ucl": {"apps": 1, "assists": 0, "ga": 1, "goals": 1, "goals_conceded": 2, "goals_per_90": 1.22, "minutes": 74, "red_cards": 0, "saves": 0, "shots": 1, "shots_on_target": 1, "starts": 1, "sub_ins": 0, "yellow_cards": 0}}}, {"age": 30, "captain_rank": null, "contract_until": 2028, "dob": "1996-04-10", "espn_id": "186430", "injury_match_key": "\u30a2\u30f3\u30c9\u30ec\u30a2\u30b9\u30fb\u30af\u30ea\u30b9\u30c6\u30f3\u30bb\u30f3", "is_reserve": false, "la_masia": false, "la_masia_label": "", "name_en": "Andreas Christensen", "name_ja": "\u30a2\u30f3\u30c9\u30ec\u30a2\u30b9\u30fb\u30af\u30ea\u30b9\u30c6\u30f3\u30bb\u30f3", "nationality_ja": "\u30c7\u30f3\u30de\u30fc\u30af", "number": 15, "position_group": "DF", "role": "CB", "stats": {"all": {"apps": 10, "assists": 1, "ga": 1, "goals": 0, "goals_conceded": 9, "goals_per_90": 0.0, "minutes": 557, "red_cards": 0, "saves": 0, "shots": 4, "shots_on_target": 0, "starts": 5, "sub_ins": 5, "yellow_cards": 0}, "copa": {"apps": 0, "assists": 0, "ga": 0, "goals": 0, "goals_conceded": 0, "goals_per_90": 0.0, "minutes": 0, "red_cards": 0, "saves": 0, "shots": 0, "shots_on_target": 0, "starts": 0, "sub_ins": 0, "yellow_cards": 0}, "laliga": {"apps": 9, "assists": 1, "ga": 1, "goals": 0, "goals_conceded": 8, "goals_per_90": 0.0, "minutes": 467, "red_cards": 0, "saves": 0, "shots": 4, "shots_on_target": 0, "starts": 4, "sub_ins": 5, "yellow_cards": 0}, "supercopa": {"apps": 0, "assists": 0, "ga": 0, "goals": 0, "goals_conceded": 0, "goals_per_90": 0.0, "minutes": 0, "red_cards": 0, "saves": 0, "shots": 0, "shots_on_target": 0, "starts": 0, "sub_ins": 0, "yellow_cards": 0}, "ucl": {"apps": 1, "assists": 0, "ga": 0, "goals": 0, "goals_conceded": 1, "goals_per_90": 0.0, "minutes": 90, "red_cards": 0, "saves": 0, "shots": 0, "shots_on_target": 0, "starts": 1, "sub_ins": 0, "yellow_cards": 0}}}, {"age": 24, "captain_rank": null, "contract_until": 2028, "dob": "2002-02-26", "espn_id": "312015", "injury_match_key": "\u30b8\u30a7\u30e9\u30fc\u30eb\u30fb\u30de\u30eb\u30c6\u30a3\u30f3", "is_reserve": false, "la_masia": false, "la_masia_label": "", "name_en": "Gerard Mart\u00edn", "name_ja": "\u30b8\u30a7\u30e9\u30fc\u30eb\u30fb\u30de\u30eb\u30c6\u30a3\u30f3", "nationality_ja": "\u30b9\u30da\u30a4\u30f3", "number": 18, "position_group": "DF", "role": "LB / CB", "stats": {"all": {"apps": 23, "assists": 1, "ga": 2, "goals": 1, "goals_conceded": 19, "goals_per_90": 0.05, "minutes": 1641, "red_cards": 1, "saves": 0, "shots": 5, "shots_on_target": 2, "starts": 19, "sub_ins": 4, "yellow_cards": 2}, "copa": {"apps": 1, "assists": 0, "ga": 0, "goals": 0, "goals_conceded": 0, "goals_per_90": 0.0, "minutes": 16, "red_cards": 0, "saves": 0, "shots": 0, "shots_on_target": 0, "starts": 0, "sub_ins": 1, "yellow_cards": 0}, "laliga": {"apps": 17, "assists": 1, "ga": 2, "goals": 1, "goals_conceded": 12, "goals_per_90": 0.08, "minutes": 1175, "red_cards": 1, "saves": 0, "shots": 5, "shots_on_target": 2, "starts": 14, "sub_ins": 3, "yellow_cards": 2}, "supercopa": {"apps": 0, "assists": 0, "ga": 0, "goals": 0, "goals_conceded": 0, "goals_per_90": 0.0, "minutes": 0, "red_cards": 0, "saves": 0, "shots": 0, "shots_on_target": 0, "starts": 0, "sub_ins": 0, "yellow_cards": 0}, "ucl": {"apps": 5, "assists": 0, "ga": 0, "goals": 0, "goals_conceded": 7, "goals_per_90": 0.0, "minutes": 450, "red_cards": 0, "saves": 0, "shots": 0, "shots_on_target": 0, "starts": 5, "sub_ins": 0, "yellow_cards": 0}}}, {"age": 28, "captain_rank": null, "contract_until": 2030, "dob": "1998-11-12", "espn_id": "231692", "injury_match_key": "\u30b8\u30e5\u30fc\u30eb\u30fb\u30af\u30f3\u30c7", "is_reserve": false, "la_masia": false, "la_masia_label": "", "name_en": "Jules Kound\u00e9", "name_ja": "\u30b8\u30e5\u30fc\u30eb\u30fb\u30af\u30f3\u30c7", "nationality_ja": "\u30d5\u30e9\u30f3\u30b9", "number": 23, "position_group": "DF", "role": "RB / CB", "stats": {"all": {"apps": 17, "assists": 1, "ga": 2, "goals": 1, "goals_conceded": 8, "goals_per_90": 0.08, "minutes": 1115, "red_cards": 0, "saves": 0, "shots": 8, "shots_on_target": 4, "starts": 11, "sub_ins": 6, "yellow_cards": 0}, "copa": {"apps": 1, "assists": 0, "ga": 0, "goals": 0, "goals_conceded": 0, "goals_per_90": 0.0, "minutes": 90, "red_cards": 0, "saves": 0, "shots": 0, "shots_on_target": 0, "starts": 1, "sub_ins": 0, "yellow_cards": 0}, "laliga": {"apps": 12, "assists": 1, "ga": 2, "goals": 1, "goals_conceded": 5, "goals_per_90": 0.12, "minutes": 738, "red_cards": 0, "saves": 0, "shots": 3, "shots_on_target": 3, "starts": 7, "sub_ins": 5, "yellow_cards": 0}, "supercopa": {"apps": 0, "assists": 0, "ga": 0, "goals": 0, "goals_conceded": 0, "goals_per_90": 0.0, "minutes": 0, "red_cards": 0, "saves": 0, "shots": 0, "shots_on_target": 0, "starts": 0, "sub_ins": 0, "yellow_cards": 0}, "ucl": {"apps": 4, "assists": 0, "ga": 0, "goals": 0, "goals_conceded": 3, "goals_per_90": 0.0, "minutes": 287, "red_cards": 0, "saves": 0, "shots": 5, "shots_on_target": 1, "starts": 3, "sub_ins": 1, "yellow_cards": 0}}}, {"age": 25, "captain_rank": 3, "contract_until": 2031, "dob": "2001-01-09", "espn_id": "128714", "injury_match_key": "\u30a8\u30ea\u30c3\u30af\u30fb\u30ac\u30eb\u30b7\u30a2", "is_reserve": false, "la_masia": true, "la_masia_label": "\u30ab\u30f3\u30c6\u30e9\u51fa\u8eab", "name_en": "Eric Garc\u00eda", "name_ja": "\u30a8\u30ea\u30c3\u30af\u30fb\u30ac\u30eb\u30b7\u30a2", "nationality_ja": "\u30b9\u30da\u30a4\u30f3", "number": 24, "position_group": "DF", "role": "CB / RB", "stats": {"all": {"apps": 18, "assists": 0, "ga": 1, "goals": 1, "goals_conceded": 12, "goals_per_90": 0.07, "minutes": 1340, "red_cards": 0, "saves": 0, "shots": 12, "shots_on_target": 3, "starts": 16, "sub_ins": 2, "yellow_cards": 0}, "copa": {"apps": 1, "assists": 0, "ga": 0, "goals": 0, "goals_conceded": 0, "goals_per_90": 0.0, "minutes": 90, "red_cards": 0, "saves": 0, "shots": 1, "shots_on_target": 0, "starts": 1, "sub_ins": 0, "yellow_cards": 0}, "laliga": {"apps": 15, "assists": 0, "ga": 1, "goals": 1, "goals_conceded": 10, "goals_per_90": 0.08, "minutes": 1087, "red_cards": 0, "saves": 0, "shots": 11, "shots_on_target": 3, "starts": 13, "sub_ins": 2, "yellow_cards": 0}, "supercopa": {"apps": 0, "assists": 0, "ga": 0, "goals": 0, "goals_conceded": 0, "goals_per_90": 0.0, "minutes": 0, "red_cards": 0, "saves": 0, "shots": 0, "shots_on_target": 0, "starts": 0, "sub_ins": 0, "yellow_cards": 0}, "ucl": {"apps": 2, "assists": 0, "ga": 0, "goals": 0, "goals_conceded": 2, "goals_per_90": 0.0, "minutes": 163, "red_cards": 0, "saves": 0, "shots": 0, "shots_on_target": 0, "starts": 2, "sub_ins": 0, "yellow_cards": 0}}}, {"age": 20, "captain_rank": null, "contract_until": 2028, "dob": "2006-02-09", "espn_id": "403575", "injury_match_key": "\u30d6\u30e9\u30a4\u30a2\u30f3\u30fb\u30d5\u30a1\u30ea\u30fc\u30cb\u30e3\u30b9", "is_reserve": false, "la_masia": true, "la_masia_label": "\u30e9\u30fb\u30de\u30b7\u30a2", "name_en": "Brian Fari\u00f1as", "name_ja": "\u30d6\u30e9\u30a4\u30a2\u30f3\u30fb\u30d5\u30a1\u30ea\u30fc\u30cb\u30e3\u30b9", "nationality_ja": "\u30b9\u30da\u30a4\u30f3", "number": 4, "position_group": "MF", "role": "CM / DM", "stats": {"all": {"apps": 6, "assists": 0, "ga": 0, "goals": 0, "goals_conceded": 3, "goals_per_90": 0.0, "minutes": 313, "red_cards": 0, "saves": 0, "shots": 0, "shots_on_target": 0, "starts": 4, "sub_ins": 2, "yellow_cards": 0}, "copa": {"apps": 1, "assists": 0, "ga": 0, "goals": 0, "goals_conceded": 0, "goals_per_90": 0.0, "minutes": 82, "red_cards": 0, "saves": 0, "shots": 0, "shots_on_target": 0, "starts": 1, "sub_ins": 0, "yellow_cards": 0}, "laliga": {"apps": 3, "assists": 0, "ga": 0, "goals": 0, "goals_conceded": 3, "goals_per_90": 0.0, "minutes": 145, "red_cards": 0, "saves": 0, "shots": 0, "shots_on_target": 0, "starts": 2, "sub_ins": 1, "yellow_cards": 0}, "supercopa": {"apps": 0, "assists": 0, "ga": 0, "goals": 0, "goals_conceded": 0, "goals_per_90": 0.0, "minutes": 0, "red_cards": 0, "saves": 0, "shots": 0, "shots_on_target": 0, "starts": 0, "sub_ins": 0, "yellow_cards": 0}, "ucl": {"apps": 2, "assists": 0, "ga": 0, "goals": 0, "goals_conceded": 0, "goals_per_90": 0.0, "minutes": 86, "red_cards": 0, "saves": 0, "shots": 0, "shots_on_target": 0, "starts": 1, "sub_ins": 1, "yellow_cards": 0}}}, {"age": 22, "captain_rank": null, "contract_until": 2030, "dob": "2004-08-05", "espn_id": "323702", "injury_match_key": "\u30ac\u30d3", "is_reserve": false, "la_masia": true, "la_masia_label": "\u30e9\u30fb\u30de\u30b7\u30a2", "name_en": "Gavi", "name_ja": "\u30ac\u30d3", "nationality_ja": "\u30b9\u30da\u30a4\u30f3", "number": 6, "position_group": "MF", "role": "CM / AM", "stats": {"all": {"apps": 18, "assists": 0, "ga": 1, "goals": 1, "goals_conceded": 6, "goals_per_90": 0.18, "minutes": 505, "red_cards": 0, "saves": 0, "shots": 5, "shots_on_target": 4, "starts": 5, "sub_ins": 13, "yellow_cards": 0}, "copa": {"apps": 1, "assists": 0, "ga": 0, "goals": 0, "goals_conceded": 0, "goals_per_90": 0.0, "minutes": 74, "red_cards": 0, "saves": 0, "shots": 0, "shots_on_target": 0, "starts": 1, "sub_ins": 0, "yellow_cards": 0}, "laliga": {"apps": 11, "assists": 0, "ga": 1, "goals": 1, "goals_conceded": 2, "goals_per_90": 0.32, "minutes": 279, "red_cards": 0, "saves": 0, "shots": 4, "shots_on_target": 3, "starts": 3, "sub_ins": 8, "yellow_cards": 0}, "supercopa": {"apps": 0, "assists": 0, "ga": 0, "goals": 0, "goals_conceded": 0, "goals_per_90": 0.0, "minutes": 0, "red_cards": 0, "saves": 0, "shots": 0, "shots_on_target": 0, "starts": 0, "sub_ins": 0, "yellow_cards": 0}, "ucl": {"apps": 6, "assists": 0, "ga": 0, "goals": 0, "goals_conceded": 4, "goals_per_90": 0.0, "minutes": 152, "red_cards": 0, "saves": 0, "shots": 1, "shots_on_target": 1, "starts": 1, "sub_ins": 5, "yellow_cards": 0}}}, {"age": 23, "captain_rank": null, "contract_until": 2031, "dob": "2003-05-11", "espn_id": "354334", "injury_match_key": "\u30d5\u30a7\u30eb\u30df\u30f3\u30fb\u30ed\u30da\u30b9", "is_reserve": false, "la_masia": true, "la_masia_label": "\u30e9\u30fb\u30de\u30b7\u30a2", "name_en": "Ferm\u00edn L\u00f3pez", "name_ja": "\u30d5\u30a7\u30eb\u30df\u30f3\u30fb\u30ed\u30da\u30b9", "nationality_ja": "\u30b9\u30da\u30a4\u30f3", "number": 7, "position_group": "MF", "role": "AM / CM", "stats": {"all": {"apps": 22, "assists": 8, "ga": 20, "goals": 12, "goals_conceded": 19, "goals_per_90": 0.72, "minutes": 1496, "red_cards": 1, "saves": 0, "shots": 53, "shots_on_target": 27, "starts": 17, "sub_ins": 5, "yellow_cards": 4}, "copa": {"apps": 1, "assists": 0, "ga": 0, "goals": 0, "goals_conceded": 0, "goals_per_90": 0.0, "minutes": 7, "red_cards": 0, "saves": 0, "shots": 0, "shots_on_target": 0, "starts": 0, "sub_ins": 1, "yellow_cards": 0}, "laliga": {"apps": 15, "assists": 6, "ga": 16, "goals": 10, "goals_conceded": 11, "goals_per_90": 0.83, "minutes": 1081, "red_cards": 1, "saves": 0, "shots": 38, "shots_on_target": 20, "starts": 13, "sub_ins": 2, "yellow_cards": 4}, "supercopa": {"apps": 0, "assists": 0, "ga": 0, "goals": 0, "goals_conceded": 0, "goals_per_90": 0.0, "minutes": 0, "red_cards": 0, "saves": 0, "shots": 0, "shots_on_target": 0, "starts": 0, "sub_ins": 0, "yellow_cards": 0}, "ucl": {"apps": 6, "assists": 2, "ga": 4, "goals": 2, "goals_conceded": 8, "goals_per_90": 0.44, "minutes": 408, "red_cards": 0, "saves": 0, "shots": 15, "shots_on_target": 7, "starts": 4, "sub_ins": 2, "yellow_cards": 0}}}, {"age": 24, "captain_rank": 2, "contract_until": 2030, "dob": "2002-11-25", "espn_id": "250465", "injury_match_key": "\u30da\u30c9\u30ea", "is_reserve": false, "la_masia": false, "la_masia_label": "", "name_en": "Pedri", "name_ja": "\u30da\u30c9\u30ea", "nationality_ja": "\u30b9\u30da\u30a4\u30f3", "number": 8, "position_group": "MF", "role": "CM / AM", "stats": {"all": {"apps": 22, "assists": 5, "ga": 6, "goals": 1, "goals_conceded": 16, "goals_per_90": 0.06, "minutes": 1478, "red_cards": 0, "saves": 0, "shots": 16, "shots_on_target": 2, "starts": 18, "sub_ins": 4, "yellow_cards": 1}, "copa": {"apps": 0, "assists": 0, "ga": 0, "goals": 0, "goals_conceded": 0, "goals_per_90": 0.0, "minutes": 0, "red_cards": 0, "saves": 0, "shots": 0, "shots_on_target": 0, "starts": 0, "sub_ins": 0, "yellow_cards": 0}, "laliga": {"apps": 17, "assists": 4, "ga": 5, "goals": 1, "goals_conceded": 14, "goals_per_90": 0.08, "minutes": 1167, "red_cards": 0, "saves": 0, "shots": 12, "shots_on_target": 1, "starts": 13, "sub_ins": 4, "yellow_cards": 1}, "supercopa": {"apps": 0, "assists": 0, "ga": 0, "goals": 0, "goals_conceded": 0, "goals_per_90": 0.0, "minutes": 0, "red_cards": 0, "saves": 0, "shots": 0, "shots_on_target": 0, "starts": 0, "sub_ins": 0, "yellow_cards": 0}, "ucl": {"apps": 5, "assists": 1, "ga": 1, "goals": 0, "goals_conceded": 2, "goals_per_90": 0.0, "minutes": 311, "red_cards": 0, "saves": 0, "shots": 4, "shots_on_target": 1, "starts": 5, "sub_ins": 0, "yellow_cards": 0}}}, {"age": 30, "captain_rank": null, "contract_until": 2030, "dob": "1996-06-22", "espn_id": "231828", "injury_match_key": "\u30ed\u30c9\u30ea", "is_reserve": false, "la_masia": false, "la_masia_label": "", "name_en": "Rodri", "name_ja": "\u30ed\u30c9\u30ea", "nationality_ja": "\u30b9\u30da\u30a4\u30f3", "number": 16, "position_group": "MF", "role": "DM", "stats": {"all": {"apps": 20, "assists": 2, "ga": 3, "goals": 1, "goals_conceded": 15, "goals_per_90": 0.07, "minutes": 1355, "red_cards": 0, "saves": 0, "shots": 10, "shots_on_target": 3, "starts": 16, "sub_ins": 4, "yellow_cards": 1}, "copa": {"apps": 0, "assists": 0, "ga": 0, "goals": 0, "goals_conceded": 0, "goals_per_90": 0.0, "minutes": 0, "red_cards": 0, "saves": 0, "shots": 0, "shots_on_target": 0, "starts": 0, "sub_ins": 0, "yellow_cards": 0}, "laliga": {"apps": 15, "assists": 2, "ga": 3, "goals": 1, "goals_conceded": 9, "goals_per_90": 0.09, "minutes": 1017, "red_cards": 0, "saves": 0, "shots": 8, "shots_on_target": 2, "starts": 12, "sub_ins": 3, "yellow_cards": 1}, "supercopa": {"apps": 0, "assists": 0, "ga": 0, "goals": 0, "goals_conceded": 0, "goals_per_90": 0.0, "minutes": 0, "red_cards": 0, "saves": 0, "shots": 0, "shots_on_target": 0, "starts": 0, "sub_ins": 0, "yellow_cards": 0}, "ucl": {"apps": 5, "assists": 0, "ga": 0, "goals": 0, "goals_conceded": 6, "goals_per_90": 0.0, "minutes": 338, "red_cards": 0, "saves": 0, "shots": 2, "shots_on_target": 1, "starts": 4, "sub_ins": 1, "yellow_cards": 0}}}, {"age": 28, "captain_rank": null, "contract_until": 2030, "dob": "1998-05-07", "espn_id": "227765", "injury_match_key": "\u30c0\u30cb\u30fb\u30aa\u30eb\u30e2", "is_reserve": false, "la_masia": true, "la_masia_label": "\u30ab\u30f3\u30c6\u30e9\u51fa\u8eab", "name_en": "Dani Olmo", "name_ja": "\u30c0\u30cb\u30fb\u30aa\u30eb\u30e2", "nationality_ja": "\u30b9\u30da\u30a4\u30f3", "number": 20, "position_group": "MF", "role": "AM / LW", "stats": {"all": {"apps": 21, "assists": 6, "ga": 8, "goals": 2, "goals_conceded": 12, "goals_per_90": 0.17, "minutes": 1034, "red_cards": 0, "saves": 0, "shots": 37, "shots_on_target": 15, "starts": 12, "sub_ins": 9, "yellow_cards": 2}, "copa": {"apps": 1, "assists": 0, "ga": 0, "goals": 0, "goals_conceded": 0, "goals_per_90": 0.0, "minutes": 45, "red_cards": 0, "saves": 0, "shots": 1, "shots_on_target": 1, "starts": 1, "sub_ins": 0, "yellow_cards": 0}, "laliga": {"apps": 15, "assists": 4, "ga": 6, "goals": 2, "goals_conceded": 8, "goals_per_90": 0.26, "minutes": 687, "red_cards": 0, "saves": 0, "shots": 27, "shots_on_target": 11, "starts": 7, "sub_ins": 8, "yellow_cards": 1}, "supercopa": {"apps": 0, "assists": 0, "ga": 0, "goals": 0, "goals_conceded": 0, "goals_per_90": 0.0, "minutes": 0, "red_cards": 0, "saves": 0, "shots": 0, "shots_on_target": 0, "starts": 0, "sub_ins": 0, "yellow_cards": 0}, "ucl": {"apps": 5, "assists": 2, "ga": 2, "goals": 0, "goals_conceded": 4, "goals_per_90": 0.0, "minutes": 302, "red_cards": 0, "saves": 0, "shots": 9, "shots_on_target": 3, "starts": 4, "sub_ins": 1, "yellow_cards": 1}}}, {"age": 29, "captain_rank": 4, "contract_until": 2029, "dob": "1997-05-12", "espn_id": "219022", "injury_match_key": "\u30d5\u30ec\u30f3\u30ad\u30fc\u30fb\u30c7\u30fb\u30e8\u30f3\u30b0", "is_reserve": false, "la_masia": false, "la_masia_label": "", "name_en": "Frenkie de Jong", "name_ja": "\u30d5\u30ec\u30f3\u30ad\u30fc\u30fb\u30c7\u30fb\u30e8\u30f3\u30b0", "nationality_ja": "\u30aa\u30e9\u30f3\u30c0", "number": 21, "position_group": "MF", "role": "CM / DM", "stats": {"all": {"apps": 7, "assists": 0, "ga": 0, "goals": 0, "goals_conceded": 5, "goals_per_90": 0.0, "minutes": 382, "red_cards": 0, "saves": 0, "shots": 1, "shots_on_target": 0, "starts": 4, "sub_ins": 3, "yellow_cards": 0}, "copa": {"apps": 0, "assists": 0, "ga": 0, "goals": 0, "goals_conceded": 0, "goals_per_90": 0.0, "minutes": 0, "red_cards": 0, "saves": 0, "shots": 0, "shots_on_target": 0, "starts": 0, "sub_ins": 0, "yellow_cards": 0}, "laliga": {"apps": 5, "assists": 0, "ga": 0, "goals": 0, "goals_conceded": 4, "goals_per_90": 0.0, "minutes": 298, "red_cards": 0, "saves": 0, "shots": 1, "shots_on_target": 0, "starts": 3, "sub_ins": 2, "yellow_cards": 0}, "supercopa": {"apps": 0, "assists": 0, "ga": 0, "goals": 0, "goals_conceded": 0, "goals_per_90": 0.0, "minutes": 0, "red_cards": 0, "saves": 0, "shots": 0, "shots_on_target": 0, "starts": 0, "sub_ins": 0, "yellow_cards": 0}, "ucl": {"apps": 2, "assists": 0, "ga": 0, "goals": 0, "goals_conceded": 1, "goals_per_90": 0.0, "minutes": 84, "red_cards": 0, "saves": 0, "shots": 0, "shots_on_target": 0, "starts": 1, "sub_ins": 1, "yellow_cards": 0}}}, {"age": 19, "captain_rank": null, "contract_until": 2031, "dob": "2007-05-26", "espn_id": "376423", "injury_match_key": "\u30de\u30eb\u30af\u30fb\u30d9\u30eb\u30ca\u30eb", "is_reserve": false, "la_masia": true, "la_masia_label": "\u30e9\u30fb\u30de\u30b7\u30a2", "name_en": "Marc Bernal", "name_ja": "\u30de\u30eb\u30af\u30fb\u30d9\u30eb\u30ca\u30eb", "nationality_ja": "\u30b9\u30da\u30a4\u30f3", "number": 22, "position_group": "MF", "role": "DM", "stats": {"all": {"apps": 18, "assists": 2, "ga": 2, "goals": 0, "goals_conceded": 12, "goals_per_90": 0.0, "minutes": 824, "red_cards": 0, "saves": 0, "shots": 9, "shots_on_target": 1, "starts": 7, "sub_ins": 11, "yellow_cards": 2}, "copa": {"apps": 1, "assists": 0, "ga": 0, "goals": 0, "goals_conceded": 0, "goals_per_90": 0.0, "minutes": 90, "red_cards": 0, "saves": 0, "shots": 0, "shots_on_target": 0, "starts": 1, "sub_ins": 0, "yellow_cards": 0}, "laliga": {"apps": 12, "assists": 2, "ga": 2, "goals": 0, "goals_conceded": 9, "goals_per_90": 0.0, "minutes": 565, "red_cards": 0, "saves": 0, "shots": 7, "shots_on_target": 1, "starts": 5, "sub_ins": 7, "yellow_cards": 2}, "supercopa": {"apps": 0, "assists": 0, "ga": 0, "goals": 0, "goals_conceded": 0, "goals_per_90": 0.0, "minutes": 0, "red_cards": 0, "saves": 0, "shots": 0, "shots_on_target": 0, "starts": 0, "sub_ins": 0, "yellow_cards": 0}, "ucl": {"apps": 5, "assists": 0, "ga": 0, "goals": 0, "goals_conceded": 3, "goals_per_90": 0.0, "minutes": 169, "red_cards": 0, "saves": 0, "shots": 2, "shots_on_target": 0, "starts": 1, "sub_ins": 4, "yellow_cards": 0}}}, {"age": 29, "captain_rank": null, "contract_until": 2029, "dob": "1997-04-03", "espn_id": "217289", "injury_match_key": "\u30ac\u30d6\u30ea\u30a8\u30a6\u30fb\u30b8\u30a7\u30ba\u30b9", "is_reserve": false, "la_masia": false, "la_masia_label": "", "name_en": "Gabriel Jesus", "name_ja": "\u30ac\u30d6\u30ea\u30a8\u30a6\u30fb\u30b8\u30a7\u30ba\u30b9", "nationality_ja": "\u30d6\u30e9\u30b8\u30eb", "number": 9, "position_group": "FW", "role": "CF", "stats": {"all": {"apps": 17, "assists": 1, "ga": 10, "goals": 9, "goals_conceded": 6, "goals_per_90": 1.42, "minutes": 572, "red_cards": 0, "saves": 0, "shots": 26, "shots_on_target": 14, "starts": 5, "sub_ins": 12, "yellow_cards": 0}, "copa": {"apps": 1, "assists": 0, "ga": 2, "goals": 2, "goals_conceded": 0, "goals_per_90": 2.0, "minutes": 90, "red_cards": 0, "saves": 0, "shots": 3, "shots_on_target": 3, "starts": 1, "sub_ins": 0, "yellow_cards": 0}, "laliga": {"apps": 11, "assists": 1, "ga": 6, "goals": 5, "goals_conceded": 5, "goals_per_90": 1.38, "minutes": 327, "red_cards": 0, "saves": 0, "shots": 13, "shots_on_target": 5, "starts": 3, "sub_ins": 8, "yellow_cards": 0}, "supercopa": {"apps": 0, "assists": 0, "ga": 0, "goals": 0, "goals_conceded": 0, "goals_per_90": 0.0, "minutes": 0, "red_cards": 0, "saves": 0, "shots": 0, "shots_on_target": 0, "starts": 0, "sub_ins": 0, "yellow_cards": 0}, "ucl": {"apps": 5, "assists": 0, "ga": 2, "goals": 2, "goals_conceded": 1, "goals_per_90": 1.16, "minutes": 155, "red_cards": 0, "saves": 0, "shots": 10, "shots_on_target": 6, "starts": 1, "sub_ins": 4, "yellow_cards": 0}}}, {"age": 19, "captain_rank": 5, "contract_until": 2031, "dob": "2007-07-13", "espn_id": "362150", "injury_match_key": "\u30e9\u30df\u30f3\u30fb\u30e4\u30de\u30eb", "is_reserve": false, "la_masia": true, "la_masia_label": "\u30e9\u30fb\u30de\u30b7\u30a2", "name_en": "Lamine Yamal", "name_ja": "\u30e9\u30df\u30f3\u30fb\u30e4\u30de\u30eb", "nationality_ja": "\u30b9\u30da\u30a4\u30f3", "number": 10, "position_group": "FW", "role": "RW", "stats": {"all": {"apps": 19, "assists": 15, "ga": 30, "goals": 15, "goals_conceded": 19, "goals_per_90": 0.85, "minutes": 1597, "red_cards": 0, "saves": 0, "shots": 100, "shots_on_target": 32, "starts": 19, "sub_ins": 0, "yellow_cards": 4}, "copa": {"apps": 0, "assists": 0, "ga": 0, "goals": 0, "goals_conceded": 0, "goals_per_90": 0.0, "minutes": 0, "red_cards": 0, "saves": 0, "shots": 0, "shots_on_target": 0, "starts": 0, "sub_ins": 0, "yellow_cards": 0}, "laliga": {"apps": 15, "assists": 11, "ga": 23, "goals": 12, "goals_conceded": 13, "goals_per_90": 0.87, "minutes": 1237, "red_cards": 0, "saves": 0, "shots": 81, "shots_on_target": 26, "starts": 15, "sub_ins": 0, "yellow_cards": 4}, "supercopa": {"apps": 0, "assists": 0, "ga": 0, "goals": 0, "goals_conceded": 0, "goals_per_90": 0.0, "minutes": 0, "red_cards": 0, "saves": 0, "shots": 0, "shots_on_target": 0, "starts": 0, "sub_ins": 0, "yellow_cards": 0}, "ucl": {"apps": 4, "assists": 4, "ga": 7, "goals": 3, "goals_conceded": 6, "goals_per_90": 0.75, "minutes": 360, "red_cards": 0, "saves": 0, "shots": 19, "shots_on_target": 6, "starts": 4, "sub_ins": 0, "yellow_cards": 0}}}, {"age": 30, "captain_rank": 1, "contract_until": 2030, "dob": "1996-12-14", "espn_id": "231050", "injury_match_key": "\u30e9\u30d5\u30a3\u30fc\u30cb\u30e3", "is_reserve": false, "la_masia": false, "la_masia_label": "", "name_en": "Raphinha", "name_ja": "\u30e9\u30d5\u30a3\u30fc\u30cb\u30e3", "nationality_ja": "\u30d6\u30e9\u30b8\u30eb", "number": 11, "position_group": "FW", "role": "CF / LW", "stats": {"all": {"apps": 22, "assists": 5, "ga": 34, "goals": 29, "goals_conceded": 16, "goals_per_90": 1.66, "minutes": 1568, "red_cards": 0, "saves": 0, "shots": 71, "shots_on_target": 37, "starts": 19, "sub_ins": 3, "yellow_cards": 2}, "copa": {"apps": 0, "assists": 0, "ga": 0, "goals": 0, "goals_conceded": 0, "goals_per_90": 0.0, "minutes": 0, "red_cards": 0, "saves": 0, "shots": 0, "shots_on_target": 0, "starts": 0, "sub_ins": 0, "yellow_cards": 0}, "laliga": {"apps": 17, "assists": 5, "ga": 29, "goals": 24, "goals_conceded": 14, "goals_per_90": 1.71, "minutes": 1263, "red_cards": 0, "saves": 0, "shots": 57, "shots_on_target": 30, "starts": 15, "sub_ins": 2, "yellow_cards": 1}, "supercopa": {"apps": 0, "assists": 0, "ga": 0, "goals": 0, "goals_conceded": 0, "goals_per_90": 0.0, "minutes": 0, "red_cards": 0, "saves": 0, "shots": 0, "shots_on_target": 0, "starts": 0, "sub_ins": 0, "yellow_cards": 0}, "ucl": {"apps": 5, "assists": 0, "ga": 5, "goals": 5, "goals_conceded": 2, "goals_per_90": 1.48, "minutes": 305, "red_cards": 0, "saves": 0, "shots": 14, "shots_on_target": 7, "starts": 4, "sub_ins": 1, "yellow_cards": 1}}}, {"age": 24, "captain_rank": null, "contract_until": 2031, "dob": "2002-01-18", "espn_id": "274913", "injury_match_key": "\u30ab\u30ea\u30e0\u30fb\u30a2\u30c7\u30a4\u30a7\u30df", "is_reserve": false, "la_masia": false, "la_masia_label": "", "name_en": "Karim Adeyemi", "name_ja": "\u30ab\u30ea\u30e0\u30fb\u30a2\u30c7\u30a4\u30a7\u30df", "nationality_ja": "\u30c9\u30a4\u30c4", "number": 14, "position_group": "FW", "role": "LW / CF", "stats": {"all": {"apps": 24, "assists": 4, "ga": 11, "goals": 7, "goals_conceded": 17, "goals_per_90": 0.58, "minutes": 1092, "red_cards": 0, "saves": 0, "shots": 48, "shots_on_target": 19, "starts": 12, "sub_ins": 12, "yellow_cards": 2}, "copa": {"apps": 1, "assists": 0, "ga": 1, "goals": 1, "goals_conceded": 0, "goals_per_90": 2.0, "minutes": 45, "red_cards": 0, "saves": 0, "shots": 1, "shots_on_target": 1, "starts": 1, "sub_ins": 0, "yellow_cards": 0}, "laliga": {"apps": 18, "assists": 4, "ga": 7, "goals": 3, "goals_conceded": 12, "goals_per_90": 0.36, "minutes": 749, "red_cards": 0, "saves": 0, "shots": 32, "shots_on_target": 12, "starts": 8, "sub_ins": 10, "yellow_cards": 2}, "supercopa": {"apps": 0, "assists": 0, "ga": 0, "goals": 0, "goals_conceded": 0, "goals_per_90": 0.0, "minutes": 0, "red_cards": 0, "saves": 0, "shots": 0, "shots_on_target": 0, "starts": 0, "sub_ins": 0, "yellow_cards": 0}, "ucl": {"apps": 5, "assists": 0, "ga": 3, "goals": 3, "goals_conceded": 5, "goals_per_90": 0.91, "minutes": 298, "red_cards": 0, "saves": 0, "shots": 15, "shots_on_target": 6, "starts": 3, "sub_ins": 2, "yellow_cards": 0}}}, {"age": 25, "captain_rank": null, "contract_until": 2031, "dob": "2001-02-24", "espn_id": "268782", "injury_match_key": "\u30a2\u30f3\u30bd\u30cb\u30fc\u30fb\u30b4\u30fc\u30c9\u30f3", "is_reserve": false, "la_masia": false, "la_masia_label": "", "name_en": "Anthony Gordon", "name_ja": "\u30a2\u30f3\u30bd\u30cb\u30fc\u30fb\u30b4\u30fc\u30c9\u30f3", "nationality_ja": "\u30a4\u30f3\u30b0\u30e9\u30f3\u30c9", "number": 17, "position_group": "FW", "role": "LW / RW", "stats": {"all": {"apps": 24, "assists": 5, "ga": 11, "goals": 6, "goals_conceded": 14, "goals_per_90": 0.35, "minutes": 1552, "red_cards": 0, "saves": 0, "shots": 57, "shots_on_target": 30, "starts": 18, "sub_ins": 6, "yellow_cards": 1}, "copa": {"apps": 1, "assists": 0, "ga": 0, "goals": 0, "goals_conceded": 0, "goals_per_90": 0.0, "minutes": 45, "red_cards": 0, "saves": 0, "shots": 3, "shots_on_target": 1, "starts": 0, "sub_ins": 1, "yellow_cards": 0}, "laliga": {"apps": 17, "assists": 5, "ga": 8, "goals": 3, "goals_conceded": 7, "goals_per_90": 0.25, "minutes": 1095, "red_cards": 0, "saves": 0, "shots": 39, "shots_on_target": 20, "starts": 13, "sub_ins": 4, "yellow_cards": 1}, "supercopa": {"apps": 0, "assists": 0, "ga": 0, "goals": 0, "goals_conceded": 0, "goals_per_90": 0.0, "minutes": 0, "red_cards": 0, "saves": 0, "shots": 0, "shots_on_target": 0, "starts": 0, "sub_ins": 0, "yellow_cards": 0}, "ucl": {"apps": 6, "assists": 0, "ga": 3, "goals": 3, "goals_conceded": 7, "goals_per_90": 0.66, "minutes": 412, "red_cards": 0, "saves": 0, "shots": 15, "shots_on_target": 9, "starts": 5, "sub_ins": 1, "yellow_cards": 0}}}, {"age": 21, "captain_rank": null, "contract_until": 2029, "dob": "2005-11-15", "espn_id": "331152", "injury_match_key": "\u30eb\u30fc\u30cb\u30fc\u30fb\u30d0\u30eb\u30c9\u30b8", "is_reserve": false, "la_masia": false, "la_masia_label": "", "name_en": "Roony Bardghji", "name_ja": "\u30eb\u30fc\u30cb\u30fc\u30fb\u30d0\u30eb\u30c9\u30b8", "nationality_ja": "\u30b9\u30a6\u30a7\u30fc\u30c7\u30f3", "number": 19, "position_group": "FW", "role": "RW", "stats": {"all": {"apps": 0, "assists": 0, "ga": 0, "goals": 0, "goals_conceded": 0, "goals_per_90": 0.0, "minutes": 0, "red_cards": 0, "saves": 0, "shots": 0, "shots_on_target": 0, "starts": 0, "sub_ins": 0, "yellow_cards": 0}, "copa": {"apps": 0, "assists": 0, "ga": 0, "goals": 0, "goals_conceded": 0, "goals_per_90": 0.0, "minutes": 0, "red_cards": 0, "saves": 0, "shots": 0, "shots_on_target": 0, "starts": 0, "sub_ins": 0, "yellow_cards": 0}, "laliga": {"apps": 0, "assists": 0, "ga": 0, "goals": 0, "goals_conceded": 0, "goals_per_90": 0.0, "minutes": 0, "red_cards": 0, "saves": 0, "shots": 0, "shots_on_target": 0, "starts": 0, "sub_ins": 0, "yellow_cards": 0}, "supercopa": {"apps": 0, "assists": 0, "ga": 0, "goals": 0, "goals_conceded": 0, "goals_per_90": 0.0, "minutes": 0, "red_cards": 0, "saves": 0, "shots": 0, "shots_on_target": 0, "starts": 0, "sub_ins": 0, "yellow_cards": 0}, "ucl": {"apps": 0, "assists": 0, "ga": 0, "goals": 0, "goals_conceded": 0, "goals_per_90": 0.0, "minutes": 0, "red_cards": 0, "saves": 0, "shots": 0, "shots_on_target": 0, "starts": 0, "sub_ins": 0, "yellow_cards": 0}}}, {"age": 18, "captain_rank": null, "contract_until": 2030, "dob": "2008-01-01", "espn_id": "399200", "injury_match_key": "\u30cf\u30e0\u30b6\u30fb\u30a2\u30d6\u30c7\u30eb\u30ab\u30ea\u30e0", "is_reserve": true, "la_masia": false, "la_masia_label": "", "name_en": "Hamza Abdelkarim", "name_ja": "\u30cf\u30e0\u30b6\u30fb\u30a2\u30d6\u30c7\u30eb\u30ab\u30ea\u30e0", "nationality_ja": "\u30a8\u30b8\u30d7\u30c8", "number": 29, "position_group": "FW", "role": "CF", "stats": {"all": {"apps": 2, "assists": 0, "ga": 0, "goals": 0, "goals_conceded": 0, "goals_per_90": 0.0, "minutes": 12, "red_cards": 0, "saves": 0, "shots": 0, "shots_on_target": 0, "starts": 0, "sub_ins": 2, "yellow_cards": 0}, "copa": {"apps": 0, "assists": 0, "ga": 0, "goals": 0, "goals_conceded": 0, "goals_per_90": 0.0, "minutes": 0, "red_cards": 0, "saves": 0, "shots": 0, "shots_on_target": 0, "starts": 0, "sub_ins": 0, "yellow_cards": 0}, "laliga": {"apps": 2, "assists": 0, "ga": 0, "goals": 0, "goals_conceded": 0, "goals_per_90": 0.0, "minutes": 12, "red_cards": 0, "saves": 0, "shots": 0, "shots_on_target": 0, "starts": 0, "sub_ins": 2, "yellow_cards": 0}, "supercopa": {"apps": 0, "assists": 0, "ga": 0, "goals": 0, "goals_conceded": 0, "goals_per_90": 0.0, "minutes": 0, "red_cards": 0, "saves": 0, "shots": 0, "shots_on_target": 0, "starts": 0, "sub_ins": 0, "yellow_cards": 0}, "ucl": {"apps": 0, "assists": 0, "ga": 0, "goals": 0, "goals_conceded": 0, "goals_per_90": 0.0, "minutes": 0, "red_cards": 0, "saves": 0, "shots": 0, "shots_on_target": 0, "starts": 0, "sub_ins": 0, "yellow_cards": 0}}}, {"age": 17, "captain_rank": null, "contract_until": 2028, "dob": "2009-03-15", "espn_id": "416496", "injury_match_key": "\u30aa\u30ea\u30a2\u30f3\u30fb\u30b4\u30ec\u30f3", "is_reserve": true, "la_masia": true, "la_masia_label": "\u30e9\u30fb\u30de\u30b7\u30a2", "name_en": "Orian Goren", "name_ja": "\u30aa\u30ea\u30a2\u30f3\u30fb\u30b4\u30ec\u30f3", "nationality_ja": "\u30a4\u30b9\u30e9\u30a8\u30eb", "number": 32, "position_group": "MF", "role": "MF", "stats": {"all": {"apps": 1, "assists": 0, "ga": 0, "goals": 0, "goals_conceded": 0, "goals_per_90": 0.0, "minutes": 45, "red_cards": 0, "saves": 0, "shots": 0, "shots_on_target": 0, "starts": 0, "sub_ins": 1, "yellow_cards": 0}, "copa": {"apps": 1, "assists": 0, "ga": 0, "goals": 0, "goals_conceded": 0, "goals_per_90": 0.0, "minutes": 45, "red_cards": 0, "saves": 0, "shots": 0, "shots_on_target": 0, "starts": 0, "sub_ins": 1, "yellow_cards": 0}, "laliga": {"apps": 0, "assists": 0, "ga": 0, "goals": 0, "goals_conceded": 0, "goals_per_90": 0.0, "minutes": 0, "red_cards": 0, "saves": 0, "shots": 0, "shots_on_target": 0, "starts": 0, "sub_ins": 0, "yellow_cards": 0}, "supercopa": {"apps": 0, "assists": 0, "ga": 0, "goals": 0, "goals_conceded": 0, "goals_per_90": 0.0, "minutes": 0, "red_cards": 0, "saves": 0, "shots": 0, "shots_on_target": 0, "starts": 0, "sub_ins": 0, "yellow_cards": 0}, "ucl": {"apps": 0, "assists": 0, "ga": 0, "goals": 0, "goals_conceded": 0, "goals_per_90": 0.0, "minutes": 0, "red_cards": 0, "saves": 0, "shots": 0, "shots_on_target": 0, "starts": 0, "sub_ins": 0, "yellow_cards": 0}}}, {"age": 18, "captain_rank": null, "contract_until": 2029, "dob": "2008-02-02", "espn_id": "94947", "injury_match_key": "\u30a2\u30ec\u30c3\u30af\u30b9\u30fb\u30ab\u30f3\u30dd\u30b9", "is_reserve": true, "la_masia": true, "la_masia_label": "\u30e9\u30fb\u30de\u30b7\u30a2", "name_en": "\u00c1lex Campos", "name_ja": "\u30a2\u30ec\u30c3\u30af\u30b9\u30fb\u30ab\u30f3\u30dd\u30b9", "nationality_ja": "\u30b9\u30da\u30a4\u30f3", "number": 41, "position_group": "DF", "role": "CB", "stats": {"all": {"apps": 2, "assists": 0, "ga": 0, "goals": 0, "goals_conceded": 0, "goals_per_90": 0.0, "minutes": 34, "red_cards": 0, "saves": 0, "shots": 0, "shots_on_target": 0, "starts": 0, "sub_ins": 2, "yellow_cards": 0}, "copa": {"apps": 1, "assists": 0, "ga": 0, "goals": 0, "goals_conceded": 0, "goals_per_90": 0.0, "minutes": 8, "red_cards": 0, "saves": 0, "shots": 0, "shots_on_target": 0, "starts": 0, "sub_ins": 1, "yellow_cards": 0}, "laliga": {"apps": 0, "assists": 0, "ga": 0, "goals": 0, "goals_conceded": 0, "goals_per_90": 0.0, "minutes": 0, "red_cards": 0, "saves": 0, "shots": 0, "shots_on_target": 0, "starts": 0, "sub_ins": 0, "yellow_cards": 0}, "supercopa": {"apps": 0, "assists": 0, "ga": 0, "goals": 0, "goals_conceded": 0, "goals_per_90": 0.0, "minutes": 0, "red_cards": 0, "saves": 0, "shots": 0, "shots_on_target": 0, "starts": 0, "sub_ins": 0, "yellow_cards": 0}, "ucl": {"apps": 1, "assists": 0, "ga": 0, "goals": 0, "goals_conceded": 0, "goals_per_90": 0.0, "minutes": 26, "red_cards": 0, "saves": 0, "shots": 0, "shots_on_target": 0, "starts": 0, "sub_ins": 1, "yellow_cards": 0}}}]}</script>
+        <script src="https://barca.fm/theme/js/stats.js" defer></script>
+
+<div class="barca-share" aria-label="シェア">
+    <span class="barca-share__label">Share</span>
+    <a class="barca-share__btn barca-share__btn--x"
+       href="https://twitter.com/intent/tweet?text=%E3%83%81%E3%83%BC%E3%83%A0%E3%83%87%E3%83%BC%E3%82%BF%E3%83%BB%E5%88%86%E6%9E%90%20-%20barca.fm&amp;url=https%3A//barca.fm/stats/"
+       target="_blank"
+       rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true" focusable="false"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+        <span>Xでシェア</span>
+    </a>
+    <button type="button" class="barca-share__btn barca-share__btn--copy" data-copy-url="https://barca.fm/stats/">
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+        <span data-copy-label>URLをコピー</span>
+    </button>
+    <span class="sr-only" data-copy-status aria-live="polite"></span>
+</div>    <aside class="barca-podcast-banner" aria-label="最新のポッドキャスト">
+        <div class="barca-podcast-banner__body">
+            <span class="barca-podcast-banner__eyebrow">Latest Podcast</span>
+            <h3 class="barca-podcast-banner__title">
+                <a href="https://barca.fm/74">74: 公式戦10連勝！シティ撃破とマラガ6発、首位独走で年末へ</a>
+            </h3>
+                <p class="barca-podcast-banner__summary">主力不在でシティを撃破したCLと、マラガ戦6発で公式戦10連勝に到達した直近の2試合を中心に、負傷者の復帰見通しや面白トピックについて話しました。</p>
+        </div>
+        <div class="barca-podcast-banner__actions">
+            <a href="https://barca.fm/74" class="barca-btn barca-btn--primary">最新回のShow Notesを見る</a>
+            <a href="https://open.spotify.com/show/1mQFwZhuNUK5cawwgc8opB" class="barca-btn barca-btn--secondary" target="_blank" rel="noopener noreferrer">Spotifyで聴く</a>
+        </div>
+    </aside>
+    </div>
+            </div>
+        </div>
+    </div>
+
+    <hr>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-8 col-lg-offset-2 col-md-10 col-md-offset-1">
+                    <ul class="list-inline text-center">
+                            <li>
+                                <a href="https://twitter.com/barca_fm_14" class="barca-social-link" aria-label="twitter" target="_blank" rel="noopener noreferrer">
+                                    <span class="barca-social-icon" aria-hidden="true">
+                                            <svg viewBox="0 0 24 24" fill="currentColor" focusable="false"><path d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z"/></svg>
+                                    </span>
+                                </a>
+                            </li>
+                    </ul>
+<nav class="barca-footer-links" aria-label="Podcast購読リンク">
+    <span class="barca-footer-links__label">Podcastを聴く</span>
+    <ul class="barca-footer-links__list">
+            <li><a href="https://open.spotify.com/show/1mQFwZhuNUK5cawwgc8opB" target="_blank" rel="noopener noreferrer">Spotify</a></li>
+            <li><a href="https://podcasts.apple.com/us/podcast/barca-fm/id1456396781" target="_blank" rel="noopener noreferrer">Apple Podcasts</a></li>
+            <li><a href="https://overcast.fm/itunes1456396781/barca-fm" target="_blank" rel="noopener noreferrer">Overcast</a></li>
+            <li><a href="https://pca.st/mk89" target="_blank" rel="noopener noreferrer">Pocket Casts</a></li>
+    </ul>
+</nav>
+<div class="barca-footer-sublinks">
+        <a href="https://barca.fm/feeds/all.atom.xml">Atom Feed</a>
+    <a href="https://barca.fm/data/team_status.json">JSONデータ</a>
+    <a href="https://barca.fm/llms.txt">llms.txt</a>
+    <a href="https://barca.fm/sitemap.xml">Sitemap</a>
+</div>
+<p class="copyright text-muted">        &copy;  barca.fm — Built with Pelican
+</p>                </div>
+            </div>
+        </div>
+    </footer>
+
+        <!-- Custom Theme JavaScript (vanilla JS) -->
+        <script src="https://barca.fm/theme/js/clean-blog.min.js" defer></script>
+
+<!-- Google Analytics 4 (GA4) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-NVH4XLKK8J"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-NVH4XLKK8J');
+</script>
+</body>
+
+</html>
