@@ -2,8 +2,8 @@
   "schema_version": 2,
   "month": "2026-12",
   "label": "2026年12月",
-  "count": 158,
-  "total_count": 158,
+  "count": 177,
+  "total_count": 177,
   "items": [
     {
       "id": "03e2fa4401e8",
@@ -1450,6 +1450,43 @@
       "ai_translated": true
     },
     {
+      "id": "muse-20261231-koeman-visit",
+      "month": "2026-12",
+      "date": "2026-12-31",
+      "time": "",
+      "category": "trivia",
+      "title": "年内最終練習にクーマンがサプライズ訪問",
+      "summary": "AS報道。年内最終練習にRonald Koemanがサプライズ訪問し、Flickや元教え子の選手、クラブスタッフと歓談した。Yamalは通常練習を完了しエスパニョール戦再出場見込み、Joan Garciaはマスク適応中で出場判断は直前になる見通し。Christensenは2027-01-10オサスナ戦での招集復帰が期待されている。",
+      "reliability": "reported",
+      "sources": [
+        {
+          "name": "AS",
+          "url": "https://as.com/futbol/visita-sorpresa-de-koeman-f202612-n/",
+          "lang": "es"
+        },
+        {
+          "name": "FC Barcelona",
+          "url": "https://www.fcbarcelona.es/es/futbol/primer-equipo/noticias/4629700/ultimo-entrenamiento-del-ano-con-una-visita-especial",
+          "lang": "es"
+        }
+      ],
+      "usage": {
+        "status": "unused",
+        "episode": null
+      },
+      "verification": "verified",
+      "added_by": "muse",
+      "cluster_id": "",
+      "ai_translated": false,
+      "date_label": "12/31（木）",
+      "published_at": "2026-12-31T00:00:00+09:00",
+      "source": "AS",
+      "url": "https://as.com/futbol/visita-sorpresa-de-koeman-f202612-n/",
+      "lang": "es",
+      "translate_url": "",
+      "original_title": ""
+    },
+    {
       "id": "355555b74ab1",
       "month": "2026-12",
       "date": "2026-12-30",
@@ -2795,6 +2832,38 @@
       "ai_translated": true
     },
     {
+      "id": "muse-20261230-yamal-joan-garcia-training",
+      "month": "2026-12",
+      "date": "2026-12-30",
+      "time": "",
+      "category": "team",
+      "title": "Yamal/Joan Garciaが2日連続通常練習、De Jong/Christensenは欠場見込み",
+      "summary": "EFE等報道。YamalとJoan Garcia（マスク着用）が2日連続で通常練習を完了。De JongとChristensenは練習を欠席し、2027-01-02エスパニョール戦も欠場見込み。Joan Garciaの出場可否は未確定で、クラブの医療発表はない。",
+      "reliability": "reported",
+      "sources": [
+        {
+          "name": "Infobae (EFE)",
+          "url": "https://www.infobae.com/america/agencias/2026/12/30/lamine-yamal-y-joan-garcia-vuelven-a-completar-una-sesion-sin-de-jong-ni-christensen/",
+          "lang": "es"
+        }
+      ],
+      "usage": {
+        "status": "unused",
+        "episode": null
+      },
+      "verification": "verified",
+      "added_by": "muse",
+      "cluster_id": "",
+      "ai_translated": false,
+      "date_label": "12/30（水）",
+      "published_at": "2026-12-30T00:00:00+09:00",
+      "source": "Infobae (EFE)",
+      "url": "https://www.infobae.com/america/agencias/2026/12/30/lamine-yamal-y-joan-garcia-vuelven-a-completar-una-sesion-sin-de-jong-ni-christensen/",
+      "lang": "es",
+      "translate_url": "",
+      "original_title": ""
+    },
+    {
       "id": "57701259383d",
       "month": "2026-12",
       "date": "2026-12-29",
@@ -3609,6 +3678,38 @@
       "ai_translated": true
     },
     {
+      "id": "muse-20261229-yamal-group-training",
+      "month": "2026-12",
+      "date": "2026-12-29",
+      "time": "",
+      "category": "team",
+      "title": "Yamal全体練習復帰、Joan Garciaはマスク着用で参加",
+      "summary": "クリスマス休暇明けの公開練習でYamalが負傷後初めて全体練習に復帰。Joan Garciaも鼻骨骨折保護のマスクを着けて参加した。De Jong、Christensen、Bardghjiは欠席（クラブ公式の練習報告に基づく報道）。",
+      "reliability": "confirmed",
+      "sources": [
+        {
+          "name": "El Gráfico",
+          "url": "https://www.elgrafico.com/futbol/lamine-yamal-da-un-paso-adelante-en-su-recuperacion-con-el-barcelona-20261229-0003.html",
+          "lang": "es"
+        }
+      ],
+      "usage": {
+        "status": "unused",
+        "episode": null
+      },
+      "verification": "verified",
+      "added_by": "muse",
+      "cluster_id": "",
+      "ai_translated": false,
+      "date_label": "12/29（火）",
+      "published_at": "2026-12-29T00:00:00+09:00",
+      "source": "El Gráfico",
+      "url": "https://www.elgrafico.com/futbol/lamine-yamal-da-un-paso-adelante-en-su-recuperacion-con-el-barcelona-20261229-0003.html",
+      "lang": "es",
+      "translate_url": "",
+      "original_title": ""
+    },
+    {
       "id": "a7256f8d2fea",
       "month": "2026-12",
       "date": "2026-12-28",
@@ -4154,6 +4255,70 @@
       "ai_translated": false
     },
     {
+      "id": "muse-20261225-yamal-dubai-training",
+      "month": "2026-12",
+      "date": "2026-12-25",
+      "time": "",
+      "category": "team",
+      "title": "Yamal、ドバイで理学療法士と回復トレーニング",
+      "summary": "報道によればYamalはクリスマス休暇をドバイで過ごし、クラブの理学療法士同行で回復トレーニングを継続。Fermínも同席し、GKのBono相手にシュート練習、カラフィオーリの名前入りイタリア代表13番シャツ着用も話題に。2027-01-02エスパニョール戦復帰を目指す。",
+      "reliability": "reported",
+      "sources": [
+        {
+          "name": "Directv Sports",
+          "url": "https://www.directvsports.com/futbol/celebra-barcelona-la-recuperacion-de-lamine-yamal-avanza-en-los-plazos-estipulados-y-apunta-al-clasico-ante-espanyol-20261225-0011.html",
+          "lang": "es"
+        }
+      ],
+      "usage": {
+        "status": "unused",
+        "episode": null
+      },
+      "verification": "verified",
+      "added_by": "muse",
+      "cluster_id": "",
+      "ai_translated": false,
+      "date_label": "12/25（金）",
+      "published_at": "2026-12-25T00:00:00+09:00",
+      "source": "Directv Sports",
+      "url": "https://www.directvsports.com/futbol/celebra-barcelona-la-recuperacion-de-lamine-yamal-avanza-en-los-plazos-estipulados-y-apunta-al-clasico-ante-espanyol-20261225-0011.html",
+      "lang": "es",
+      "translate_url": "",
+      "original_title": ""
+    },
+    {
+      "id": "muse-20261225-raphinha-md-interview",
+      "month": "2026-12",
+      "date": "2026-12-25",
+      "time": "",
+      "category": "interview",
+      "title": "Raphinha、MDクリスマスインタビュー「CL優勝が夢」",
+      "summary": "Mundo DeportivoのインタビューでRaphinhaが、2027年の夢はチャンピオンズリーグ優勝とリーグ3連覇、全タイトル獲得だと語った。得点目標は明かさず『30ゴール超』とのみ明言。",
+      "reliability": "confirmed",
+      "sources": [
+        {
+          "name": "Cadena SER (Mundo Deportivo引用)",
+          "url": "https://cadenaser.com/nacional/2026/12/25/raphinha-no-hay-comparacion-posible-con-messi-es-un-futbolista-de-otro-nivel-de-otro-mundo-cadena-ser/",
+          "lang": "es"
+        }
+      ],
+      "usage": {
+        "status": "unused",
+        "episode": null
+      },
+      "verification": "verified",
+      "added_by": "muse",
+      "cluster_id": "",
+      "ai_translated": false,
+      "date_label": "12/25（金）",
+      "published_at": "2026-12-25T00:00:00+09:00",
+      "source": "Cadena SER (Mundo Deportivo引用)",
+      "url": "https://cadenaser.com/nacional/2026/12/25/raphinha-no-hay-comparacion-posible-con-messi-es-un-futbolista-de-otro-nivel-de-otro-mundo-cadena-ser/",
+      "lang": "es",
+      "translate_url": "",
+      "original_title": ""
+    },
+    {
       "id": "53f0194c5a2d",
       "month": "2026-12",
       "date": "2026-12-24",
@@ -4378,6 +4543,75 @@
       "ai_translated": false
     },
     {
+      "id": "muse-20261224-balde-liverpool-stay",
+      "month": "2026-12",
+      "date": "2026-12-24",
+      "time": "",
+      "category": "transfer",
+      "title": "Balde移籍騒動は残留で決着へ（経緯まとめ）",
+      "summary": "Sport報道（12/24〜25）: Baldeは1月移籍ならリバプール希望、リバプールは買取オプション付きローン、バルサは3000万ユーロの完全移籍か買取義務付きローンを主張。その後Mundo Deportivo報道（12/26〜27）でFlickがローン・完全移籍とも放出を阻止しLaportaも同意、12/28には代理人Jorge Mendes本人がドバイで『Baldeはバルサに残る、出ていく選択肢はない』と明言した（AS等報道、クラブ公式発表なし）。",
+      "reliability": "rumor",
+      "sources": [
+        {
+          "name": "Barça Hoy (Sport引用)",
+          "url": "https://barcahoy.com/balde-liverpool-barca-30-millones",
+          "lang": "es"
+        },
+        {
+          "name": "AS",
+          "url": "https://as.com/futbol/jorge-mendes-asegura-en-dubai-que-balde-no-se-ira-del-barcelona-f202612-n/",
+          "lang": "es"
+        }
+      ],
+      "usage": {
+        "status": "unused",
+        "episode": null
+      },
+      "verification": "verified",
+      "added_by": "muse",
+      "cluster_id": "",
+      "ai_translated": false,
+      "date_label": "12/24（木）",
+      "published_at": "2026-12-24T00:00:00+09:00",
+      "source": "Barça Hoy (Sport引用)",
+      "url": "https://barcahoy.com/balde-liverpool-barca-30-millones",
+      "lang": "es",
+      "translate_url": "",
+      "original_title": ""
+    },
+    {
+      "id": "muse-20261224-flick-sport-interview",
+      "month": "2026-12",
+      "date": "2026-12-24",
+      "time": "",
+      "category": "interview",
+      "title": "Flick、Sportインタビュー「1つだけ選ぶならCL」",
+      "summary": "Sportのクリスマスインタビュー（12/24掲載）でFlickが、リーグ3連覇も素晴らしいが、タイトルを1つだけ選ぶならチャンピオンズリーグだと語った。",
+      "reliability": "confirmed",
+      "sources": [
+        {
+          "name": "Barça Hoy (Sport引用)",
+          "url": "https://barcahoy.com/flick-champions-2027-deseo-barca",
+          "lang": "es"
+        }
+      ],
+      "usage": {
+        "status": "unused",
+        "episode": null
+      },
+      "verification": "verified",
+      "added_by": "muse",
+      "cluster_id": "",
+      "ai_translated": false,
+      "date_label": "12/24（木）",
+      "published_at": "2026-12-24T00:00:00+09:00",
+      "source": "Barça Hoy (Sport引用)",
+      "url": "https://barcahoy.com/flick-champions-2027-deseo-barca",
+      "lang": "es",
+      "translate_url": "",
+      "original_title": ""
+    },
+    {
       "id": "f94957351e95",
       "month": "2026-12",
       "date": "2026-12-23",
@@ -4442,6 +4676,38 @@
       "ai_translated": false
     },
     {
+      "id": "muse-20261223-marc-bernal-renewal",
+      "month": "2026-12",
+      "date": "2026-12-23",
+      "time": "",
+      "category": "transfer",
+      "title": "Marc Bernal、2031年まで契約更新合意（クラブ公式）",
+      "summary": "クラブ公式発表。Marc Bernalとの契約更新で合意し、2031-06-30まで延長。正式な署名式は後日行われる。",
+      "reliability": "confirmed",
+      "sources": [
+        {
+          "name": "FC Barcelona",
+          "url": "https://www.fcbarcelona.es/es/noticias/4627647/acuerdo-para-la-renovacion-de-marc-bernal/amp",
+          "lang": "es"
+        }
+      ],
+      "usage": {
+        "status": "unused",
+        "episode": null
+      },
+      "verification": "verified",
+      "added_by": "muse",
+      "cluster_id": "",
+      "ai_translated": false,
+      "date_label": "12/23（水）",
+      "published_at": "2026-12-23T00:00:00+09:00",
+      "source": "FC Barcelona",
+      "url": "https://www.fcbarcelona.es/es/noticias/4627647/acuerdo-para-la-renovacion-de-marc-bernal/amp",
+      "lang": "es",
+      "translate_url": "",
+      "original_title": ""
+    },
+    {
       "id": "8a12ae6d99f8",
       "month": "2026-12",
       "date": "2026-12-22",
@@ -4472,6 +4738,38 @@
       "added_by": "actions",
       "cluster_id": "",
       "ai_translated": true
+    },
+    {
+      "id": "muse-20261222-yamal-father-lottery",
+      "month": "2026-12",
+      "date": "2026-12-22",
+      "time": "",
+      "category": "trivia",
+      "title": "Yamalの父がスペイン・クリスマス宝くじ5等当選",
+      "summary": "Yamalの父Mounir NasraouiがSNSで、クリスマス宝くじの5等に当選したと動画で報告。本人は6万ユーロと主張するが、5等は1枚（デシモ）あたり6000ユーロのため、実際の当選額・保有枚数は未確認。",
+      "reliability": "reported",
+      "sources": [
+        {
+          "name": "Infobae",
+          "url": "https://www.infobae.com/espana/deportes/2026/12/22/mounir-nasraoui-padre-de-lamine-yamal-gana-la-loteria-de-navidad-me-ha-tocado-un-quinto-premio-hay-que-buscar-la-suerte/?outputType=amp-type",
+          "lang": "es"
+        }
+      ],
+      "usage": {
+        "status": "unused",
+        "episode": null
+      },
+      "verification": "verified",
+      "added_by": "muse",
+      "cluster_id": "",
+      "ai_translated": false,
+      "date_label": "12/22（火）",
+      "published_at": "2026-12-22T00:00:00+09:00",
+      "source": "Infobae",
+      "url": "https://www.infobae.com/espana/deportes/2026/12/22/mounir-nasraoui-padre-de-lamine-yamal-gana-la-loteria-de-navidad-me-ha-tocado-un-quinto-premio-hay-que-buscar-la-suerte/?outputType=amp-type",
+      "lang": "es",
+      "translate_url": "",
+      "original_title": ""
     },
     {
       "id": "9b039cf9c4aa",
@@ -4602,6 +4900,38 @@
       "ai_translated": false
     },
     {
+      "id": "muse-20261221-napoli-balde-offer",
+      "month": "2026-12",
+      "date": "2026-12-21",
+      "time": "",
+      "category": "transfer",
+      "title": "ナポリがBaldeに1800万ユーロ＋変動を提示と報道",
+      "summary": "CalcioNapoli24の情報をMundo Deportivo等が引用。ナポリがBalde獲得に1800万ユーロ＋変動を提示したとされるが、バルサの評価額（3500万ユーロ以上）には届かず、本人も移籍ならプレミアリーグ志向と報じられた。クラブ公式の確認はない。",
+      "reliability": "rumor",
+      "sources": [
+        {
+          "name": "DAZN (CalcioNapoli24引用)",
+          "url": "https://www.dazn.com/es-es/news/futbol/mendes-mueve-ficha-el-nápoles-persigue-a-una-estrella-del-barcelona-y-los-ingleses-al-acecho/1fqlf58kmbn961whhaevmm0tdq",
+          "lang": "es"
+        }
+      ],
+      "usage": {
+        "status": "unused",
+        "episode": null
+      },
+      "verification": "verified",
+      "added_by": "muse",
+      "cluster_id": "",
+      "ai_translated": false,
+      "date_label": "12/21（月）",
+      "published_at": "2026-12-21T00:00:00+09:00",
+      "source": "DAZN (CalcioNapoli24引用)",
+      "url": "https://www.dazn.com/es-es/news/futbol/mendes-mueve-ficha-el-nápoles-persigue-a-una-estrella-del-barcelona-y-los-ingleses-al-acecho/1fqlf58kmbn961whhaevmm0tdq",
+      "lang": "es",
+      "translate_url": "",
+      "original_title": ""
+    },
+    {
       "id": "99a46025d28c",
       "month": "2026-12",
       "date": "2026-12-20",
@@ -4696,6 +5026,38 @@
       "added_by": "actions",
       "cluster_id": "",
       "ai_translated": true
+    },
+    {
+      "id": "muse-20261220-cancelo-gesture-rfef",
+      "month": "2026-12",
+      "date": "2026-12-20",
+      "time": "",
+      "category": "team",
+      "title": "Canceloの眼鏡ジェスチャー、RFEFの追加調査なし",
+      "summary": "Mundo Deportivo報道。ソシエダ戦の得点後に眼鏡ジェスチャーを繰り返したCanceloについて、RFEFは新たな調査・処分手続きを開いていない。サラゴサ戦退場によるコパ2試合出場停止のみが残る。",
+      "reliability": "reported",
+      "sources": [
+        {
+          "name": "Barça Hoy (Mundo Deportivo引用)",
+          "url": "https://barcahoy.com/cancelo-gafas-sin-expediente-rfef-real-sociedad",
+          "lang": "es"
+        }
+      ],
+      "usage": {
+        "status": "unused",
+        "episode": null
+      },
+      "verification": "verified",
+      "added_by": "muse",
+      "cluster_id": "",
+      "ai_translated": false,
+      "date_label": "12/20（日）",
+      "published_at": "2026-12-20T00:00:00+09:00",
+      "source": "Barça Hoy (Mundo Deportivo引用)",
+      "url": "https://barcahoy.com/cancelo-gafas-sin-expediente-rfef-real-sociedad",
+      "lang": "es",
+      "translate_url": "",
+      "original_title": ""
     },
     {
       "id": "e658a2f236cb",
@@ -4890,6 +5252,80 @@
       "ai_translated": true
     },
     {
+      "id": "muse-20261219-barca-real-sociedad",
+      "month": "2026-12",
+      "date": "2026-12-19",
+      "time": "",
+      "category": "team",
+      "title": "バルサ3-0レアル・ソシエダ、勝ち点51で公式戦12連勝",
+      "summary": "Raphinhaが開始34秒と5分のFKで2得点、Gerard Martín退場（38分）で10人になるも後半にCanceloが追加点。2026年最終戦を勝利で締め、勝ち点51で首位のまま年越し。",
+      "reliability": "confirmed",
+      "sources": [
+        {
+          "name": "FC Barcelona",
+          "url": "https://www.fcbarcelona.es/es/noticias/4626254/fc-barcelona-real-sociedad-despiden-el-ano-con-victoria-3-0/amp",
+          "lang": "es"
+        },
+        {
+          "name": "Cadena SER",
+          "url": "https://cadenaser.com/nacional/2026/12/19/fc-barcelona-3-0-real-sociedad-resumen-resultado-y-goles-del-partido-de-la-jornada-17-de-laliga-cadena-ser/",
+          "lang": "es"
+        }
+      ],
+      "usage": {
+        "status": "unused",
+        "episode": null
+      },
+      "verification": "verified",
+      "added_by": "muse",
+      "cluster_id": "",
+      "ai_translated": false,
+      "date_label": "12/19（土）",
+      "published_at": "2026-12-19T00:00:00+09:00",
+      "source": "FC Barcelona",
+      "url": "https://www.fcbarcelona.es/es/noticias/4626254/fc-barcelona-real-sociedad-despiden-el-ano-con-victoria-3-0/amp",
+      "lang": "es",
+      "translate_url": "",
+      "original_title": ""
+    },
+    {
+      "id": "muse-20261219-joan-garcia-nose",
+      "month": "2026-12",
+      "date": "2026-12-19",
+      "time": "",
+      "category": "team",
+      "title": "Joan Garciaが鼻骨骨折、マスク着用でダービー出場を目指す",
+      "summary": "ソシエダ戦でCubarsíと接触し鼻骨を骨折、途中交代。Flickが試合後に骨折を認め、マスク着用で2027-01-02エスパニョール戦出場を期待すると語った（EFE等報道）。手術は不要と報じられている。",
+      "reliability": "reported",
+      "sources": [
+        {
+          "name": "Infobae (EFE)",
+          "url": "https://www.infobae.com/espana/agencias/2026/12/19/flick-confirma-que-joan-garcia-sufre-una-fractura-en-la-nariz/",
+          "lang": "es"
+        },
+        {
+          "name": "AS",
+          "url": "https://as.com/futbol/joan-garcia-quiere-jugar-el-derbi-con-una-mascara-transparente-f202612-n/",
+          "lang": "es"
+        }
+      ],
+      "usage": {
+        "status": "unused",
+        "episode": null
+      },
+      "verification": "verified",
+      "added_by": "muse",
+      "cluster_id": "",
+      "ai_translated": false,
+      "date_label": "12/19（土）",
+      "published_at": "2026-12-19T00:00:00+09:00",
+      "source": "Infobae (EFE)",
+      "url": "https://www.infobae.com/espana/agencias/2026/12/19/flick-confirma-que-joan-garcia-sufre-una-fractura-en-la-nariz/",
+      "lang": "es",
+      "translate_url": "",
+      "original_title": ""
+    },
+    {
       "id": "07c9b525a375",
       "month": "2026-12",
       "date": "2026-12-18",
@@ -4984,6 +5420,75 @@
       "added_by": "actions",
       "cluster_id": "",
       "ai_translated": true
+    },
+    {
+      "id": "muse-20261218-flick-pedri-espart-yamal",
+      "month": "2026-12",
+      "date": "2026-12-18",
+      "time": "",
+      "category": "interview",
+      "title": "Flick会見: Pedri/Espart出場可能、Yamalはエスパニョール戦復帰見込み",
+      "summary": "ソシエダ戦前日会見でFlickがPedriとEspartは出場可能で数分プレーできると確認。Yamalについては『ダービー（2027-01-02エスパニョール戦）に間に合うよう待っている』と語った。",
+      "reliability": "confirmed",
+      "sources": [
+        {
+          "name": "Barça Hoy",
+          "url": "https://barcahoy.com/rueda-prensa-flick-real-sociedad-pedri-espart",
+          "lang": "es"
+        },
+        {
+          "name": "Infobae (EFE)",
+          "url": "https://www.infobae.com/america/agencias/2026/12/18/hansi-flick-podemos-sonar-es-fantastico-pero-hay-que-trabajar-duro/",
+          "lang": "es"
+        }
+      ],
+      "usage": {
+        "status": "unused",
+        "episode": null
+      },
+      "verification": "verified",
+      "added_by": "muse",
+      "cluster_id": "",
+      "ai_translated": false,
+      "date_label": "12/18（金）",
+      "published_at": "2026-12-18T00:00:00+09:00",
+      "source": "Barça Hoy",
+      "url": "https://barcahoy.com/rueda-prensa-flick-real-sociedad-pedri-espart",
+      "lang": "es",
+      "translate_url": "",
+      "original_title": ""
+    },
+    {
+      "id": "muse-20261218-copa-sporting-gijon",
+      "month": "2026-12",
+      "date": "2026-12-18",
+      "time": "",
+      "category": "team",
+      "title": "コパR16はスポルティング・ヒホン戦、2027-01-07 21:00 CET",
+      "summary": "コパ・デル・レイR16の相手はスポルティング・ヒホン（アウェイ、エル・モリノン、一発勝負）。その後、2027-01-07 21:00 CET（日本時間2027-01-08 05:00）開催が確定したと報じられた。",
+      "reliability": "confirmed",
+      "sources": [
+        {
+          "name": "Gijón Radio TV",
+          "url": "https://www.gijonradiotv.com/2026/12/22/el-sporting-se-enfrentara-al-fc-barcelona-en-el-molinon-el-7-de-enero-en-los-octavos-de-final-de-la-copa-del-rey/",
+          "lang": "es"
+        }
+      ],
+      "usage": {
+        "status": "unused",
+        "episode": null
+      },
+      "verification": "verified",
+      "added_by": "muse",
+      "cluster_id": "",
+      "ai_translated": false,
+      "date_label": "12/18（金）",
+      "published_at": "2026-12-18T00:00:00+09:00",
+      "source": "Gijón Radio TV",
+      "url": "https://www.gijonradiotv.com/2026/12/22/el-sporting-se-enfrentara-al-fc-barcelona-en-el-molinon-el-7-de-enero-en-los-octavos-de-final-de-la-copa-del-rey/",
+      "lang": "es",
+      "translate_url": "",
+      "original_title": ""
     },
     {
       "id": "fc86a5ac535f",
@@ -5112,6 +5617,144 @@
       "added_by": "actions",
       "cluster_id": "",
       "ai_translated": true
+    },
+    {
+      "id": "muse-20261217-pedri-partial-training",
+      "month": "2026-12",
+      "date": "2026-12-17",
+      "time": "",
+      "category": "team",
+      "title": "Pedriが部分的に全体練習へ合流",
+      "summary": "クラブ公式が、Pedriがセルタ戦での右内転筋負傷後初めて全体練習の一部に参加したと発表。ASによれば経過観察のMRIも問題なく、ソシエダ戦での復帰に前進した（報道）。",
+      "reliability": "confirmed",
+      "sources": [
+        {
+          "name": "FC Barcelona",
+          "url": "https://www.fcbarcelona.es/es/noticias/4625253/pedri-vuelve-con-el-grupo",
+          "lang": "es"
+        }
+      ],
+      "usage": {
+        "status": "unused",
+        "episode": null
+      },
+      "verification": "verified",
+      "added_by": "muse",
+      "cluster_id": "",
+      "ai_translated": false,
+      "date_label": "12/17（木）",
+      "published_at": "2026-12-17T00:00:00+09:00",
+      "source": "FC Barcelona",
+      "url": "https://www.fcbarcelona.es/es/noticias/4625253/pedri-vuelve-con-el-grupo",
+      "lang": "es",
+      "translate_url": "",
+      "original_title": ""
+    },
+    {
+      "id": "muse-20261215-zaragoza-barca-copa",
+      "month": "2026-12",
+      "date": "2026-12-15",
+      "time": "",
+      "category": "team",
+      "title": "コパR32 サラゴサ0-3バルサ、公式戦11連勝",
+      "summary": "Gabriel Jesusの2点とAdeyemiの得点はいずれもCanceloのアシストから（3アシスト）。ただしCanceloは66分に審判への『眼鏡ジェスチャー』で一発退場。バルサはR16進出。",
+      "reliability": "confirmed",
+      "sources": [
+        {
+          "name": "Cadena SER",
+          "url": "https://cadenaser.com/aragon/2026/12/15/el-real-zaragoza-despierta-de-su-sueno-copero-ante-el-barca-radio-zaragoza/",
+          "lang": "es"
+        },
+        {
+          "name": "Infobae (EFE)",
+          "url": "https://www.infobae.com/espana/agencias/2026/12/15/0-3-un-triplete-de-asistencias-de-cancelo-acaba-con-el-idilio-del-zaragoza-en-la-copa/?outputType=amp-type",
+          "lang": "es"
+        }
+      ],
+      "usage": {
+        "status": "unused",
+        "episode": null
+      },
+      "verification": "verified",
+      "added_by": "muse",
+      "cluster_id": "",
+      "ai_translated": false,
+      "date_label": "12/15（火）",
+      "published_at": "2026-12-15T00:00:00+09:00",
+      "source": "Cadena SER",
+      "url": "https://cadenaser.com/aragon/2026/12/15/el-real-zaragoza-despierta-de-su-sueno-copero-ante-el-barca-radio-zaragoza/",
+      "lang": "es",
+      "translate_url": "",
+      "original_title": ""
+    },
+    {
+      "id": "muse-20261214-flick-pedri-espart-zaragoza",
+      "month": "2026-12",
+      "date": "2026-12-14",
+      "time": "",
+      "category": "interview",
+      "title": "Flick会見: PedriとEspartはサラゴサ戦欠場",
+      "summary": "コパ・デル・レイR32サラゴサ戦前日会見でFlickが、Pedri（MRI検査予定、無理はさせない）と全体練習に復帰したばかりのXavi Espartは出場には早すぎると明言。ローテーションも予告した。",
+      "reliability": "confirmed",
+      "sources": [
+        {
+          "name": "Barça Hoy",
+          "url": "https://barcahoy.com/rueda-prensa-flick-zaragoza-barca-copa-rotaciones-portero",
+          "lang": "es"
+        },
+        {
+          "name": "Sports Illustrated",
+          "url": "https://www.si.com/es-us/jugara-en-la-copa-del-rey-flick-pone-fecha-al-regreso-de-pedri-con-el-fc-barcelona/app/",
+          "lang": "es"
+        }
+      ],
+      "usage": {
+        "status": "unused",
+        "episode": null
+      },
+      "verification": "verified",
+      "added_by": "muse",
+      "cluster_id": "",
+      "ai_translated": false,
+      "date_label": "12/14（月）",
+      "published_at": "2026-12-14T00:00:00+09:00",
+      "source": "Barça Hoy",
+      "url": "https://barcahoy.com/rueda-prensa-flick-zaragoza-barca-copa-rotaciones-portero",
+      "lang": "es",
+      "translate_url": "",
+      "original_title": ""
+    },
+    {
+      "id": "muse-20261214-espart-collejas-raphinha",
+      "month": "2026-12",
+      "date": "2026-12-14",
+      "time": "",
+      "category": "trivia",
+      "title": "Espart全体練習復帰、Raphinha30歳誕生日のコジェハス",
+      "summary": "AS報道。Espartがクラシコでの右足首負傷から約7週間ぶりに全体練習へ復帰。練習前には30歳の誕生日を迎えたRaphinhaに恒例の『コジェハス（頭ポンポンの花道）』が行われた。",
+      "reliability": "reported",
+      "sources": [
+        {
+          "name": "AS",
+          "url": "https://as.com/futbol/paso-adelante-de-espart-f202612-n/",
+          "lang": "es"
+        }
+      ],
+      "usage": {
+        "status": "unused",
+        "episode": null
+      },
+      "verification": "verified",
+      "added_by": "muse",
+      "cluster_id": "",
+      "ai_translated": false,
+      "date_label": "12/14（月）",
+      "published_at": "2026-12-14T00:00:00+09:00",
+      "source": "AS",
+      "url": "https://as.com/futbol/paso-adelante-de-espart-f202612-n/",
+      "lang": "es",
+      "translate_url": "",
+      "original_title": ""
     },
     {
       "id": "ef4483975feb",
