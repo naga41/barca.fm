@@ -305,8 +305,8 @@
                                 </a>
                             {% endif %}
 
-                            {% set news_items = NEWS_LATEST.get('items', []) if NEWS_LATEST else [] %}
-                            {% set news_cat_labels = {'official': '公式', 'interview': '会見・発言', 'jp': '日本語', 'local': '現地報道', 'video': '動画'} %}
+                            {% set news_items = NEWS_LATEST_VIEW.get('items', []) if NEWS_LATEST_VIEW else (NEWS_LATEST.get('items', []) if NEWS_LATEST else []) %}
+                            {% set news_cat_labels = NEWS_CATEGORY_LABELS if NEWS_CATEGORY_LABELS else {'team': 'チーム・試合', 'interview': '会見・発言', 'transfer': '移籍・契約', 'club': 'クラブ運営', 'lamasia': 'ラ・マシア', 'trivia': '小ネタ・SNS', 'video': '動画', 'official': 'チーム・試合', 'jp': 'チーム・試合', 'local': 'チーム・試合'} %}
                             <a href="{{ SITEURL }}/news/" class="barca-briefing__news">
                                 <div class="barca-briefing__col-head">
                                     <span class="barca-briefing__col-head-group">

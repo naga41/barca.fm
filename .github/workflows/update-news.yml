@@ -29,7 +29,9 @@ jobs:
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_MODEL: ${{ vars.GEMINI_MODEL || 'gemini-3.5-flash-lite' }}
-        run: python3 scripts/fetch_news.py
+        run: |
+          python3 scripts/fetch_news.py
+          python3 scripts/fetch_news.py --validate
 
       - name: Check for news data changes
         id: changes

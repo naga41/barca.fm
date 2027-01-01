@@ -19,30 +19,26 @@
 
 {% block content %}
     {% set news_index = NEWS_INDEX if NEWS_INDEX else {} %}
-    {% set news_latest = NEWS_LATEST if NEWS_LATEST else {} %}
-    {% set items = news_latest.get('items', []) %}
-    {% set cat_labels = {
-        'official': '公式',
+    {% set news_view = NEWS_LATEST_VIEW if NEWS_LATEST_VIEW else {} %}
+    {% set days = news_view.get('days', []) %}
+    {% set items = news_view.get('items', []) %}
+    {% set counts = news_view.get('counts', {}) %}
+    {% set cat_labels = NEWS_CATEGORY_LABELS if NEWS_CATEGORY_LABELS else {
+        'team': 'チーム・試合',
         'interview': '会見・発言',
-        'jp': '日本語',
-        'local': '現地報道',
+        'transfer': '移籍・契約',
+        'club': 'クラブ運営',
+        'lamasia': 'ラ・マシア',
+        'trivia': '小ネタ・SNS',
         'video': '動画'
     } %}
-    {% set counts = namespace(official=0, interview=0, jp=0, local=0, video=0) %}
-    {% for it in items %}
-        {% if it.category == 'official' %}{% set counts.official = counts.official + 1 %}
-        {% elif it.category == 'interview' %}{% set counts.interview = counts.interview + 1 %}
-        {% elif it.category == 'jp' %}{% set counts.jp = counts.jp + 1 %}
-        {% elif it.category == 'local' %}{% set counts.local = counts.local + 1 %}
-        {% elif it.category == 'video' %}{% set counts.video = counts.video + 1 %}
-        {% endif %}
-    {% endfor %}
+    {% set cat_order = NEWS_CATEGORY_ORDER if NEWS_CATEGORY_ORDER else ('team', 'interview', 'transfer', 'club', 'lamasia', 'trivia', 'video') %}
 
     <div class="barca-info-page barca-news-page">
         <div class="barca-meta-bar">
             <span class="barca-briefing__crest" aria-hidden="true"></span>
             <span class="barca-summary-pill" id="barca-news-active-count">
-                {% if news_latest.label %}{{ news_latest.label }}{% else %}最新月{% endif %} {{ items|length }}件
+                {% if news_view.label %}{{ news_view.label }}{% else %}最新月{% endif %} {{ items|length }}件
             </span>
             <span class="barca-meta-pill">毎日自動更新</span>
             {% if news_index.updated_at_label %}
@@ -55,98 +51,129 @@
         </div>
 
         <div class="barca-news-controls" aria-label="ニュース絞り込みとアーカイブ">
-            <div class="barca-news-filters" role="group" aria-label="カテゴリで絞り込む">
-                <button type="button" class="barca-news-filter is-active" data-news-filter="all" aria-pressed="true">
-                    <span>すべて</span>
-                    <span class="barca-news-filter__count" data-filter-count="all">{{ items|length }}</span>
-                </button>
-                <button type="button" class="barca-news-filter" data-news-filter="official" aria-pressed="false">
-                    <span>公式</span>
-                    <span class="barca-news-filter__count" data-filter-count="official">{{ counts.official }}</span>
-                </button>
-                <button type="button" class="barca-news-filter" data-news-filter="interview" aria-pressed="false">
-                    <span>会見・発言</span>
-                    <span class="barca-news-filter__count" data-filter-count="interview">{{ counts.interview }}</span>
-                </button>
-                <button type="button" class="barca-news-filter" data-news-filter="jp" aria-pressed="false">
-                    <span>日本語</span>
-                    <span class="barca-news-filter__count" data-filter-count="jp">{{ counts.jp }}</span>
-                </button>
-                <button type="button" class="barca-news-filter" data-news-filter="local" aria-pressed="false">
-                    <span>現地報道</span>
-                    <span class="barca-news-filter__count" data-filter-count="local">{{ counts.local }}</span>
-                </button>
-                <button type="button" class="barca-news-filter" data-news-filter="video" aria-pressed="false">
-                    <span>動画</span>
-                    <span class="barca-news-filter__count" data-filter-count="video">{{ counts.video }}</span>
-                </button>
-            </div>
-
-            {% if news_index.months %}
-                <div class="barca-news-month-wrap">
-                    <label for="barca-news-month" class="barca-news-month-label">アーカイブ</label>
-                    <select id="barca-news-month"
-                            class="barca-news-month-select"
-                            data-news-base="{{ SITEURL }}/data/news/"
-                            data-initial-month="{{ news_latest.month or news_index.latest_month or '' }}">
-                        {% for m in news_index.months %}
-                            <option value="{{ m.month }}"{% if m.month == (news_latest.month or news_index.latest_month) %} selected{% endif %}>
-                                {{ m.label }}（{{ m.count }}件）
-                            </option>
-                        {% endfor %}
-                    </select>
+            <div class="barca-news-controls__main">
+                <div class="barca-news-filters" role="group" aria-label="カテゴリで絞り込む">
+                    <button type="button" class="barca-news-filter is-active" data-news-filter="all" aria-pressed="true">
+                        <span>すべて</span>
+                        <span class="barca-news-filter__count" data-filter-count="all">{{ counts.get('all', items|length) }}</span>
+                    </button>
+                    {% for cat_key in cat_order %}
+                        <button type="button" class="barca-news-filter" data-news-filter="{{ cat_key }}" aria-pressed="false">
+                            <span>{{ cat_labels.get(cat_key, cat_key) }}</span>
+                            <span class="barca-news-filter__count" data-filter-count="{{ cat_key }}">{{ counts.get(cat_key, 0) }}</span>
+                        </button>
+                    {% endfor %}
                 </div>
-            {% endif %}
+
+                {% if news_index.months %}
+                    <div class="barca-news-month-wrap">
+                        <label for="barca-news-month" class="barca-news-month-label">アーカイブ</label>
+                        <select id="barca-news-month"
+                                class="barca-news-month-select"
+                                data-news-base="{{ SITEURL }}/data/news/"
+                                data-initial-month="{{ news_view.month or news_index.latest_month or '' }}">
+                            {% for m in news_index.months %}
+                                <option value="{{ m.month }}"{% if m.month == (news_view.month or news_index.latest_month) %} selected{% endif %}>
+                                    {{ m.label }}（{{ m.count }}件）
+                                </option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                {% endif %}
+            </div>
         </div>
 
         <p class="barca-news-status" id="barca-news-status" role="status" aria-live="polite" hidden></p>
 
         <div id="barca-news-timeline" class="barca-news-timeline">
-            {% if items %}
-                {% set ns = namespace(current_date='') %}
-                {% for item in items %}
-                    {% if item.date != ns.current_date %}
-                        {% if not loop.first %}
-                            </div>
-                        </section>
-                        {% endif %}
-                        {% set ns.current_date = item.date %}
-                        <section class="barca-news-day" data-date="{{ item.date }}">
-                            <h2 class="barca-news-day__head">
-                                <span>{{ item.date_label or item.date }}</span>
-                            </h2>
-                            <div class="barca-news-day__list">
-                    {% endif %}
-                                <article class="barca-news-item" data-category="{{ item.category }}">
-                                    <div class="barca-news-item__aside">
+            {% for day in days %}
+                <section class="barca-news-day" data-date="{{ day.date }}">
+                    <h2 class="barca-news-day__head">
+                        <span>{{ day.date_label }}</span>
+                    </h2>
+                    <div class="barca-news-day__list">
+                        {% for item in day['items'] %}
+                            {% set usage = item.usage if item.usage else {} %}
+                            {% set usage_status = usage.get('status', 'unused') %}
+                            {% set usage_ep = usage.get('episode') %}
+                            <article class="barca-news-item"
+                                     data-item-id="{{ item.id }}"
+                                     data-category="{{ item.category }}"
+                                     data-verification="{{ item.verification }}"
+                                     data-reliability="{{ item.reliability }}"
+                                     data-usage-status="{{ usage_status }}"
+                                     data-usage-episode="{{ usage_ep if usage_ep else '' }}"
+                                     data-cluster-id="{{ item.cluster_id }}">
+                                <div class="barca-news-item__aside">
+                                    {% if item.time %}
                                         <time class="barca-news-item__time" datetime="{{ item.published_at }}">{{ item.time }}</time>
-                                        <span class="barca-news-cat barca-news-cat--{{ item.category }}">{{ cat_labels.get(item.category, item.category) }}</span>
-                                    </div>
-                                    <div class="barca-news-item__body">
-                                        <h3 class="barca-news-item__title">
+                                    {% endif %}
+                                    <span class="barca-news-cat barca-news-cat--{{ item.category }}">{{ cat_labels.get(item.category, item.category) }}</span>
+                                </div>
+                                <div class="barca-news-item__body">
+                                    <h3 class="barca-news-item__title">
+                                        {% if item.url %}
                                             <a href="{{ item.url }}" target="_blank" rel="noopener noreferrer">{{ item.title }}</a>
-                                        </h3>
-                                        {% if item.summary %}
-                                            <p class="barca-news-item__summary">{{ item.summary }}</p>
+                                        {% else %}
+                                            {{ item.title }}
                                         {% endif %}
-                                        <div class="barca-news-item__meta">
+                                    </h3>
+                                    {% if item.summary %}
+                                        <p class="barca-news-item__summary">{{ item.summary }}</p>
+                                    {% endif %}
+                                    <div class="barca-news-item__meta">
+                                        {% if item.sources and item.sources|length > 1 %}
+                                            <span class="barca-news-sources">
+                                                {% for src in item.sources %}
+                                                    {% if src.url %}
+                                                        <a href="{{ src.url }}" target="_blank" rel="noopener noreferrer" class="barca-news-source-link">{{ src.name }}</a>
+                                                    {% else %}
+                                                        <span class="barca-news-item__source">{{ src.name }}</span>
+                                                    {% endif %}
+                                                    {% if not loop.last %}<span class="barca-news-source-sep" aria-hidden="true">/</span>{% endif %}
+                                                {% endfor %}
+                                            </span>
+                                        {% else %}
                                             <span class="barca-news-item__source">{{ item.source }}</span>
-                                            {% if item.lang in ('es', 'en') %}
-                                                <span class="barca-news-lang">{{ item.lang|upper }}</span>
-                                            {% endif %}
-                                            {% if item.ai_translated %}
-                                                <span class="barca-news-ai-tag">AI日本語要約</span>
-                                            {% endif %}
-                                            {% if item.translate_url %}
-                                                <a href="{{ item.translate_url }}" target="_blank" rel="noopener noreferrer" class="barca-news-translate">Google翻訳で読む</a>
-                                            {% endif %}
-                                        </div>
+                                        {% endif %}
+                                        {% if item.lang in ('es', 'en') %}
+                                            <span class="barca-news-lang">{{ item.lang|upper }}</span>
+                                        {% endif %}
+                                        {% if item.ai_translated %}
+                                            <span class="barca-news-ai-tag">AI日本語要約</span>
+                                        {% endif %}
+                                        {% if item.translate_url %}
+                                            <a href="{{ item.translate_url }}" target="_blank" rel="noopener noreferrer" class="barca-news-translate">Google翻訳で読む</a>
+                                        {% endif %}
                                     </div>
-                                </article>
-                {% endfor %}
-                            </div>
-                        </section>
-            {% endif %}
+                                    {% if item.cluster_children %}
+                                        <details class="barca-news-cluster">
+                                            <summary class="barca-news-cluster__summary">
+                                                関連報道 他{{ item.cluster_children|length }}件（{% for ch in item.cluster_children %}{{ ch.source }}{% if not loop.last %}・{% endif %}{% endfor %}）
+                                            </summary>
+                                            <ul class="barca-news-cluster__list">
+                                                {% for ch in item.cluster_children %}
+                                                    <li class="barca-news-cluster__item">
+                                                        <span class="barca-news-cluster__source">{{ ch.source }}</span>
+                                                        {% if ch.url %}
+                                                            <a href="{{ ch.url }}" target="_blank" rel="noopener noreferrer">{{ ch.title }}</a>
+                                                        {% else %}
+                                                            <span>{{ ch.title }}</span>
+                                                        {% endif %}
+                                                        {% if ch.time %}
+                                                            <time class="barca-news-cluster__time" datetime="{{ ch.published_at }}">{{ ch.date[5:]|replace('-', '/') }} {{ ch.time }}</time>
+                                                        {% endif %}
+                                                    </li>
+                                                {% endfor %}
+                                            </ul>
+                                        </details>
+                                    {% endif %}
+                                </div>
+                            </article>
+                        {% endfor %}
+                    </div>
+                </section>
+            {% endfor %}
         </div>
 
         <p class="barca-empty-text" id="barca-news-empty"{% if items %} hidden{% endif %}>

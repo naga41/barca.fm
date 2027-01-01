@@ -37,11 +37,16 @@
 
 ---
 
-## ニュース＆会見まとめ（`/news/`）の自動収集
+## ニュース＆会見まとめ（`/news/`）の自動収集・連携運用
 
-*   `/news/` ページは `content/data/news/index.json` および月別ファイル（`content/data/news/YYYY-MM.json`）から生成されます（初期表示は最新月のみ静的HTML出力、過去月はオンデマンド読み込み）。
-*   収集・分類スクリプト: `scripts/fetch_news.py`（Python 3.12 標準ライブラリのみ）
+*   `/news/` ページは `content/data/news/index.json` および月別ファイル（`content/data/news/YYYY-MM.json`、`schema_version: 2`）から生成されます（初期表示は最新月のみ静的HTML出力、過去月はオンデマンド読み込み）。
+*   スキーマ定義・Muse PR 時のルール・自動格付け仕様の詳細は `README.md` を参照してください。
+*   収集・クラスタリング・自動格付けスクリプト: `scripts/fetch_news.py`（Python 3.12 標準ライブラリのみ）
+    *   通常実行（収集＋マージ＋格付け）: `python3 scripts/fetch_news.py`
+    *   正規化・再クラスタのみ（通信なし）: `python3 scripts/fetch_news.py --normalize-only`
+    *   スキーマ検証: `python3 scripts/fetch_news.py --validate`
 *   自動実行ワークフロー: `.github/workflows/update-news.yml`（毎日1回・朝7時JST＋手動実行）
+*   収録者向け Show Notes ピックモード（通常は非表示）: `/news/?pick=1`（格付け・検証状態・使用状況バッジおよび「確認済みのみ」「未使用のみ」トグルも `?pick=1` のみ表示）
 *   英語・スペイン語の会見・現地報道を自動で日本語見出し＆1〜2行要約にする場合は、GitHub リポジトリの `Settings > Secrets and variables > Actions` に `GEMINI_API_KEY` を登録してください（未設定でもエラーにならず、元タイトル＋Google翻訳リンク付きで動作します）。モデルを変更したい場合は Variables に `GEMINI_MODEL`（既定: `gemini-3.5-flash-lite`）を設定できます。
 
 ---

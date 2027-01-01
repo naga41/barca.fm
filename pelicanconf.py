@@ -109,6 +109,168 @@ if _NEWS_LATEST_PATH and os.path.exists(_NEWS_LATEST_PATH):
 else:
     NEWS_LATEST = {}
 
+NEWS_CATEGORY_LABELS = {
+    'team': 'チーム・試合',
+    'interview': '会見・発言',
+    'transfer': '移籍・契約',
+    'club': 'クラブ運営',
+    'lamasia': 'ラ・マシア',
+    'trivia': '小ネタ・SNS',
+    'video': '動画',
+    # Legacy fallbacks
+    'official': 'チーム・試合',
+    'jp': 'チーム・試合',
+    'local': 'チーム・試合',
+}
+
+NEWS_CATEGORY_ORDER = ('team', 'interview', 'transfer', 'club', 'lamasia', 'trivia', 'video')
+
+NEWS_RELIABILITY_LABELS = {
+    'confirmed': '確定',
+    'reported': '報道',
+    'rumor': '噂・単独報道',
+    'unverified': '未検証',
+}
+
+NEWS_VERIFICATION_LABELS = {
+    'verified': '確認済み',
+    'unverified': '未検証',
+    'excluded': '除外',
+}
+
+
+def _normalize_news_item_for_view(raw):
+    item = dict(raw) if isinstance(raw, dict) else {}
+    cat = item.get('category', 'team')
+    if cat not in NEWS_CATEGORY_ORDER:
+        cat = 'team'
+    rel = item.get('reliability', 'unverified')
+    if rel not in NEWS_RELIABILITY_LABELS:
+        rel = 'unverified'
+    ver = item.get('verification', 'unverified')
+    if ver not in NEWS_VERIFICATION_LABELS:
+        ver = 'unverified'
+
+    usage = item.get('usage')
+    if isinstance(usage, dict):
+        u_status = usage.get('status', 'unused')
+        if u_status not in ('unused', 'used', 'skipped'):
+            u_status = 'unused'
+        u_ep = usage.get('episode') if u_status == 'used' else None
+    else:
+        u_status, u_ep = 'unused', None
+
+    sources = item.get('sources')
+    if not isinstance(sources, list) or not sources:
+        if item.get('source') or item.get('url'):
+            src_obj = {'name': item.get('source', ''), 'url': item.get('url', '')}
+            if item.get('lang') in ('ja', 'en', 'es'):
+                src_obj['lang'] = item.get('lang')
+            if item.get('translate_url'):
+                src_obj['translate_url'] = item.get('translate_url')
+            sources = [src_obj]
+        else:
+            sources = []
+
+    item['category'] = cat
+    item['reliability'] = rel
+    item['verification'] = ver
+    item['usage'] = {'status': u_status, 'episode': u_ep}
+    item['sources'] = sources
+    item['added_by'] = item.get('added_by', 'actions')
+    item['cluster_id'] = item.get('cluster_id', '') or ''
+    item['cluster_children'] = []
+    return item
+
+
+def _news_rep_key(item):
+    ver = 1 if item.get('verification') == 'verified' else 0
+    rel_rank = {'confirmed': 3, 'reported': 2, 'rumor': 1, 'unverified': 0}.get(
+        item.get('reliability', 'unverified'), 0
+    )
+    has_summary = 1 if (item.get('summary') or '').strip() else 0
+    muse_bonus = 1 if item.get('added_by') == 'muse' else 0
+    return (ver, muse_bonus, rel_rank, has_summary, item.get('published_at', ''))
+
+
+def _build_news_view(news_data):
+    raw_items = news_data.get('items', []) if isinstance(news_data, dict) else []
+    visible = []
+    for raw in raw_items:
+        norm = _normalize_news_item_for_view(raw)
+        if norm.get('verification') == 'excluded':
+            continue
+        visible.append(norm)
+
+    cluster_groups = {}
+    for it in visible:
+        cid = it.get('cluster_id', '')
+        if cid:
+            cluster_groups.setdefault(cid, []).append(it)
+
+    display_items = []
+    seen_clusters = set()
+    for it in visible:
+        cid = it.get('cluster_id', '')
+        if cid and len(cluster_groups.get(cid, [])) >= 2:
+            if cid in seen_clusters:
+                continue
+            seen_clusters.add(cid)
+            members = cluster_groups[cid]
+            rep = max(members, key=_news_rep_key)
+            children = [m for m in members if m is not rep]
+            children.sort(key=lambda x: x.get('published_at', ''), reverse=True)
+            rep_copy = dict(rep)
+            rep_copy['cluster_children'] = children
+            rep_copy['cluster_size'] = len(members)
+            display_items.append(rep_copy)
+        else:
+            it_copy = dict(it)
+            it_copy['cluster_children'] = []
+            it_copy['cluster_size'] = 1
+            display_items.append(it_copy)
+
+    display_items.sort(key=lambda x: x.get('published_at', ''), reverse=True)
+
+    counts = {k: 0 for k in NEWS_CATEGORY_ORDER}
+    counts['all'] = len(display_items)
+    verified_count = 0
+    unused_count = 0
+    for it in display_items:
+        counts[it['category']] = counts.get(it['category'], 0) + 1
+        if it.get('verification') == 'verified':
+            verified_count += 1
+        if (it.get('usage') or {}).get('status') == 'unused':
+            unused_count += 1
+
+    days = []
+    current_date = None
+    for it in display_items:
+        d = it.get('date', '')
+        if d != current_date:
+            current_date = d
+            days.append({
+                'date': d,
+                'date_label': it.get('date_label') or d,
+                'items': [],
+            })
+        days[-1]['items'].append(it)
+
+    return {
+        'month': news_data.get('month', '') if isinstance(news_data, dict) else '',
+        'label': news_data.get('label', '') if isinstance(news_data, dict) else '',
+        'items': display_items,
+        'days': days,
+        'counts': counts,
+        'verified_count': verified_count,
+        'unused_count': unused_count,
+        'raw_visible_count': len(visible),
+    }
+
+
+NEWS_LATEST_VIEW = _build_news_view(NEWS_LATEST)
+
+
 # Load centralized team statistics and squad profile data
 _TEAM_STATS_PATH = os.path.join(_BASE_DIR, 'content', 'data', 'stats.json')
 if os.path.exists(_TEAM_STATS_PATH):

@@ -1,6 +1,7 @@
 {
-  "updated_at": "2027-01-01T11:20:37+09:00",
-  "updated_at_label": "2027-01-01 11:20 JST",
+  "schema_version": 2,
+  "updated_at": "2027-01-01T12:23:02+09:00",
+  "updated_at_label": "2027-01-01 12:23 JST",
   "latest_month": "2027-01",
   "months": [
     {
