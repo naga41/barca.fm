@@ -1020,7 +1020,7 @@
       },
       "verification": "unverified",
       "added_by": "actions",
-      "cluster_id": "cl-58ca5186f191",
+      "cluster_id": "cluster-muse-20261231-koeman-visit",
       "ai_translated": false
     },
     {
@@ -1456,8 +1456,8 @@
       "time": "",
       "category": "trivia",
       "title": "年内最終練習にクーマンがサプライズ訪問",
-      "summary": "AS報道。年内最終練習にRonald Koemanがサプライズ訪問し、Flickや元教え子の選手、クラブスタッフと歓談した。Yamalは通常練習を完了しエスパニョール戦再出場見込み、Joan Garciaはマスク適応中で出場判断は直前になる見通し。Christensenは2027-01-10オサスナ戦での招集復帰が期待されている。",
-      "reliability": "reported",
+      "summary": "AS報道。年内最終練習にRonald クーマンがサプライズ訪問し、フリックや元教え子の選手、クラブスタッフと歓談した。ヤマルは通常練習を完了しエスパニョール戦再出場見込み、ジョアン・ガルシアはマスク適応中で出場判断は直前になる見通し。クリステンセンは2027-01-10オサスナ戦での招集復帰が期待されている。",
+      "reliability": "confirmed",
       "sources": [
         {
           "name": "AS",
@@ -1476,7 +1476,7 @@
       },
       "verification": "verified",
       "added_by": "muse",
-      "cluster_id": "",
+      "cluster_id": "cluster-muse-20261231-koeman-visit",
       "ai_translated": false,
       "date_label": "12/31（木）",
       "published_at": "2026-12-31T00:00:00+09:00",
@@ -2837,8 +2837,8 @@
       "date": "2026-12-30",
       "time": "",
       "category": "team",
-      "title": "Yamal/Joan Garciaが2日連続通常練習、De Jong/Christensenは欠場見込み",
-      "summary": "EFE等報道。YamalとJoan Garcia（マスク着用）が2日連続で通常練習を完了。De JongとChristensenは練習を欠席し、2027-01-02エスパニョール戦も欠場見込み。Joan Garciaの出場可否は未確定で、クラブの医療発表はない。",
+      "title": "ヤマル/ジョアン・ガルシアが2日連続通常練習、デ・ヨング/クリステンセンは欠場見込み",
+      "summary": "EFE等報道。ヤマルとジョアン・ガルシア（マスク着用）が2日連続で通常練習を完了。デ・ヨングとクリステンセンは練習を欠席し、2027-01-02エスパニョール戦も欠場見込み。ジョアン・ガルシアの出場可否は未確定で、クラブの医療発表はない。",
       "reliability": "reported",
       "sources": [
         {
@@ -3683,8 +3683,8 @@
       "date": "2026-12-29",
       "time": "",
       "category": "team",
-      "title": "Yamal全体練習復帰、Joan Garciaはマスク着用で参加",
-      "summary": "クリスマス休暇明けの公開練習でYamalが負傷後初めて全体練習に復帰。Joan Garciaも鼻骨骨折保護のマスクを着けて参加した。De Jong、Christensen、Bardghjiは欠席（クラブ公式の練習報告に基づく報道）。",
+      "title": "ヤマル全体練習復帰、ジョアン・ガルシアはマスク着用で参加",
+      "summary": "クリスマス休暇明けの公開練習でヤマルが負傷後初めて全体練習に復帰。ジョアン・ガルシアも鼻骨骨折保護のマスクを着けて参加した。デ・ヨング、クリステンセン、バルドグジは欠席（クラブ公式の練習報告に基づく報道）。",
       "reliability": "confirmed",
       "sources": [
         {
@@ -4260,8 +4260,8 @@
       "date": "2026-12-25",
       "time": "",
       "category": "team",
-      "title": "Yamal、ドバイで理学療法士と回復トレーニング",
-      "summary": "報道によればYamalはクリスマス休暇をドバイで過ごし、クラブの理学療法士同行で回復トレーニングを継続。Fermínも同席し、GKのBono相手にシュート練習、カラフィオーリの名前入りイタリア代表13番シャツ着用も話題に。2027-01-02エスパニョール戦復帰を目指す。",
+      "title": "ヤマル、ドバイで理学療法士と回復トレーニング",
+      "summary": "報道によればヤマルはクリスマス休暇をドバイで過ごし、クラブの理学療法士同行で回復トレーニングを継続。フェルミンも同席し、GKのBono相手にシュート練習、カラフィオーリの名前入りイタリア代表13番シャツ着用も話題に。2027-01-02エスパニョール戦復帰を目指す。",
       "reliability": "reported",
       "sources": [
         {
@@ -4292,8 +4292,8 @@
       "date": "2026-12-25",
       "time": "",
       "category": "interview",
-      "title": "Raphinha、MDクリスマスインタビュー「CL優勝が夢」",
-      "summary": "Mundo DeportivoのインタビューでRaphinhaが、2027年の夢はチャンピオンズリーグ優勝とリーグ3連覇、全タイトル獲得だと語った。得点目標は明かさず『30ゴール超』とのみ明言。",
+      "title": "ラフィーニャ、MDクリスマスインタビュー「CL優勝が夢」",
+      "summary": "Mundo Deportivoのインタビューでラフィーニャが、2027年の夢はチャンピオンズリーグ優勝とリーグ3連覇、全タイトル獲得だと語った。得点目標は明かさず『30ゴール超』とのみ明言。",
       "reliability": "confirmed",
       "sources": [
         {
@@ -4548,8 +4548,8 @@
       "date": "2026-12-24",
       "time": "",
       "category": "transfer",
-      "title": "Balde移籍騒動は残留で決着へ（経緯まとめ）",
-      "summary": "Sport報道（12/24〜25）: Baldeは1月移籍ならリバプール希望、リバプールは買取オプション付きローン、バルサは3000万ユーロの完全移籍か買取義務付きローンを主張。その後Mundo Deportivo報道（12/26〜27）でFlickがローン・完全移籍とも放出を阻止しLaportaも同意、12/28には代理人Jorge Mendes本人がドバイで『Baldeはバルサに残る、出ていく選択肢はない』と明言した（AS等報道、クラブ公式発表なし）。",
+      "title": "バルデ移籍騒動は残留で決着へ（経緯まとめ）",
+      "summary": "Sport報道（12/24〜25）: バルデは1月移籍ならリバプール希望、リバプールは買取オプション付きローン、バルサは3000万ユーロの完全移籍か買取義務付きローンを主張。その後Mundo Deportivo報道（12/26〜27）でフリックがローン・完全移籍とも放出を阻止しLaportaも同意、12/28には代理人Jorge メンデス本人がドバイで『バルデはバルサに残る、出ていく選択肢はない』と明言した（AS等報道、クラブ公式発表なし）。",
       "reliability": "rumor",
       "sources": [
         {
@@ -4585,8 +4585,8 @@
       "date": "2026-12-24",
       "time": "",
       "category": "interview",
-      "title": "Flick、Sportインタビュー「1つだけ選ぶならCL」",
-      "summary": "Sportのクリスマスインタビュー（12/24掲載）でFlickが、リーグ3連覇も素晴らしいが、タイトルを1つだけ選ぶならチャンピオンズリーグだと語った。",
+      "title": "フリック、Sportインタビュー「1つだけ選ぶならCL」",
+      "summary": "Sportのクリスマスインタビュー（12/24掲載）でフリックが、リーグ3連覇も素晴らしいが、タイトルを1つだけ選ぶならチャンピオンズリーグだと語った。",
       "reliability": "confirmed",
       "sources": [
         {
@@ -4681,8 +4681,8 @@
       "date": "2026-12-23",
       "time": "",
       "category": "transfer",
-      "title": "Marc Bernal、2031年まで契約更新合意（クラブ公式）",
-      "summary": "クラブ公式発表。Marc Bernalとの契約更新で合意し、2031-06-30まで延長。正式な署名式は後日行われる。",
+      "title": "マルク・ベルナル、2031年まで契約更新合意（クラブ公式）",
+      "summary": "クラブ公式発表。マルク・ベルナルとの契約更新で合意し、2031-06-30まで延長。正式な署名式は後日行われる。",
       "reliability": "confirmed",
       "sources": [
         {
@@ -4745,8 +4745,8 @@
       "date": "2026-12-22",
       "time": "",
       "category": "trivia",
-      "title": "Yamalの父がスペイン・クリスマス宝くじ5等当選",
-      "summary": "Yamalの父Mounir NasraouiがSNSで、クリスマス宝くじの5等に当選したと動画で報告。本人は6万ユーロと主張するが、5等は1枚（デシモ）あたり6000ユーロのため、実際の当選額・保有枚数は未確認。",
+      "title": "ヤマルの父がスペイン・クリスマス宝くじ5等当選",
+      "summary": "ヤマルの父Mounir NasraouiがSNSで、クリスマス宝くじの5等に当選したと動画で報告。本人は6万ユーロと主張するが、5等は1枚（デシモ）あたり6000ユーロのため、実際の当選額・保有枚数は未確認。",
       "reliability": "reported",
       "sources": [
         {
@@ -4905,8 +4905,8 @@
       "date": "2026-12-21",
       "time": "",
       "category": "transfer",
-      "title": "ナポリがBaldeに1800万ユーロ＋変動を提示と報道",
-      "summary": "CalcioNapoli24の情報をMundo Deportivo等が引用。ナポリがBalde獲得に1800万ユーロ＋変動を提示したとされるが、バルサの評価額（3500万ユーロ以上）には届かず、本人も移籍ならプレミアリーグ志向と報じられた。クラブ公式の確認はない。",
+      "title": "ナポリがバルデに1800万ユーロ＋変動を提示と報道",
+      "summary": "CalcioNapoli24の情報をMundo Deportivo等が引用。ナポリがバルデ獲得に1800万ユーロ＋変動を提示したとされるが、バルサの評価額（3500万ユーロ以上）には届かず、本人も移籍ならプレミアリーグ志向と報じられた。クラブ公式の確認はない。",
       "reliability": "rumor",
       "sources": [
         {
@@ -5033,8 +5033,8 @@
       "date": "2026-12-20",
       "time": "",
       "category": "team",
-      "title": "Canceloの眼鏡ジェスチャー、RFEFの追加調査なし",
-      "summary": "Mundo Deportivo報道。ソシエダ戦の得点後に眼鏡ジェスチャーを繰り返したCanceloについて、RFEFは新たな調査・処分手続きを開いていない。サラゴサ戦退場によるコパ2試合出場停止のみが残る。",
+      "title": "カンセロの眼鏡ジェスチャー、RFEFの追加調査なし",
+      "summary": "Mundo Deportivo報道。ソシエダ戦の得点後に眼鏡ジェスチャーを繰り返したカンセロについて、RFEFは新たな調査・処分手続きを開いていない。サラゴサ戦退場によるコパ2試合出場停止のみが残る。",
       "reliability": "reported",
       "sources": [
         {
@@ -5120,7 +5120,7 @@
       },
       "verification": "unverified",
       "added_by": "actions",
-      "cluster_id": "",
+      "cluster_id": "cluster-muse-20261219-barca-real-sociedad",
       "ai_translated": false
     },
     {
@@ -5258,7 +5258,7 @@
       "time": "",
       "category": "team",
       "title": "バルサ3-0レアル・ソシエダ、勝ち点51で公式戦12連勝",
-      "summary": "Raphinhaが開始34秒と5分のFKで2得点、Gerard Martín退場（38分）で10人になるも後半にCanceloが追加点。2026年最終戦を勝利で締め、勝ち点51で首位のまま年越し。",
+      "summary": "ラフィーニャが開始34秒と5分のFKで2得点、ジェラール・マルティン退場（38分）で10人になるも後半にカンセロが追加点。2026年最終戦を勝利で締め、勝ち点51で首位のまま年越し。",
       "reliability": "confirmed",
       "sources": [
         {
@@ -5278,7 +5278,7 @@
       },
       "verification": "verified",
       "added_by": "muse",
-      "cluster_id": "",
+      "cluster_id": "cluster-muse-20261219-barca-real-sociedad",
       "ai_translated": false,
       "date_label": "12/19（土）",
       "published_at": "2026-12-19T00:00:00+09:00",
@@ -5294,8 +5294,8 @@
       "date": "2026-12-19",
       "time": "",
       "category": "team",
-      "title": "Joan Garciaが鼻骨骨折、マスク着用でダービー出場を目指す",
-      "summary": "ソシエダ戦でCubarsíと接触し鼻骨を骨折、途中交代。Flickが試合後に骨折を認め、マスク着用で2027-01-02エスパニョール戦出場を期待すると語った（EFE等報道）。手術は不要と報じられている。",
+      "title": "ジョアン・ガルシアが鼻骨骨折、マスク着用でダービー出場を目指す",
+      "summary": "ソシエダ戦でクバルシと接触し鼻骨を骨折、途中交代。フリックが試合後に骨折を認め、マスク着用で2027-01-02エスパニョール戦出場を期待すると語った（EFE等報道）。手術は不要と報じられている。",
       "reliability": "reported",
       "sources": [
         {
@@ -5354,7 +5354,7 @@
       },
       "verification": "unverified",
       "added_by": "actions",
-      "cluster_id": "",
+      "cluster_id": "cluster-muse-20261218-copa-sporting-gijon",
       "ai_translated": true
     },
     {
@@ -5418,7 +5418,7 @@
       },
       "verification": "unverified",
       "added_by": "actions",
-      "cluster_id": "",
+      "cluster_id": "cluster-muse-20261218-flick-pedri-espart-yamal",
       "ai_translated": true
     },
     {
@@ -5427,8 +5427,8 @@
       "date": "2026-12-18",
       "time": "",
       "category": "interview",
-      "title": "Flick会見: Pedri/Espart出場可能、Yamalはエスパニョール戦復帰見込み",
-      "summary": "ソシエダ戦前日会見でFlickがPedriとEspartは出場可能で数分プレーできると確認。Yamalについては『ダービー（2027-01-02エスパニョール戦）に間に合うよう待っている』と語った。",
+      "title": "フリック会見: ペドリ/エスパルト出場可能、ヤマルはエスパニョール戦復帰見込み",
+      "summary": "ソシエダ戦前日会見でフリックがペドリとエスパルトは出場可能で数分プレーできると確認。ヤマルについては『ダービー（2027-01-02エスパニョール戦）に間に合うよう待っている』と語った。",
       "reliability": "confirmed",
       "sources": [
         {
@@ -5448,7 +5448,7 @@
       },
       "verification": "verified",
       "added_by": "muse",
-      "cluster_id": "",
+      "cluster_id": "cluster-muse-20261218-flick-pedri-espart-yamal",
       "ai_translated": false,
       "date_label": "12/18（金）",
       "published_at": "2026-12-18T00:00:00+09:00",
@@ -5480,7 +5480,7 @@
       },
       "verification": "verified",
       "added_by": "muse",
-      "cluster_id": "",
+      "cluster_id": "cluster-muse-20261218-copa-sporting-gijon",
       "ai_translated": false,
       "date_label": "12/18（金）",
       "published_at": "2026-12-18T00:00:00+09:00",
@@ -5583,7 +5583,7 @@
       },
       "verification": "unverified",
       "added_by": "actions",
-      "cluster_id": "",
+      "cluster_id": "cluster-muse-20261217-pedri-partial-training",
       "ai_translated": false
     },
     {
@@ -5624,8 +5624,8 @@
       "date": "2026-12-17",
       "time": "",
       "category": "team",
-      "title": "Pedriが部分的に全体練習へ合流",
-      "summary": "クラブ公式が、Pedriがセルタ戦での右内転筋負傷後初めて全体練習の一部に参加したと発表。ASによれば経過観察のMRIも問題なく、ソシエダ戦での復帰に前進した（報道）。",
+      "title": "ペドリが部分的に全体練習へ合流",
+      "summary": "クラブ公式が、ペドリがセルタ戦での右内転筋負傷後初めて全体練習の一部に参加したと発表。ASによれば経過観察のMRIも問題なく、ソシエダ戦での復帰に前進した（報道）。",
       "reliability": "confirmed",
       "sources": [
         {
@@ -5640,7 +5640,7 @@
       },
       "verification": "verified",
       "added_by": "muse",
-      "cluster_id": "",
+      "cluster_id": "cluster-muse-20261217-pedri-partial-training",
       "ai_translated": false,
       "date_label": "12/17（木）",
       "published_at": "2026-12-17T00:00:00+09:00",
@@ -5657,7 +5657,7 @@
       "time": "",
       "category": "team",
       "title": "コパR32 サラゴサ0-3バルサ、公式戦11連勝",
-      "summary": "Gabriel Jesusの2点とAdeyemiの得点はいずれもCanceloのアシストから（3アシスト）。ただしCanceloは66分に審判への『眼鏡ジェスチャー』で一発退場。バルサはR16進出。",
+      "summary": "ガブリエル・ジェズスの2点とアデイェミの得点はいずれもカンセロのアシストから（3アシスト）。ただしカンセロは66分に審判への『眼鏡ジェスチャー』で一発退場。バルサはR16進出。",
       "reliability": "confirmed",
       "sources": [
         {
@@ -5693,8 +5693,8 @@
       "date": "2026-12-14",
       "time": "",
       "category": "interview",
-      "title": "Flick会見: PedriとEspartはサラゴサ戦欠場",
-      "summary": "コパ・デル・レイR32サラゴサ戦前日会見でFlickが、Pedri（MRI検査予定、無理はさせない）と全体練習に復帰したばかりのXavi Espartは出場には早すぎると明言。ローテーションも予告した。",
+      "title": "フリック会見: ペドリとエスパルトはサラゴサ戦欠場",
+      "summary": "コパ・デル・レイR32サラゴサ戦前日会見でフリックが、ペドリ（MRI検査予定、無理はさせない）と全体練習に復帰したばかりのXavi エスパルトは出場には早すぎると明言。ローテーションも予告した。",
       "reliability": "confirmed",
       "sources": [
         {
@@ -5730,8 +5730,8 @@
       "date": "2026-12-14",
       "time": "",
       "category": "trivia",
-      "title": "Espart全体練習復帰、Raphinha30歳誕生日のコジェハス",
-      "summary": "AS報道。Espartがクラシコでの右足首負傷から約7週間ぶりに全体練習へ復帰。練習前には30歳の誕生日を迎えたRaphinhaに恒例の『コジェハス（頭ポンポンの花道）』が行われた。",
+      "title": "エスパルト全体練習復帰、ラフィーニャ30歳誕生日のコジェハス",
+      "summary": "AS報道。エスパルトがクラシコでの右足首負傷から約7週間ぶりに全体練習へ復帰。練習前には30歳の誕生日を迎えたラフィーニャに恒例の『コジェハス（頭ポンポンの花道）』が行われた。",
       "reliability": "reported",
       "sources": [
         {
