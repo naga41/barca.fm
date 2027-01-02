@@ -2,9 +2,1220 @@
   "schema_version": 2,
   "month": "2027-01",
   "label": "2027年1月",
-  "count": 4,
-  "total_count": 4,
+  "count": 42,
+  "total_count": 42,
   "items": [
+    {
+      "id": "858abc806de0",
+      "month": "2027-01",
+      "date": "2027-01-02",
+      "date_label": "1/2（土）",
+      "time": "11:00",
+      "published_at": "2027-01-02T11:00:00+09:00",
+      "category": "interview",
+      "source": "ｄメニューニュース",
+      "lang": "ja",
+      "title": "ダービー前に朗報！ バルセロナ指揮官がラミン・ヤマルの復帰を明言「先発できる状態にある」",
+      "original_title": "ダービー前に朗報！ バルセロナ指揮官がラミン・ヤマルの復帰を明言「先発できる状態にある」",
+      "summary": "",
+      "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPVUNvak9pOTFUNGlvNVJOenRWRUFuQ3ZlcWRqU01wWEpySUk0blR4N3plMjQwMXA1TEZ5aFBtQU44TTJfbXdyV3NYU2d3MDI5am1JdEhUYnJKUEUwa2RlaC1oTjdTYmxOSk1DSTdLZmpIMHJVc0VLSW9lelI0c21BbmZMLWk1YzNTQ250TVhWSGQ?oc=5",
+      "translate_url": "",
+      "reliability": "rumor",
+      "sources": [
+        {
+          "name": "ｄメニューニュース",
+          "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPVUNvak9pOTFUNGlvNVJOenRWRUFuQ3ZlcWRqU01wWEpySUk0blR4N3plMjQwMXA1TEZ5aFBtQU44TTJfbXdyV3NYU2d3MDI5am1JdEhUYnJKUEUwa2RlaC1oTjdTYmxOSk1DSTdLZmpIMHJVc0VLSW9lelI0c21BbmZMLWk1YzNTQ250TVhWSGQ?oc=5",
+          "lang": "ja"
+        }
+      ],
+      "usage": {
+        "status": "unused",
+        "episode": null
+      },
+      "verification": "unverified",
+      "added_by": "actions",
+      "cluster_id": "",
+      "ai_translated": false
+    },
+    {
+      "id": "9345591779a2",
+      "month": "2027-01",
+      "date": "2027-01-02",
+      "date_label": "1/2（土）",
+      "time": "07:00",
+      "published_at": "2027-01-02T07:00:00+09:00",
+      "category": "transfer",
+      "source": "Mundo Deportivo",
+      "lang": "es",
+      "title": "ファン・デ・フェンがバルサの補強候補に浮上",
+      "original_title": "Van de Ven, en el radar del Barça",
+      "summary": "2027年の移籍市場に向け、バルサが守備強化のオプションとして25歳のファン・デ・フェンに関心を示していると報じられている。",
+      "url": "https://www.mundodeportivo.com/futbol/fc-barcelona/20270101/1004268969/ven-radar-barca.html",
+      "translate_url": "https://translate.google.com/translate?sl=es&tl=ja&u=https%3A%2F%2Fwww.mundodeportivo.com%2Ffutbol%2Ffc-barcelona%2F20270101%2F1004268969%2Fven-radar-barca.html",
+      "reliability": "rumor",
+      "sources": [
+        {
+          "name": "Mundo Deportivo",
+          "url": "https://www.mundodeportivo.com/futbol/fc-barcelona/20270101/1004268969/ven-radar-barca.html",
+          "lang": "es",
+          "translate_url": "https://translate.google.com/translate?sl=es&tl=ja&u=https%3A%2F%2Fwww.mundodeportivo.com%2Ffutbol%2Ffc-barcelona%2F20270101%2F1004268969%2Fven-radar-barca.html"
+        }
+      ],
+      "usage": {
+        "status": "unused",
+        "episode": null
+      },
+      "verification": "unverified",
+      "added_by": "actions",
+      "cluster_id": "",
+      "ai_translated": true
+    },
+    {
+      "id": "eabb4b2b5a24",
+      "month": "2027-01",
+      "date": "2027-01-02",
+      "date_label": "1/2（土）",
+      "time": "06:22",
+      "published_at": "2027-01-02T06:22:09+09:00",
+      "category": "team",
+      "source": "Mundo Deportivo",
+      "lang": "es",
+      "title": "公式戦200試合出場を控えるラフィーニャ、コルネジャでの初ゴールを狙う",
+      "original_title": "El bicentenario Raphinha quiere estrenarse en Cornellà-El Prat",
+      "summary": "ブラジル代表のラフィーニャは、2026年終盤の好調を維持したまま2027年をスタートさせ、チームを勝利に導くことを望んでいる。",
+      "url": "https://www.mundodeportivo.com/futbol/fc-barcelona/20270101/1004268582/bicentenario-raphinha-quiere-estrenarse-cornella-prat.html",
+      "translate_url": "https://translate.google.com/translate?sl=es&tl=ja&u=https%3A%2F%2Fwww.mundodeportivo.com%2Ffutbol%2Ffc-barcelona%2F20270101%2F1004268582%2Fbicentenario-raphinha-quiere-estrenarse-cornella-prat.html",
+      "reliability": "rumor",
+      "sources": [
+        {
+          "name": "Mundo Deportivo",
+          "url": "https://www.mundodeportivo.com/futbol/fc-barcelona/20270101/1004268582/bicentenario-raphinha-quiere-estrenarse-cornella-prat.html",
+          "lang": "es",
+          "translate_url": "https://translate.google.com/translate?sl=es&tl=ja&u=https%3A%2F%2Fwww.mundodeportivo.com%2Ffutbol%2Ffc-barcelona%2F20270101%2F1004268582%2Fbicentenario-raphinha-quiere-estrenarse-cornella-prat.html"
+        }
+      ],
+      "usage": {
+        "status": "unused",
+        "episode": null
+      },
+      "verification": "unverified",
+      "added_by": "actions",
+      "cluster_id": "",
+      "ai_translated": true
+    },
+    {
+      "id": "6a0149b56392",
+      "month": "2027-01",
+      "date": "2027-01-02",
+      "date_label": "1/2（土）",
+      "time": "06:15",
+      "published_at": "2027-01-02T06:15:00+09:00",
+      "category": "team",
+      "source": "Mundo Deportivo",
+      "lang": "es",
+      "title": "バルサの選手たちが振り返る2026年のベストモーメント",
+      "original_title": "El mejor momento del 2026 para los jugadores del Barça",
+      "summary": "2026年を終え、ラ・リーガで首位と8ポイント差、チャンピオンズリーグ敗退ステージ進出目前のバルサは、あらゆるタイトル獲得を目指して2027年を始動する。",
+      "url": "https://www.mundodeportivo.com/futbol/fc-barcelona/20270101/1004268958/mejor-momento-2026-jugadores-barca.html",
+      "translate_url": "https://translate.google.com/translate?sl=es&tl=ja&u=https%3A%2F%2Fwww.mundodeportivo.com%2Ffutbol%2Ffc-barcelona%2F20270101%2F1004268958%2Fmejor-momento-2026-jugadores-barca.html",
+      "reliability": "rumor",
+      "sources": [
+        {
+          "name": "Mundo Deportivo",
+          "url": "https://www.mundodeportivo.com/futbol/fc-barcelona/20270101/1004268958/mejor-momento-2026-jugadores-barca.html",
+          "lang": "es",
+          "translate_url": "https://translate.google.com/translate?sl=es&tl=ja&u=https%3A%2F%2Fwww.mundodeportivo.com%2Ffutbol%2Ffc-barcelona%2F20270101%2F1004268958%2Fmejor-momento-2026-jugadores-barca.html"
+        }
+      ],
+      "usage": {
+        "status": "unused",
+        "episode": null
+      },
+      "verification": "unverified",
+      "added_by": "actions",
+      "cluster_id": "",
+      "ai_translated": true
+    },
+    {
+      "id": "d87ce4c47a33",
+      "month": "2027-01",
+      "date": "2027-01-02",
+      "date_label": "1/2（土）",
+      "time": "05:15",
+      "published_at": "2027-01-02T05:15:00+09:00",
+      "category": "transfer",
+      "source": "Mundo Deportivo",
+      "lang": "es",
+      "title": "バルサ、2027年のフリーエージェント市場に注目",
+      "original_title": "El Barça, con un ojo puesto en los agentes libres de 2027",
+      "summary": "契約満了を迎える選手を移籍金なしで獲得する動きが主流となる中、バルサも獲得可能な注目選手たちに目を向けている。",
+      "url": "https://www.mundodeportivo.com/futbol/fc-barcelona/20270101/1004268951/barca-ojo-puesto-agentes-libres-2027.html",
+      "translate_url": "https://translate.google.com/translate?sl=es&tl=ja&u=https%3A%2F%2Fwww.mundodeportivo.com%2Ffutbol%2Ffc-barcelona%2F20270101%2F1004268951%2Fbarca-ojo-puesto-agentes-libres-2027.html",
+      "reliability": "rumor",
+      "sources": [
+        {
+          "name": "Mundo Deportivo",
+          "url": "https://www.mundodeportivo.com/futbol/fc-barcelona/20270101/1004268951/barca-ojo-puesto-agentes-libres-2027.html",
+          "lang": "es",
+          "translate_url": "https://translate.google.com/translate?sl=es&tl=ja&u=https%3A%2F%2Fwww.mundodeportivo.com%2Ffutbol%2Ffc-barcelona%2F20270101%2F1004268951%2Fbarca-ojo-puesto-agentes-libres-2027.html"
+        }
+      ],
+      "usage": {
+        "status": "unused",
+        "episode": null
+      },
+      "verification": "unverified",
+      "added_by": "actions",
+      "cluster_id": "",
+      "ai_translated": true
+    },
+    {
+      "id": "34b409ea3a34",
+      "month": "2027-01",
+      "date": "2027-01-02",
+      "date_label": "1/2（土）",
+      "time": "04:51",
+      "published_at": "2027-01-02T04:51:08+09:00",
+      "category": "video",
+      "source": "FC Barcelona YouTube",
+      "lang": "en",
+      "title": "エスパニョール戦の試合前プレビュー：ラ・リーガ 2026/27",
+      "original_title": "🔥 MATCH PREVIEW: ESPANYOL vs FC BARCELONA🔥 | LA LIGA 2026/27",
+      "summary": "新年を迎えたハンジ・フリック監督率いるチームは、エスパニョールとのダービーマッチに向けて1月1日より練習を再開した。",
+      "url": "https://www.youtube.com/watch?v=4fS-xvwgYTM",
+      "translate_url": "",
+      "reliability": "confirmed",
+      "sources": [
+        {
+          "name": "FC Barcelona YouTube",
+          "url": "https://www.youtube.com/watch?v=4fS-xvwgYTM",
+          "lang": "en"
+        }
+      ],
+      "usage": {
+        "status": "unused",
+        "episode": null
+      },
+      "verification": "unverified",
+      "added_by": "actions",
+      "cluster_id": "",
+      "ai_translated": true
+    },
+    {
+      "id": "e3b8fc979e7d",
+      "month": "2027-01",
+      "date": "2027-01-02",
+      "date_label": "1/2（土）",
+      "time": "04:00",
+      "published_at": "2027-01-02T04:00:00+09:00",
+      "category": "team",
+      "source": "Barca Blaugranes",
+      "lang": "en",
+      "title": "2027年のバルセロナに求める期待とは？",
+      "original_title": "What are your expectations for Barcelona in 2027?",
+      "summary": "2027年を迎え、バルセロナはエスパニョールとの大一番となるダービーマッチで後半戦をスタートさせる。",
+      "url": "https://www.barcablaugranes.com/cant-del-blog-barcelona-opinion/142258/what-are-your-expectations-for-barcelona-in-2027",
+      "translate_url": "https://translate.google.com/translate?sl=en&tl=ja&u=https%3A%2F%2Fwww.barcablaugranes.com%2Fcant-del-blog-barcelona-opinion%2F142258%2Fwhat-are-your-expectations-for-barcelona-in-2027",
+      "reliability": "rumor",
+      "sources": [
+        {
+          "name": "Barca Blaugranes",
+          "url": "https://www.barcablaugranes.com/cant-del-blog-barcelona-opinion/142258/what-are-your-expectations-for-barcelona-in-2027",
+          "lang": "en",
+          "translate_url": "https://translate.google.com/translate?sl=en&tl=ja&u=https%3A%2F%2Fwww.barcablaugranes.com%2Fcant-del-blog-barcelona-opinion%2F142258%2Fwhat-are-your-expectations-for-barcelona-in-2027"
+        }
+      ],
+      "usage": {
+        "status": "unused",
+        "episode": null
+      },
+      "verification": "unverified",
+      "added_by": "actions",
+      "cluster_id": "",
+      "ai_translated": true
+    },
+    {
+      "id": "c76f944010ef",
+      "month": "2027-01",
+      "date": "2027-01-02",
+      "date_label": "1/2（土）",
+      "time": "03:38",
+      "published_at": "2027-01-02T03:38:07+09:00",
+      "category": "team",
+      "source": "FC Barcelona",
+      "lang": "en",
+      "title": "ハンジ・フリック監督とサラビアが会談",
+      "original_title": "Meeting between Flick and Sarabia",
+      "summary": "",
+      "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxOblVVTU9jNWFuR1FPbWMxUWNyU3FRX1JTTW5KeVk5eVFKdk93S1dWWDJZX2oyQlVobXBMdzB1NVllLVktSnRXWE5CX1hqVnlaWUlWQXB1WFJIVnNiQ3lDYTNNRGxvYzFxMHh1Wk1SZXVEWGYyTmJNNEFHNzlYYVdBUkNOUmd4SXlzRGZVM2ZLQi1OY3NZcWgzOHNEd25TUQ?oc=5",
+      "translate_url": "",
+      "reliability": "confirmed",
+      "sources": [
+        {
+          "name": "FC Barcelona",
+          "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxOblVVTU9jNWFuR1FPbWMxUWNyU3FRX1JTTW5KeVk5eVFKdk93S1dWWDJZX2oyQlVobXBMdzB1NVllLVktSnRXWE5CX1hqVnlaWUlWQXB1WFJIVnNiQ3lDYTNNRGxvYzFxMHh1Wk1SZXVEWGYyTmJNNEFHNzlYYVdBUkNOUmd4SXlzRGZVM2ZLQi1OY3NZcWgzOHNEd25TUQ?oc=5",
+          "lang": "en"
+        }
+      ],
+      "usage": {
+        "status": "unused",
+        "episode": null
+      },
+      "verification": "unverified",
+      "added_by": "actions",
+      "cluster_id": "",
+      "ai_translated": true
+    },
+    {
+      "id": "182c559521b4",
+      "month": "2027-01",
+      "date": "2027-01-02",
+      "date_label": "1/2（土）",
+      "time": "03:23",
+      "published_at": "2027-01-02T03:23:16+09:00",
+      "category": "team",
+      "source": "Mundo Deportivo",
+      "lang": "es",
+      "title": "バルサに近づいたDFがパウ・クバルシを絶賛",
+      "original_title": "El elogio a Cubarsí de un defensa que estuvo cerca del Barça",
+      "summary": "19歳のパウ・クバルシは、若くして世界最高峰のDFとしての地位を確立し、連日称賛を集めている。",
+      "url": "https://www.mundodeportivo.com/futbol/fc-barcelona/20270101/1004268948/tah-haciendo-cubarsi-excepcional.html",
+      "translate_url": "https://translate.google.com/translate?sl=es&tl=ja&u=https%3A%2F%2Fwww.mundodeportivo.com%2Ffutbol%2Ffc-barcelona%2F20270101%2F1004268948%2Ftah-haciendo-cubarsi-excepcional.html",
+      "reliability": "rumor",
+      "sources": [
+        {
+          "name": "Mundo Deportivo",
+          "url": "https://www.mundodeportivo.com/futbol/fc-barcelona/20270101/1004268948/tah-haciendo-cubarsi-excepcional.html",
+          "lang": "es",
+          "translate_url": "https://translate.google.com/translate?sl=es&tl=ja&u=https%3A%2F%2Fwww.mundodeportivo.com%2Ffutbol%2Ffc-barcelona%2F20270101%2F1004268948%2Ftah-haciendo-cubarsi-excepcional.html"
+        }
+      ],
+      "usage": {
+        "status": "unused",
+        "episode": null
+      },
+      "verification": "unverified",
+      "added_by": "actions",
+      "cluster_id": "",
+      "ai_translated": true
+    },
+    {
+      "id": "4bf01ed393b0",
+      "month": "2027-01",
+      "date": "2027-01-02",
+      "date_label": "1/2（土）",
+      "time": "02:53",
+      "published_at": "2027-01-02T02:53:32+09:00",
+      "category": "team",
+      "source": "Mundo Deportivo",
+      "lang": "es",
+      "title": "バルサ、アウェーでのダービー無敗記録更新へ",
+      "original_title": "El Barça, a alargar la racha invicta como visitante en los derbis",
+      "summary": "RCDエスパニョールとFCバルセロナは、昨年に続き新年をダービーマッチで幕開けする。",
+      "url": "https://www.mundodeportivo.com/futbol/fc-barcelona/20270101/1004268936/barca-alargar-racha-invicta-visitante-derbis.html",
+      "translate_url": "https://translate.google.com/translate?sl=es&tl=ja&u=https%3A%2F%2Fwww.mundodeportivo.com%2Ffutbol%2Ffc-barcelona%2F20270101%2F1004268936%2Fbarca-alargar-racha-invicta-visitante-derbis.html",
+      "reliability": "rumor",
+      "sources": [
+        {
+          "name": "Mundo Deportivo",
+          "url": "https://www.mundodeportivo.com/futbol/fc-barcelona/20270101/1004268936/barca-alargar-racha-invicta-visitante-derbis.html",
+          "lang": "es",
+          "translate_url": "https://translate.google.com/translate?sl=es&tl=ja&u=https%3A%2F%2Fwww.mundodeportivo.com%2Ffutbol%2Ffc-barcelona%2F20270101%2F1004268936%2Fbarca-alargar-racha-invicta-visitante-derbis.html"
+        }
+      ],
+      "usage": {
+        "status": "unused",
+        "episode": null
+      },
+      "verification": "unverified",
+      "added_by": "actions",
+      "cluster_id": "",
+      "ai_translated": true
+    },
+    {
+      "id": "be3f31ecbe87",
+      "month": "2027-01",
+      "date": "2027-01-02",
+      "date_label": "1/2（土）",
+      "time": "01:56",
+      "published_at": "2027-01-02T01:56:12+09:00",
+      "category": "team",
+      "source": "Mundo Deportivo",
+      "lang": "es",
+      "title": "マイアミでの女子チャンピオンズカップに向けた主審が決定",
+      "original_title": "Ya hay árbitras para la Copa de Campeones femenina del Barcelona en Miami",
+      "summary": "1月末にマイアミで開催される第2回女子チャンピオンズカップに向け、FIFAが選出した審判団を発表した。",
+      "url": "https://www.mundodeportivo.com/futbol/fc-barcelona/20270101/1004268932/hay-arbitras-copa-campeones-femenina-barcelona-miami.html",
+      "translate_url": "https://translate.google.com/translate?sl=es&tl=ja&u=https%3A%2F%2Fwww.mundodeportivo.com%2Ffutbol%2Ffc-barcelona%2F20270101%2F1004268932%2Fhay-arbitras-copa-campeones-femenina-barcelona-miami.html",
+      "reliability": "rumor",
+      "sources": [
+        {
+          "name": "Mundo Deportivo",
+          "url": "https://www.mundodeportivo.com/futbol/fc-barcelona/20270101/1004268932/hay-arbitras-copa-campeones-femenina-barcelona-miami.html",
+          "lang": "es",
+          "translate_url": "https://translate.google.com/translate?sl=es&tl=ja&u=https%3A%2F%2Fwww.mundodeportivo.com%2Ffutbol%2Ffc-barcelona%2F20270101%2F1004268932%2Fhay-arbitras-copa-campeones-femenina-barcelona-miami.html"
+        }
+      ],
+      "usage": {
+        "status": "unused",
+        "episode": null
+      },
+      "verification": "unverified",
+      "added_by": "actions",
+      "cluster_id": "",
+      "ai_translated": true
+    },
+    {
+      "id": "5862af3e0b19",
+      "month": "2027-01",
+      "date": "2027-01-02",
+      "date_label": "1/2（土）",
+      "time": "01:47",
+      "published_at": "2027-01-02T01:47:57+09:00",
+      "category": "lamasia",
+      "source": "Barca Blaugranes",
+      "lang": "en",
+      "title": "イケル・カシージャスが語る、チャビが絶賛したラ・マシアの逸材",
+      "original_title": "‘Xavi told me’- Iker Casillas says Barcelona have La Masia gem ‘who plays better than Lamine Yamal’",
+      "summary": "元レアル・マドリードのイケル・カシージャスが、チャビ・エルナンデスとの会話やバルセロナのラ・マシアについて言及した。",
+      "url": "https://www.barcablaugranes.com/barcelona-team-news/142324/xavi-iker-casillas-la-masia-gem-who-better-than-lamine-yamal",
+      "translate_url": "https://translate.google.com/translate?sl=en&tl=ja&u=https%3A%2F%2Fwww.barcablaugranes.com%2Fbarcelona-team-news%2F142324%2Fxavi-iker-casillas-la-masia-gem-who-better-than-lamine-yamal",
+      "reliability": "rumor",
+      "sources": [
+        {
+          "name": "Barca Blaugranes",
+          "url": "https://www.barcablaugranes.com/barcelona-team-news/142324/xavi-iker-casillas-la-masia-gem-who-better-than-lamine-yamal",
+          "lang": "en",
+          "translate_url": "https://translate.google.com/translate?sl=en&tl=ja&u=https%3A%2F%2Fwww.barcablaugranes.com%2Fbarcelona-team-news%2F142324%2Fxavi-iker-casillas-la-masia-gem-who-better-than-lamine-yamal"
+        }
+      ],
+      "usage": {
+        "status": "unused",
+        "episode": null
+      },
+      "verification": "unverified",
+      "added_by": "actions",
+      "cluster_id": "",
+      "ai_translated": true
+    },
+    {
+      "id": "ae9eb12a3593",
+      "month": "2027-01",
+      "date": "2027-01-02",
+      "date_label": "1/2（土）",
+      "time": "01:00",
+      "published_at": "2027-01-02T01:00:00+09:00",
+      "category": "team",
+      "source": "Barca Blaugranes",
+      "lang": "en",
+      "title": "ハンジ・フリック、アレハンドロ・バルデの去就やジョルディ・ペスケルについて語る",
+      "original_title": "Hansi Flick reacts to talk Alejandro Balde will stay at Barcelona and gives his verdict on Jordi Pesquer",
+      "summary": "アレハンドロ・バルデの去就が取り沙汰される中、ハンジ・フリックが将来についての見解を示した。",
+      "url": "https://www.barcablaugranes.com/barcelona-team-news/142300/hansi-flick-reacts-talk-alejandro-balde-will-stay-barcelona-verdict-jordi-pesquer",
+      "translate_url": "https://translate.google.com/translate?sl=en&tl=ja&u=https%3A%2F%2Fwww.barcablaugranes.com%2Fbarcelona-team-news%2F142300%2Fhansi-flick-reacts-talk-alejandro-balde-will-stay-barcelona-verdict-jordi-pesquer",
+      "reliability": "rumor",
+      "sources": [
+        {
+          "name": "Barca Blaugranes",
+          "url": "https://www.barcablaugranes.com/barcelona-team-news/142300/hansi-flick-reacts-talk-alejandro-balde-will-stay-barcelona-verdict-jordi-pesquer",
+          "lang": "en",
+          "translate_url": "https://translate.google.com/translate?sl=en&tl=ja&u=https%3A%2F%2Fwww.barcablaugranes.com%2Fbarcelona-team-news%2F142300%2Fhansi-flick-reacts-talk-alejandro-balde-will-stay-barcelona-verdict-jordi-pesquer"
+        }
+      ],
+      "usage": {
+        "status": "unused",
+        "episode": null
+      },
+      "verification": "unverified",
+      "added_by": "actions",
+      "cluster_id": "",
+      "ai_translated": true
+    },
+    {
+      "id": "66b385815c40",
+      "month": "2027-01",
+      "date": "2027-01-02",
+      "date_label": "1/2（土）",
+      "time": "00:18",
+      "published_at": "2027-01-02T00:18:51+09:00",
+      "category": "team",
+      "source": "Mundo Deportivo",
+      "lang": "es",
+      "title": "ダービーマッチに向けたバルセロナの最新練習風景",
+      "original_title": "Las imágenes del último entrenamiento del Barça antes del derbi",
+      "summary": "FCバルセロナの選手たちは新年2027年を迎え、2日にRCDEスタジアムで行われるエスパニョールとのダービーマッチに向けた練習を開始した。",
+      "url": "https://www.mundodeportivo.com/futbol/fc-barcelona/20270101/1004268906/imagenes-ultimo-entrenamiento-barca-derbi.html",
+      "translate_url": "https://translate.google.com/translate?sl=es&tl=ja&u=https%3A%2F%2Fwww.mundodeportivo.com%2Ffutbol%2Ffc-barcelona%2F20270101%2F1004268906%2Fimagenes-ultimo-entrenamiento-barca-derbi.html",
+      "reliability": "rumor",
+      "sources": [
+        {
+          "name": "Mundo Deportivo",
+          "url": "https://www.mundodeportivo.com/futbol/fc-barcelona/20270101/1004268906/imagenes-ultimo-entrenamiento-barca-derbi.html",
+          "lang": "es",
+          "translate_url": "https://translate.google.com/translate?sl=es&tl=ja&u=https%3A%2F%2Fwww.mundodeportivo.com%2Ffutbol%2Ffc-barcelona%2F20270101%2F1004268906%2Fimagenes-ultimo-entrenamiento-barca-derbi.html"
+        }
+      ],
+      "usage": {
+        "status": "unused",
+        "episode": null
+      },
+      "verification": "unverified",
+      "added_by": "actions",
+      "cluster_id": "",
+      "ai_translated": true
+    },
+    {
+      "id": "a5c02c8b3fd7",
+      "month": "2027-01",
+      "date": "2027-01-01",
+      "date_label": "1/1（金）",
+      "time": "23:36",
+      "published_at": "2027-01-01T23:36:01+09:00",
+      "category": "interview",
+      "source": "FC Barcelona",
+      "lang": "en",
+      "title": "ハンジ・フリック「エリック、ジョアン、ラミン・ヤマルはダービーに出場可能」",
+      "original_title": "Hansi Flick: 'Eric, Joan and Lamine Yamal are available for the derby'",
+      "summary": "",
+      "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxOcWVfQ0IxZF9JejJ2djNaYWsyU0xiMlJjdFh3NE52QVZWM1VBRFdYald3bFQtaERELVlfaGJEUDBRbUZ0SzNxOGs4NTdQRXRHa01KNWg5X0ZMZXdObHJUeGFURHBFdGlNTDdWZERXNFJLRVk5TXdmczk3NlZXaXFWTnJGclVvem5IQ3BpYmVvSEZPZ3U4Z0s0X21LVGE4MEhuR2d4UU9vMTFpVGFac0pENlRBX0t4ZzgwWnJLQ08tY3hNVVdpdy1iOVpB?oc=5",
+      "translate_url": "",
+      "reliability": "confirmed",
+      "sources": [
+        {
+          "name": "FC Barcelona",
+          "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxOcWVfQ0IxZF9JejJ2djNaYWsyU0xiMlJjdFh3NE52QVZWM1VBRFdYald3bFQtaERELVlfaGJEUDBRbUZ0SzNxOGs4NTdQRXRHa01KNWg5X0ZMZXdObHJUeGFURHBFdGlNTDdWZERXNFJLRVk5TXdmczk3NlZXaXFWTnJGclVvem5IQ3BpYmVvSEZPZ3U4Z0s0X21LVGE4MEhuR2d4UU9vMTFpVGFac0pENlRBX0t4ZzgwWnJLQ08tY3hNVVdpdy1iOVpB?oc=5",
+          "lang": "en"
+        }
+      ],
+      "usage": {
+        "status": "unused",
+        "episode": null
+      },
+      "verification": "unverified",
+      "added_by": "actions",
+      "cluster_id": "cl-a5c02c8b3fd7",
+      "ai_translated": true
+    },
+    {
+      "id": "90bc0c30c7da",
+      "month": "2027-01",
+      "date": "2027-01-01",
+      "date_label": "1/1（金）",
+      "time": "23:27",
+      "published_at": "2027-01-01T23:27:20+09:00",
+      "category": "team",
+      "source": "Mundo Deportivo",
+      "lang": "es",
+      "title": "ダービーを控えたバルセロナの最新情報：フリック監督が懸念を払拭",
+      "original_title": "La última hora del Barça antes del derbi : Flick despeja dudas",
+      "summary": "ハンジ・フリック監督は、土曜日のエスパニョール戦でジョアン・ガルシアとエリック・ガルシアを起用可能となる見込み。ジョアンは鼻骨骨折のため保護マスクを着用してプレイする。",
+      "url": "https://www.mundodeportivo.com/futbol/fc-barcelona/20270101/1004268894/ultima-hora-barca-derbi-flick-despeja-dudas.html",
+      "translate_url": "https://translate.google.com/translate?sl=es&tl=ja&u=https%3A%2F%2Fwww.mundodeportivo.com%2Ffutbol%2Ffc-barcelona%2F20270101%2F1004268894%2Fultima-hora-barca-derbi-flick-despeja-dudas.html",
+      "reliability": "rumor",
+      "sources": [
+        {
+          "name": "Mundo Deportivo",
+          "url": "https://www.mundodeportivo.com/futbol/fc-barcelona/20270101/1004268894/ultima-hora-barca-derbi-flick-despeja-dudas.html",
+          "lang": "es",
+          "translate_url": "https://translate.google.com/translate?sl=es&tl=ja&u=https%3A%2F%2Fwww.mundodeportivo.com%2Ffutbol%2Ffc-barcelona%2F20270101%2F1004268894%2Fultima-hora-barca-derbi-flick-despeja-dudas.html"
+        }
+      ],
+      "usage": {
+        "status": "unused",
+        "episode": null
+      },
+      "verification": "unverified",
+      "added_by": "actions",
+      "cluster_id": "",
+      "ai_translated": true
+    },
+    {
+      "id": "08350fc374b8",
+      "month": "2027-01",
+      "date": "2027-01-01",
+      "date_label": "1/1（金）",
+      "time": "22:41",
+      "published_at": "2027-01-01T22:41:58+09:00",
+      "category": "interview",
+      "source": "Mundo Deportivo",
+      "lang": "es",
+      "title": "フリック監督「ダービーが簡単だったことは一度もない」",
+      "original_title": "Flick: \"Un derbi nunca es fácil, sabemos qué atmósfera habrá\"",
+      "summary": "ハンジ・フリック監督は2027年最初の記者会見を行い、土曜日に控えるエスパニョールとのダービーマッチに向けた意気込みを語った。",
+      "url": "https://www.mundodeportivo.com/futbol/fc-barcelona/20270101/1004268888/flick.html",
+      "translate_url": "https://translate.google.com/translate?sl=es&tl=ja&u=https%3A%2F%2Fwww.mundodeportivo.com%2Ffutbol%2Ffc-barcelona%2F20270101%2F1004268888%2Fflick.html",
+      "reliability": "rumor",
+      "sources": [
+        {
+          "name": "Mundo Deportivo",
+          "url": "https://www.mundodeportivo.com/futbol/fc-barcelona/20270101/1004268888/flick.html",
+          "lang": "es",
+          "translate_url": "https://translate.google.com/translate?sl=es&tl=ja&u=https%3A%2F%2Fwww.mundodeportivo.com%2Ffutbol%2Ffc-barcelona%2F20270101%2F1004268888%2Fflick.html"
+        }
+      ],
+      "usage": {
+        "status": "unused",
+        "episode": null
+      },
+      "verification": "unverified",
+      "added_by": "actions",
+      "cluster_id": "",
+      "ai_translated": true
+    },
+    {
+      "id": "fef7aa63257d",
+      "month": "2027-01",
+      "date": "2027-01-01",
+      "date_label": "1/1（金）",
+      "time": "22:29",
+      "published_at": "2027-01-01T22:29:48+09:00",
+      "category": "team",
+      "source": "Barca Blaugranes",
+      "lang": "en",
+      "title": "ハンジ・フリック、ラミン・ヤマル、ジョアン・ガルシア、エリック・ガルシアの状態について言及",
+      "original_title": "Hansi Flick shares fitness updates on Lamine Yamal, Joan Garcia and Eric Garcia ahead of Barcelona vs Espanyol",
+      "summary": "バルセロナは新年をエスパニョールとの伝統の一戦で迎える中、負傷や体調不良から復帰を目指す3選手の起用判断が注目されている。",
+      "url": "https://www.barcablaugranes.com/barcelona-team-news/142301/hansi-flick-fitness-updates-lamine-yamal-joan-garcia-eric-garcia-barcelona-espanyol",
+      "translate_url": "https://translate.google.com/translate?sl=en&tl=ja&u=https%3A%2F%2Fwww.barcablaugranes.com%2Fbarcelona-team-news%2F142301%2Fhansi-flick-fitness-updates-lamine-yamal-joan-garcia-eric-garcia-barcelona-espanyol",
+      "reliability": "rumor",
+      "sources": [
+        {
+          "name": "Barca Blaugranes",
+          "url": "https://www.barcablaugranes.com/barcelona-team-news/142301/hansi-flick-fitness-updates-lamine-yamal-joan-garcia-eric-garcia-barcelona-espanyol",
+          "lang": "en",
+          "translate_url": "https://translate.google.com/translate?sl=en&tl=ja&u=https%3A%2F%2Fwww.barcablaugranes.com%2Fbarcelona-team-news%2F142301%2Fhansi-flick-fitness-updates-lamine-yamal-joan-garcia-eric-garcia-barcelona-espanyol"
+        }
+      ],
+      "usage": {
+        "status": "unused",
+        "episode": null
+      },
+      "verification": "unverified",
+      "added_by": "actions",
+      "cluster_id": "",
+      "ai_translated": true
+    },
+    {
+      "id": "9d4c4b8bb43f",
+      "month": "2027-01",
+      "date": "2027-01-01",
+      "date_label": "1/1（金）",
+      "time": "22:16",
+      "published_at": "2027-01-01T22:16:38+09:00",
+      "category": "team",
+      "source": "FC Barcelona",
+      "lang": "en",
+      "title": "ダービーを見据えた今年最初の全体トレーニング",
+      "original_title": "First training session of the year with the derby on the horizon",
+      "summary": "",
+      "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxNSWtPdnAxaXB1Sy03ZjdmWkpRSmVqUFhuaElJY3hTMXBpZlJRTjcwWE9nSHIzSzBLUUNPTk03aUllWWtfaHBtNERYWWxFMXM4MkxXZGlzdVdOYUlmT2drcVQ3Ukppdkp0US01UHhhX3ZRNnhGSEJuZFU3WExmUWpuN21LdjFuZk5TRXc0RlhkRzI4MnJLZGhOUU1aTXJtd0c0Z0QwbHFyeDNfMUNpdTlucnA2Mmt6YU55dV9VNVQ5Y01ZdGdEQUtV?oc=5",
+      "translate_url": "",
+      "reliability": "confirmed",
+      "sources": [
+        {
+          "name": "FC Barcelona",
+          "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxNSWtPdnAxaXB1Sy03ZjdmWkpRSmVqUFhuaElJY3hTMXBpZlJRTjcwWE9nSHIzSzBLUUNPTk03aUllWWtfaHBtNERYWWxFMXM4MkxXZGlzdVdOYUlmT2drcVQ3Ukppdkp0US01UHhhX3ZRNnhGSEJuZFU3WExmUWpuN21LdjFuZk5TRXc0RlhkRzI4MnJLZGhOUU1aTXJtd0c0Z0QwbHFyeDNfMUNpdTlucnA2Mmt6YU55dV9VNVQ5Y01ZdGdEQUtV?oc=5",
+          "lang": "en"
+        }
+      ],
+      "usage": {
+        "status": "unused",
+        "episode": null
+      },
+      "verification": "unverified",
+      "added_by": "actions",
+      "cluster_id": "cl-9d4c4b8bb43f",
+      "ai_translated": true
+    },
+    {
+      "id": "b9f6e8d52d53",
+      "month": "2027-01",
+      "date": "2027-01-01",
+      "date_label": "1/1（金）",
+      "time": "21:51",
+      "published_at": "2027-01-01T21:51:45+09:00",
+      "category": "interview",
+      "source": "Mundo Deportivo",
+      "lang": "es",
+      "title": "エスパニョール対バルセロナ、フリック監督の記者会見",
+      "original_title": "Rueda de prensa de Flick, en directo: última hora del Espanyol - Barcelona",
+      "summary": "",
+      "url": "https://www.mundodeportivo.com/futbol/fc-barcelona/20270101/1004268661/rueda-prensa-flick-directo-ultima-hora-espanyol-barcelona.html",
+      "translate_url": "https://translate.google.com/translate?sl=es&tl=ja&u=https%3A%2F%2Fwww.mundodeportivo.com%2Ffutbol%2Ffc-barcelona%2F20270101%2F1004268661%2Frueda-prensa-flick-directo-ultima-hora-espanyol-barcelona.html",
+      "reliability": "rumor",
+      "sources": [
+        {
+          "name": "Mundo Deportivo",
+          "url": "https://www.mundodeportivo.com/futbol/fc-barcelona/20270101/1004268661/rueda-prensa-flick-directo-ultima-hora-espanyol-barcelona.html",
+          "lang": "es",
+          "translate_url": "https://translate.google.com/translate?sl=es&tl=ja&u=https%3A%2F%2Fwww.mundodeportivo.com%2Ffutbol%2Ffc-barcelona%2F20270101%2F1004268661%2Frueda-prensa-flick-directo-ultima-hora-espanyol-barcelona.html"
+        }
+      ],
+      "usage": {
+        "status": "unused",
+        "episode": null
+      },
+      "verification": "unverified",
+      "added_by": "actions",
+      "cluster_id": "cl-9e44d87beebf",
+      "ai_translated": true
+    },
+    {
+      "id": "f497bf0c5c05",
+      "month": "2027-01",
+      "date": "2027-01-01",
+      "date_label": "1/1（金）",
+      "time": "21:08",
+      "published_at": "2027-01-01T21:08:45+09:00",
+      "category": "team",
+      "source": "Mundo Deportivo",
+      "lang": "es",
+      "title": "エスパニョール対バルセロナの主審が決定",
+      "original_title": "Oficial: ya hay árbitro del Espanyol-Barcelona",
+      "summary": "土曜日にRCDEスタジアムで開催されるエスパニョール対バルセロナのダービーマッチを担当する審判が発表された。",
+      "url": "https://www.mundodeportivo.com/futbol/fc-barcelona/20270101/1004268863/javier-alberola-rojas-pitara-espanyol-barcelona.html",
+      "translate_url": "https://translate.google.com/translate?sl=es&tl=ja&u=https%3A%2F%2Fwww.mundodeportivo.com%2Ffutbol%2Ffc-barcelona%2F20270101%2F1004268863%2Fjavier-alberola-rojas-pitara-espanyol-barcelona.html",
+      "reliability": "rumor",
+      "sources": [
+        {
+          "name": "Mundo Deportivo",
+          "url": "https://www.mundodeportivo.com/futbol/fc-barcelona/20270101/1004268863/javier-alberola-rojas-pitara-espanyol-barcelona.html",
+          "lang": "es",
+          "translate_url": "https://translate.google.com/translate?sl=es&tl=ja&u=https%3A%2F%2Fwww.mundodeportivo.com%2Ffutbol%2Ffc-barcelona%2F20270101%2F1004268863%2Fjavier-alberola-rojas-pitara-espanyol-barcelona.html"
+        }
+      ],
+      "usage": {
+        "status": "unused",
+        "episode": null
+      },
+      "verification": "unverified",
+      "added_by": "actions",
+      "cluster_id": "",
+      "ai_translated": true
+    },
+    {
+      "id": "5378240a1da5",
+      "month": "2027-01",
+      "date": "2027-01-01",
+      "date_label": "1/1（金）",
+      "time": "21:06",
+      "published_at": "2027-01-01T21:06:25+09:00",
+      "category": "team",
+      "source": "Barca Blaugranes",
+      "lang": "en",
+      "title": "エリック・ガルシア、エスパニョール戦の出場が不透明に",
+      "original_title": "Eric Garcia emerges as doubt for Barcelona’s clash with Espanyol",
+      "summary": "金曜日の練習を欠席したエリック・ガルシアが、インフルエンザ様ウイルスにより、土曜日のエスパニョール戦の出場が不透明となっている。",
+      "url": "https://www.barcablaugranes.com/barcelona-team-news/142294/eric-garcia-emerges-doubt-for-barcelonas-clash-with-espanyol",
+      "translate_url": "https://translate.google.com/translate?sl=en&tl=ja&u=https%3A%2F%2Fwww.barcablaugranes.com%2Fbarcelona-team-news%2F142294%2Feric-garcia-emerges-doubt-for-barcelonas-clash-with-espanyol",
+      "reliability": "rumor",
+      "sources": [
+        {
+          "name": "Barca Blaugranes",
+          "url": "https://www.barcablaugranes.com/barcelona-team-news/142294/eric-garcia-emerges-doubt-for-barcelonas-clash-with-espanyol",
+          "lang": "en",
+          "translate_url": "https://translate.google.com/translate?sl=en&tl=ja&u=https%3A%2F%2Fwww.barcablaugranes.com%2Fbarcelona-team-news%2F142294%2Feric-garcia-emerges-doubt-for-barcelonas-clash-with-espanyol"
+        }
+      ],
+      "usage": {
+        "status": "unused",
+        "episode": null
+      },
+      "verification": "unverified",
+      "added_by": "actions",
+      "cluster_id": "",
+      "ai_translated": true
+    },
+    {
+      "id": "2e542b6f8ab2",
+      "month": "2027-01",
+      "date": "2027-01-01",
+      "date_label": "1/1（金）",
+      "time": "20:34",
+      "published_at": "2027-01-01T20:34:54+09:00",
+      "category": "interview",
+      "source": "Mundo Deportivo",
+      "lang": "es",
+      "title": "フリック監督「ジョアン・ガルシアはマスク着用、エリック・ガルシアは起用可能」",
+      "original_title": "Flick confirma que Joan Garcia jugará con máscara y que Eric Garcia está disponible",
+      "summary": "ハンジ・フリック監督は、ジョアン・ガルシアがマスクを着用してプレーし、エリック・ガルシアが利用可能であることを確認した。",
+      "url": "https://www.mundodeportivo.com/futbol/fc-barcelona/20270101/1004268853/barca-abre-ano-2027-sesion-matinal-incognita-joan-garcia.html",
+      "translate_url": "https://translate.google.com/translate?sl=es&tl=ja&u=https%3A%2F%2Fwww.mundodeportivo.com%2Ffutbol%2Ffc-barcelona%2F20270101%2F1004268853%2Fbarca-abre-ano-2027-sesion-matinal-incognita-joan-garcia.html",
+      "reliability": "rumor",
+      "sources": [
+        {
+          "name": "Mundo Deportivo",
+          "url": "https://www.mundodeportivo.com/futbol/fc-barcelona/20270101/1004268853/barca-abre-ano-2027-sesion-matinal-incognita-joan-garcia.html",
+          "lang": "es",
+          "translate_url": "https://translate.google.com/translate?sl=es&tl=ja&u=https%3A%2F%2Fwww.mundodeportivo.com%2Ffutbol%2Ffc-barcelona%2F20270101%2F1004268853%2Fbarca-abre-ano-2027-sesion-matinal-incognita-joan-garcia.html"
+        }
+      ],
+      "usage": {
+        "status": "unused",
+        "episode": null
+      },
+      "verification": "unverified",
+      "added_by": "actions",
+      "cluster_id": "",
+      "ai_translated": true
+    },
+    {
+      "id": "e2eb74d7d8f3",
+      "month": "2027-01",
+      "date": "2027-01-01",
+      "date_label": "1/1（金）",
+      "time": "20:00",
+      "published_at": "2027-01-01T20:00:14+09:00",
+      "category": "team",
+      "source": "サッカーキング",
+      "lang": "ja",
+      "title": "ラ・リーガ 2026-27｜放送・配信情報｜試合日程｜実況・解説【随時更新】",
+      "original_title": "ラ・リーガ 2026-27｜放送・配信情報｜試合日程｜実況・解説【随時更新】",
+      "summary": "8月15日（土）に開幕を迎えた2026ー27シーズンのラ・リーガ。連覇を目指すバルセロナ、覇権奪還を目指す新体制のレアル・マドリード、虎視眈々と頂点を目指すア···",
+      "url": "https://www.soccer-king.jp/news/world/esp/fixed/2053628.html",
+      "translate_url": "",
+      "reliability": "rumor",
+      "sources": [
+        {
+          "name": "サッカーキング",
+          "url": "https://www.soccer-king.jp/news/world/esp/fixed/2053628.html",
+          "lang": "ja"
+        }
+      ],
+      "usage": {
+        "status": "unused",
+        "episode": null
+      },
+      "verification": "unverified",
+      "added_by": "actions",
+      "cluster_id": "",
+      "ai_translated": false
+    },
+    {
+      "id": "5e3d30fda68d",
+      "month": "2027-01",
+      "date": "2027-01-01",
+      "date_label": "1/1（金）",
+      "time": "19:29",
+      "published_at": "2027-01-01T19:29:43+09:00",
+      "category": "team",
+      "source": "Mundo Deportivo",
+      "lang": "es",
+      "title": "バルセロナ、エスパニョール戦で再び青赤のユニフォームを着用へ",
+      "original_title": "El Barcelona repetirá de azulgrana en Cornellà-El Prat",
+      "summary": "バルセロナは、土曜日にエスパニョールの本拠地で行われる一戦で、昨年に続き青赤のユニフォームとエンジ色のパンツを着用して臨む。",
+      "url": "https://www.mundodeportivo.com/futbol/fc-barcelona/20270101/1004268844/barcelona-repetira-azulgrana-cornella-prat.html",
+      "translate_url": "https://translate.google.com/translate?sl=es&tl=ja&u=https%3A%2F%2Fwww.mundodeportivo.com%2Ffutbol%2Ffc-barcelona%2F20270101%2F1004268844%2Fbarcelona-repetira-azulgrana-cornella-prat.html",
+      "reliability": "rumor",
+      "sources": [
+        {
+          "name": "Mundo Deportivo",
+          "url": "https://www.mundodeportivo.com/futbol/fc-barcelona/20270101/1004268844/barcelona-repetira-azulgrana-cornella-prat.html",
+          "lang": "es",
+          "translate_url": "https://translate.google.com/translate?sl=es&tl=ja&u=https%3A%2F%2Fwww.mundodeportivo.com%2Ffutbol%2Ffc-barcelona%2F20270101%2F1004268844%2Fbarcelona-repetira-azulgrana-cornella-prat.html"
+        }
+      ],
+      "usage": {
+        "status": "unused",
+        "episode": null
+      },
+      "verification": "unverified",
+      "added_by": "actions",
+      "cluster_id": "",
+      "ai_translated": true
+    },
+    {
+      "id": "81495ee5790b",
+      "month": "2027-01",
+      "date": "2027-01-01",
+      "date_label": "1/1（金）",
+      "time": "19:25",
+      "published_at": "2027-01-01T19:25:37+09:00",
+      "category": "team",
+      "source": "懂球帝",
+      "lang": "ja",
+      "title": "エスパニョール 対 バルセロナ ライブ配信・ネット中継｜ラ・リーガを無料視聴・速報 | All Football",
+      "original_title": "エスパニョール 対 バルセロナ ライブ配信・ネット中継｜ラ・リーガを無料視聴・速報 | All Football",
+      "summary": "",
+      "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE9BWVI5Um16a0dBSU1mWHY5YlBWcjNxTVlBYW1XNk9UZ1hiRmRPRWFSclBIYkJaQU1xTDlOTnRqWG52SWQ3XzlQZEhZRVNOVUow?oc=5",
+      "translate_url": "",
+      "reliability": "rumor",
+      "sources": [
+        {
+          "name": "懂球帝",
+          "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE9BWVI5Um16a0dBSU1mWHY5YlBWcjNxTVlBYW1XNk9UZ1hiRmRPRWFSclBIYkJaQU1xTDlOTnRqWG52SWQ3XzlQZEhZRVNOVUow?oc=5",
+          "lang": "ja"
+        }
+      ],
+      "usage": {
+        "status": "unused",
+        "episode": null
+      },
+      "verification": "unverified",
+      "added_by": "actions",
+      "cluster_id": "",
+      "ai_translated": false
+    },
+    {
+      "id": "f5a48ee49c2a",
+      "month": "2027-01",
+      "date": "2027-01-01",
+      "date_label": "1/1（金）",
+      "time": "19:12",
+      "published_at": "2027-01-01T19:12:19+09:00",
+      "category": "team",
+      "source": "FC Barcelona",
+      "lang": "en",
+      "title": "過密日程が予想される1月を迎えるバルセロナ",
+      "original_title": "A demanding January ahead",
+      "summary": "",
+      "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxOcTlveFN0dEdfZ1lWdUpjVUs3MDNwNHdrY3JfM0RLTUhiMzA1UjJvTmctSHlJYzlUNXNiRTBPN1FsOHZ0WERDb2o2RVdkN1FKTUtSSDlON1hVNXNIdU9pblpyYU92a1FBR2p0Y2E0VE9FYTV2ZHc0bmNuczVmOHpfNmtIU0p0RU1uWEc5bUpwd0hsSkk?oc=5",
+      "translate_url": "",
+      "reliability": "confirmed",
+      "sources": [
+        {
+          "name": "FC Barcelona",
+          "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxOcTlveFN0dEdfZ1lWdUpjVUs3MDNwNHdrY3JfM0RLTUhiMzA1UjJvTmctSHlJYzlUNXNiRTBPN1FsOHZ0WERDb2o2RVdkN1FKTUtSSDlON1hVNXNIdU9pblpyYU92a1FBR2p0Y2E0VE9FYTV2ZHc0bmNuczVmOHpfNmtIU0p0RU1uWEc5bUpwd0hsSkk?oc=5",
+          "lang": "en"
+        }
+      ],
+      "usage": {
+        "status": "unused",
+        "episode": null
+      },
+      "verification": "unverified",
+      "added_by": "actions",
+      "cluster_id": "",
+      "ai_translated": true
+    },
+    {
+      "id": "e4c4bfcc17aa",
+      "month": "2027-01",
+      "date": "2027-01-01",
+      "date_label": "1/1（金）",
+      "time": "19:01",
+      "published_at": "2027-01-01T19:01:35+09:00",
+      "category": "team",
+      "source": "Mundo Deportivo",
+      "lang": "es",
+      "title": "ダニ・オルモ、昨年ゴールを決めたエスパニョールの本拠地へ再び凱旋",
+      "original_title": "Olmo vuelve al feudo del Espanyol, donde inició con golazo un 2026 imborrable",
+      "summary": "2026年に絶好調だったダニ・オルモは、昨年に素晴らしい形で年始めのゴールを決めたエスパニョールの本拠地に再び戻る。",
+      "url": "https://www.mundodeportivo.com/futbol/fc-barcelona/20270101/1004268833/olmo.html",
+      "translate_url": "https://translate.google.com/translate?sl=es&tl=ja&u=https%3A%2F%2Fwww.mundodeportivo.com%2Ffutbol%2Ffc-barcelona%2F20270101%2F1004268833%2Folmo.html",
+      "reliability": "rumor",
+      "sources": [
+        {
+          "name": "Mundo Deportivo",
+          "url": "https://www.mundodeportivo.com/futbol/fc-barcelona/20270101/1004268833/olmo.html",
+          "lang": "es",
+          "translate_url": "https://translate.google.com/translate?sl=es&tl=ja&u=https%3A%2F%2Fwww.mundodeportivo.com%2Ffutbol%2Ffc-barcelona%2F20270101%2F1004268833%2Folmo.html"
+        }
+      ],
+      "usage": {
+        "status": "unused",
+        "episode": null
+      },
+      "verification": "unverified",
+      "added_by": "actions",
+      "cluster_id": "",
+      "ai_translated": true
+    },
+    {
+      "id": "b71de02a8ed9",
+      "month": "2027-01",
+      "date": "2027-01-01",
+      "date_label": "1/1（金）",
+      "time": "19:00",
+      "published_at": "2027-01-01T19:00:00+09:00",
+      "category": "team",
+      "source": "Barca Blaugranes",
+      "lang": "en",
+      "title": "バルセロナ ニュース：2027年1月1日、あけましておめでとうございます！",
+      "original_title": "FC Barcelona News: 1 January 2027; Happy New Year!",
+      "summary": "2026年最後の練習にはロナルド・クーマンが訪問し、週末のエスパニョール戦の視聴ガイドも発表された。",
+      "url": "https://www.barcablaugranes.com/barcelona-news/142253/fc-barcelona-news-1-january-2027-happy-new-year",
+      "translate_url": "https://translate.google.com/translate?sl=en&tl=ja&u=https%3A%2F%2Fwww.barcablaugranes.com%2Fbarcelona-news%2F142253%2Ffc-barcelona-news-1-january-2027-happy-new-year",
+      "reliability": "rumor",
+      "sources": [
+        {
+          "name": "Barca Blaugranes",
+          "url": "https://www.barcablaugranes.com/barcelona-news/142253/fc-barcelona-news-1-january-2027-happy-new-year",
+          "lang": "en",
+          "translate_url": "https://translate.google.com/translate?sl=en&tl=ja&u=https%3A%2F%2Fwww.barcablaugranes.com%2Fbarcelona-news%2F142253%2Ffc-barcelona-news-1-january-2027-happy-new-year"
+        }
+      ],
+      "usage": {
+        "status": "unused",
+        "episode": null
+      },
+      "verification": "unverified",
+      "added_by": "actions",
+      "cluster_id": "",
+      "ai_translated": true
+    },
+    {
+      "id": "9e44d87beebf",
+      "month": "2027-01",
+      "date": "2027-01-01",
+      "date_label": "1/1（金）",
+      "time": "18:00",
+      "published_at": "2027-01-01T18:00:00+09:00",
+      "category": "interview",
+      "source": "Mundo Deportivo",
+      "lang": "es",
+      "title": "エスパニョール戦に向けたハンジ・フリック監督の記者会見",
+      "original_title": "Sigue la rueda de prensa de Hansi Flick, previa al Espanyol, en streaming",
+      "summary": "エスパニョール戦を控えたハンジ・フリック監督の記者会見の模様が生配信される。",
+      "url": "https://www.mundodeportivo.com/futbol/fc-barcelona/20270101/1004268617/sigue-rueda-prensa-hansi-flick-previa-espanyol-streaming.html",
+      "translate_url": "https://translate.google.com/translate?sl=es&tl=ja&u=https%3A%2F%2Fwww.mundodeportivo.com%2Ffutbol%2Ffc-barcelona%2F20270101%2F1004268617%2Fsigue-rueda-prensa-hansi-flick-previa-espanyol-streaming.html",
+      "reliability": "rumor",
+      "sources": [
+        {
+          "name": "Mundo Deportivo",
+          "url": "https://www.mundodeportivo.com/futbol/fc-barcelona/20270101/1004268617/sigue-rueda-prensa-hansi-flick-previa-espanyol-streaming.html",
+          "lang": "es",
+          "translate_url": "https://translate.google.com/translate?sl=es&tl=ja&u=https%3A%2F%2Fwww.mundodeportivo.com%2Ffutbol%2Ffc-barcelona%2F20270101%2F1004268617%2Fsigue-rueda-prensa-hansi-flick-previa-espanyol-streaming.html"
+        }
+      ],
+      "usage": {
+        "status": "unused",
+        "episode": null
+      },
+      "verification": "unverified",
+      "added_by": "actions",
+      "cluster_id": "cl-9e44d87beebf",
+      "ai_translated": true
+    },
+    {
+      "id": "e15f5aadc7e0",
+      "month": "2027-01",
+      "date": "2027-01-01",
+      "date_label": "1/1（金）",
+      "time": "17:00",
+      "published_at": "2027-01-01T17:00:00+09:00",
+      "category": "team",
+      "source": "Barca Blaugranes",
+      "lang": "en",
+      "title": "2027年幕開けのエスパニョールとのカタルーニャ・ダービーのスタメン予想",
+      "original_title": "How will Barcelona line up against Espanyol in a huge Catalan derby to kick off 2027?",
+      "summary": "休暇を終えたバルセロナは、首位維持を目指してエスパニョールとのカタルーニャ・ダービーに臨む。",
+      "url": "https://www.barcablaugranes.com/barcelona-la-liga/142264/how-will-barcelona-line-up-espanyol-la-liga",
+      "translate_url": "https://translate.google.com/translate?sl=en&tl=ja&u=https%3A%2F%2Fwww.barcablaugranes.com%2Fbarcelona-la-liga%2F142264%2Fhow-will-barcelona-line-up-espanyol-la-liga",
+      "reliability": "rumor",
+      "sources": [
+        {
+          "name": "Barca Blaugranes",
+          "url": "https://www.barcablaugranes.com/barcelona-la-liga/142264/how-will-barcelona-line-up-espanyol-la-liga",
+          "lang": "en",
+          "translate_url": "https://translate.google.com/translate?sl=en&tl=ja&u=https%3A%2F%2Fwww.barcablaugranes.com%2Fbarcelona-la-liga%2F142264%2Fhow-will-barcelona-line-up-espanyol-la-liga"
+        }
+      ],
+      "usage": {
+        "status": "unused",
+        "episode": null
+      },
+      "verification": "unverified",
+      "added_by": "actions",
+      "cluster_id": "",
+      "ai_translated": true
+    },
+    {
+      "id": "700d6ff2eccc",
+      "month": "2027-01",
+      "date": "2027-01-01",
+      "date_label": "1/1（金）",
+      "time": "16:59",
+      "published_at": "2027-01-01T16:59:58+09:00",
+      "category": "team",
+      "source": "Mundo Deportivo",
+      "lang": "es",
+      "title": "シュチェスニーやレヴァンドフスキらの大晦日の過ごし方",
+      "original_title": "Así pasaron el Fin de Año los jugadores del Barça con fiesta de Szczesny y Lewandowski",
+      "summary": "元日の午前練習に備え、バルセロナの選手たちは大晦日の祝賀会の写真をSNSにあまり投稿しなかった。",
+      "url": "https://www.mundodeportivo.com/futbol/fc-barcelona/20270101/1004268820/asi-pasaron-ano-jugadores-barca-fiesta-szczesny-lewandowski.html",
+      "translate_url": "https://translate.google.com/translate?sl=es&tl=ja&u=https%3A%2F%2Fwww.mundodeportivo.com%2Ffutbol%2Ffc-barcelona%2F20270101%2F1004268820%2Fasi-pasaron-ano-jugadores-barca-fiesta-szczesny-lewandowski.html",
+      "reliability": "rumor",
+      "sources": [
+        {
+          "name": "Mundo Deportivo",
+          "url": "https://www.mundodeportivo.com/futbol/fc-barcelona/20270101/1004268820/asi-pasaron-ano-jugadores-barca-fiesta-szczesny-lewandowski.html",
+          "lang": "es",
+          "translate_url": "https://translate.google.com/translate?sl=es&tl=ja&u=https%3A%2F%2Fwww.mundodeportivo.com%2Ffutbol%2Ffc-barcelona%2F20270101%2F1004268820%2Fasi-pasaron-ano-jugadores-barca-fiesta-szczesny-lewandowski.html"
+        }
+      ],
+      "usage": {
+        "status": "unused",
+        "episode": null
+      },
+      "verification": "unverified",
+      "added_by": "actions",
+      "cluster_id": "",
+      "ai_translated": true
+    },
+    {
+      "id": "f9be8877eba2",
+      "month": "2027-01",
+      "date": "2027-01-01",
+      "date_label": "1/1（金）",
+      "time": "16:00",
+      "published_at": "2027-01-01T16:00:00+09:00",
+      "category": "lamasia",
+      "source": "Mundo Deportivo",
+      "lang": "es",
+      "title": "クララ・セラジオルディにとって飛躍の年となる2027年",
+      "original_title": "Clara Serrajordi y un 2027 para dar el salto definitivo",
+      "summary": "昨季トップチームで目覚ましい活躍を見せた19歳のクララ・セラジオルディは、世界的なエリート選手への定着を目指す。",
+      "url": "https://www.mundodeportivo.com/futbol/fc-barcelona/20270101/1004268349/clara-serrajordi-2027-dar-salto-definitivo.html",
+      "translate_url": "https://translate.google.com/translate?sl=es&tl=ja&u=https%3A%2F%2Fwww.mundodeportivo.com%2Ffutbol%2Ffc-barcelona%2F20270101%2F1004268349%2Fclara-serrajordi-2027-dar-salto-definitivo.html",
+      "reliability": "rumor",
+      "sources": [
+        {
+          "name": "Mundo Deportivo",
+          "url": "https://www.mundodeportivo.com/futbol/fc-barcelona/20270101/1004268349/clara-serrajordi-2027-dar-salto-definitivo.html",
+          "lang": "es",
+          "translate_url": "https://translate.google.com/translate?sl=es&tl=ja&u=https%3A%2F%2Fwww.mundodeportivo.com%2Ffutbol%2Ffc-barcelona%2F20270101%2F1004268349%2Fclara-serrajordi-2027-dar-salto-definitivo.html"
+        }
+      ],
+      "usage": {
+        "status": "unused",
+        "episode": null
+      },
+      "verification": "unverified",
+      "added_by": "actions",
+      "cluster_id": "",
+      "ai_translated": true
+    },
+    {
+      "id": "7505134e5022",
+      "month": "2027-01",
+      "date": "2027-01-01",
+      "date_label": "1/1（金）",
+      "time": "15:00",
+      "published_at": "2027-01-01T15:00:00+09:00",
+      "category": "team",
+      "source": "Mundo Deportivo",
+      "lang": "es",
+      "title": "2年連続となるエスパニョールとのダービーマッチに向けた展望",
+      "original_title": "Duelo de rachas Espanyol-Barça por segundo año seguido",
+      "summary": "好調を維持する両チームの対戦となり、7試合無敗のエスパニョールと首位を走るバルセロナによる魅力的なダービーとなる。",
+      "url": "https://www.mundodeportivo.com/futbol/fc-barcelona/20270101/1004268725/duelo-rachas-espanyol-barca-parte-2.html",
+      "translate_url": "https://translate.google.com/translate?sl=es&tl=ja&u=https%3A%2F%2Fwww.mundodeportivo.com%2Ffutbol%2Ffc-barcelona%2F20270101%2F1004268725%2Fduelo-rachas-espanyol-barca-parte-2.html",
+      "reliability": "rumor",
+      "sources": [
+        {
+          "name": "Mundo Deportivo",
+          "url": "https://www.mundodeportivo.com/futbol/fc-barcelona/20270101/1004268725/duelo-rachas-espanyol-barca-parte-2.html",
+          "lang": "es",
+          "translate_url": "https://translate.google.com/translate?sl=es&tl=ja&u=https%3A%2F%2Fwww.mundodeportivo.com%2Ffutbol%2Ffc-barcelona%2F20270101%2F1004268725%2Fduelo-rachas-espanyol-barca-parte-2.html"
+        }
+      ],
+      "usage": {
+        "status": "unused",
+        "episode": null
+      },
+      "verification": "unverified",
+      "added_by": "actions",
+      "cluster_id": "",
+      "ai_translated": true
+    },
+    {
+      "id": "48549c248133",
+      "month": "2027-01",
+      "date": "2027-01-01",
+      "date_label": "1/1（金）",
+      "time": "15:00",
+      "published_at": "2027-01-01T15:00:00+09:00",
+      "category": "team",
+      "source": "Mundo Deportivo",
+      "lang": "es",
+      "title": "ラフィーニャが示す圧倒的な得点力",
+      "original_title": "Raphinha ya sabe cómo empezar el año marcando",
+      "summary": "ラフィーニャは2025-26シーズンと2026-27シーズンで計43ゴールを記録し、ハンジ・フリック体制下の公式戦25試合で29得点をマークしている。",
+      "url": "https://www.mundodeportivo.com/futbol/fc-barcelona/20270101/1004268664/raphinha-como-empezar-ano-marcando.html",
+      "translate_url": "https://translate.google.com/translate?sl=es&tl=ja&u=https%3A%2F%2Fwww.mundodeportivo.com%2Ffutbol%2Ffc-barcelona%2F20270101%2F1004268664%2Fraphinha-como-empezar-ano-marcando.html",
+      "reliability": "rumor",
+      "sources": [
+        {
+          "name": "Mundo Deportivo",
+          "url": "https://www.mundodeportivo.com/futbol/fc-barcelona/20270101/1004268664/raphinha-como-empezar-ano-marcando.html",
+          "lang": "es",
+          "translate_url": "https://translate.google.com/translate?sl=es&tl=ja&u=https%3A%2F%2Fwww.mundodeportivo.com%2Ffutbol%2Ffc-barcelona%2F20270101%2F1004268664%2Fraphinha-como-empezar-ano-marcando.html"
+        }
+      ],
+      "usage": {
+        "status": "unused",
+        "episode": null
+      },
+      "verification": "unverified",
+      "added_by": "actions",
+      "cluster_id": "",
+      "ai_translated": true
+    },
+    {
+      "id": "de0fadbaf769",
+      "month": "2027-01",
+      "date": "2027-01-01",
+      "date_label": "1/1（金）",
+      "time": "05:32",
+      "published_at": "2027-01-01T05:32:00+09:00",
+      "category": "interview",
+      "source": "FCバルセロナ公式",
+      "lang": "ja",
+      "title": "ハンジ・フリック「エリック、ジョアン、ラミンはダービー戦に招集可能だ」",
+      "original_title": "ハンジ・フリック「エリック、ジョアン、ラミンはダービー戦に招集可能だ」",
+      "summary": "",
+      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9OVGFJemFneVpIdXhpdnFPY181MTNreUpXejNWZjVEZ016U1BUbjdQR1h0Q19uV1FySjlXMktzd1NfaHBHUU9xUDV1bU5nTnJuLXE0OGtpUmNwMGc?oc=5",
+      "translate_url": "",
+      "reliability": "confirmed",
+      "sources": [
+        {
+          "name": "FCバルセロナ公式",
+          "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9OVGFJemFneVpIdXhpdnFPY181MTNreUpXejNWZjVEZ016U1BUbjdQR1h0Q19uV1FySjlXMktzd1NfaHBHUU9xUDV1bU5nTnJuLXE0OGtpUmNwMGc?oc=5",
+          "lang": "ja"
+        }
+      ],
+      "usage": {
+        "status": "unused",
+        "episode": null
+      },
+      "verification": "unverified",
+      "added_by": "actions",
+      "cluster_id": "cl-a5c02c8b3fd7",
+      "ai_translated": false
+    },
+    {
+      "id": "87ff02658298",
+      "month": "2027-01",
+      "date": "2027-01-01",
+      "date_label": "1/1（金）",
+      "time": "04:48",
+      "published_at": "2027-01-01T04:48:00+09:00",
+      "category": "team",
+      "source": "FCバルセロナ公式",
+      "lang": "ja",
+      "title": "ダービー戦を見据えた初練習",
+      "original_title": "ダービー戦を見据えた初練習",
+      "summary": "",
+      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1YbV9acjlmZldRUlZEc1F6SHFkZ2FORllfUDY5QXRGTHgwLUdNMTY4NEl2MEcwLVRmNkdKVDczcndTVV9GOEo0WDRUcjhRcjI3QVF2bTVjbWZUN28?oc=5",
+      "translate_url": "",
+      "reliability": "confirmed",
+      "sources": [
+        {
+          "name": "FCバルセロナ公式",
+          "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1YbV9acjlmZldRUlZEc1F6SHFkZ2FORllfUDY5QXRGTHgwLUdNMTY4NEl2MEcwLVRmNkdKVDczcndTVV9GOEo0WDRUcjhRcjI3QVF2bTVjbWZUN28?oc=5",
+          "lang": "ja"
+        }
+      ],
+      "usage": {
+        "status": "unused",
+        "episode": null
+      },
+      "verification": "unverified",
+      "added_by": "actions",
+      "cluster_id": "cl-9d4c4b8bb43f",
+      "ai_translated": false
+    },
     {
       "id": "2f91f84a75b2",
       "month": "2027-01",
@@ -70,6 +1281,38 @@
       "added_by": "actions",
       "cluster_id": "",
       "ai_translated": true
+    },
+    {
+      "id": "522ba5abe07c",
+      "month": "2027-01",
+      "date": "2027-01-01",
+      "date_label": "1/1（金）",
+      "time": "01:30",
+      "published_at": "2027-01-01T01:30:00+09:00",
+      "category": "team",
+      "source": "FCバルセロナ公式",
+      "lang": "ja",
+      "title": "ハードな1月がやってくる",
+      "original_title": "ハードな1月がやってくる",
+      "summary": "",
+      "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE9pNmpZb0tnNkNhYWpySVdyZzBrN2FfTi1ITjBrOTlDYlI3UnVycWZtVWQ3SHRoamVOa0FHQTFNN0tZZTJQaHdrd0oySXF3OWYxQ2lCdk9mYy04LWNISGY5UzZib3p4UW0xRDRiZjNiQ0VPbzRsVDA2Y3FNS1d4Zw?oc=5",
+      "translate_url": "",
+      "reliability": "confirmed",
+      "sources": [
+        {
+          "name": "FCバルセロナ公式",
+          "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE9pNmpZb0tnNkNhYWpySVdyZzBrN2FfTi1ITjBrOTlDYlI3UnVycWZtVWQ3SHRoamVOa0FHQTFNN0tZZTJQaHdrd0oySXF3OWYxQ2lCdk9mYy04LWNISGY5UzZib3p4UW0xRDRiZjNiQ0VPbzRsVDA2Y3FNS1d4Zw?oc=5",
+          "lang": "ja"
+        }
+      ],
+      "usage": {
+        "status": "unused",
+        "episode": null
+      },
+      "verification": "unverified",
+      "added_by": "actions",
+      "cluster_id": "",
+      "ai_translated": false
     },
     {
       "id": "7fe16e314650",

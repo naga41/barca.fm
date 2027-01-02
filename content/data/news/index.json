@@ -1,18 +1,18 @@
 {
   "schema_version": 2,
-  "updated_at": "2027-01-01T12:23:02+09:00",
-  "updated_at_label": "2027-01-01 12:23 JST",
+  "updated_at": "2027-01-02T11:21:28+09:00",
+  "updated_at_label": "2027-01-02 11:21 JST",
   "latest_month": "2027-01",
   "months": [
     {
       "month": "2027-01",
       "label": "2027年1月",
-      "count": 4
+      "count": 42
     },
     {
       "month": "2026-12",
       "label": "2026年12月",
-      "count": 177
+      "count": 191
     }
   ]
 }
